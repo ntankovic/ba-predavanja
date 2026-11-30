@@ -6,8 +6,8 @@ Lists the developed decks in output/hr/slides/ (lecture.json status other than
 "planned", so build-sample decks stay unpublished) with title, version and
 duration from lecture.json, slide count from timing.json, and a link to the
 Croatian lecture PDF when output/hr/lectures/<name>.pdf exists (the workflow
-copies those PDFs into SITE_DIR/pdf/). The course plan is read from the
-"Plan nastave" slides of Lecture 00, which are already public.
+copies those PDFs into SITE_DIR/pdf/). The course plan groups the
+lectures into the units (cjeline) listed in UNITS.
 """
 
 import argparse
@@ -22,7 +22,6 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 SLIDES = ROOT / 'output/hr/slides'
 PDFS = ROOT / 'output/hr/lectures'
-PLAN_SOURCE = ROOT / 'lectures/00-course-introduction/slides.hr.qmd'
 
 
 def published(name):
@@ -67,11 +66,17 @@ def deck(html_path):
     }
 
 
-def plan_entries():
-    """(week, title, description) from the plan-entry blocks of the Lecture 00 deck."""
-    text = PLAN_SOURCE.read_text(encoding='utf-8')
-    pattern = r'::: \{\.plan-entry data-week="(\d+)"\}\s*\n\*\*(.+?)\*\*\s*\n\s*\n(.+?)\n:::'
-    return [(int(w), t.strip(), d.strip()) for w, t, d in re.findall(pattern, text, re.S)]
+# Course units (cjeline) shown in the plan: title, guiding question, lecture numbers.
+UNITS = [
+    ('Zajedničko stanje, povjerenje i konsenzus',
+     'Kako se sudionici bez upravitelja dogovore o zajedničkom stanju?', [1, 2, 3]),
+    ('Otvorene mreže: Bitcoin i Ethereum',
+     'Kako otvorena mreža bira zajedničku povijest i izvršava programe?', [4, 5, 6]),
+    ('Pametni ugovori i Web3 aplikacije',
+     'Kako napisati, provjeriti i s korisnikom povezati pametni ugovor?', [7, 8, 9]),
+    ('Pohrana, arhitektura i procjena',
+     'Treba li aplikaciji blockchain i koju cijenu zbog toga plaćamo?', [10, 11, 12]),
+]
 
 
 def slides_label(n):
@@ -106,26 +111,22 @@ def card(d):
       </article>'''
 
 
-def inline(text):
-    """Escape text and render Markdown *emphasis* from the slide source."""
-    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', html.escape(text))
-
-
-def plan_item(week, title, description, published_numbers):
-    status = 'objavljeno' if week in published_numbers else 'u pripremi'
-    link = (f'<a href="{week:02d}.html" target="_blank" rel="noopener">{inline(title)}</a>' if week in published_numbers
-            else inline(title))
+def unit(title, question, numbers, published):
+    ready = [n for n in numbers if n in published]
+    status = f'{len(ready)} od {len(numbers)} objavljeno' if ready else 'u pripremi'
+    dots = ''.join(f'<span class="dot{" on" if n in published else ""}" title="Predavanje {n:02d}"></span>'
+                   for n in numbers)
     return f'''
         <li>
-          <div><strong><span class="week">{week:02d}</span> {link}</strong><span>{inline(description)}</span></div>
-          <div class="progress"><span class="dot{" on" if week in published_numbers else ""}"></span><em>{status}</em></div>
+          <div><strong>{html.escape(title)}</strong><span>{html.escape(question)}</span></div>
+          <div class="progress" aria-label="{status}">{dots}<em>{status}</em></div>
         </li>'''
 
 
 def page(decks):
     published = {d['number'] for d in decks}
     cards = ''.join(card(d) for d in decks)
-    blocks = ''.join(plan_item(*p, published) for p in plan_entries())
+    blocks = ''.join(unit(*u, published) for u in UNITS)
     return f'''<!doctype html>
 <html lang="hr">
 <head>
@@ -189,8 +190,6 @@ def page(decks):
   .progress {{ display: flex; align-items: center; gap: 5px; flex: none; }}
   .dot {{ width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); }}
   .dot.on {{ background: var(--accent); }}
-  .week {{ color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 6px; }}
-  .plan a {{ color: var(--accent); }}
   .progress em {{ font-style: normal; font-size: 13px; color: var(--muted); margin-left: 6px; min-width: 104px; }}
   footer.wrap {{ margin-top: 48px; margin-bottom: 32px; color: var(--muted); font-size: 14px; }}
   kbd {{ font: 12px/1 ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px;
@@ -220,7 +219,7 @@ def page(decks):
   <div class="grid">{cards}
   </div>
 
-  <h2>Plan nastave po tjednima</h2>
+  <h2>Plan kolegija</h2>
   <ul class="plan">{blocks}
   </ul>
 </main>

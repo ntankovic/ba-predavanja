@@ -68,3 +68,20 @@ download-image url destination:
 # Install the Playwright-matched headless shell into the project.
 browser-install:
     PLAYWRIGHT_BROWSERS_PATH="{{justfile_directory()}}/.tools/playwright-browsers" {{quote(env("COURSE_QA_PYTHON", ".tools/qa-venv/bin/python"))}} -m playwright install chromium --only-shell
+
+# Stage the GitHub Pages site into _site/ as the Pages workflow does and open its index.
+pages-preview:
+    #!/usr/bin/env bash
+    set -eu
+    rm -rf _site
+    mkdir -p _site/pdf
+    for f in output/hr/slides/*.html; do
+        name=$(basename "$f" .html)
+        jq -e '.status != "planned"' "lectures/$name/lecture.json" > /dev/null || continue
+        cp "$f" "_site/$name.html"
+        cp "$f" "_site/${name%%-*}.html"
+        if [ -f "output/hr/lectures/$name.pdf" ]; then cp "output/hr/lectures/$name.pdf" _site/pdf/; fi
+    done
+    cp assets/shared/fipu-logo.svg _site/
+    python3 scripts/build_pages_index.py _site
+    open "$PWD/_site/index.html"
