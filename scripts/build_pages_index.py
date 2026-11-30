@@ -225,7 +225,7 @@ def page(decks):
 </main>
 <footer class="wrap">
   Slajdovi se otvaraju u pregledniku. <kbd>F</kbd> cijeli zaslon · <kbd>S</kbd> bilješke · <kbd>Esc</kbd> pregled svih slajdova.
-  Kratke poveznice: <code>01.html</code>, <code>02.html</code>… · Ažurirano {date.today().strftime('%d. %m. %Y.')}
+  Ažurirano {date.today().strftime('%d. %m. %Y.')}
 </footer>
 <script>
   // When embedded (e.g. in Moodle), report the page height so the parent can size its iframe.
