@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0  # full history: index shows each deck's last change time
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       # Serve each deck under its full name and a short alias, e.g. 01-decentralized-systems.html and 01.html.
       - name: Stage decks
         run: |
@@ -49,8 +49,8 @@ jobs:
           done
           cp assets/shared/fipu-logo.svg _site/
           python3 scripts/build_pages_index.py _site
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
