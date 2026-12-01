@@ -18,6 +18,7 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | replika | replica | approved 2026-10-27 |
 | mrežna particija | network partition | approved 2026-10-27 |
 | idempotentan (zahtjev) | idempotent (request) | approved 2026-10-27 |
+| račvanje (stanja) | fork | provisional |
 | P2P, ravnopravni čvorovi | peer-to-peer (P2P) | approved 2026-10-27 |
 | glavna knjiga | (general) ledger | provisional (01) |
 | dvojno knjigovodstvo | double-entry bookkeeping | provisional (01) |
@@ -34,6 +35,29 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | tolerancija bizantskih kvarova (BFT) | Byzantine fault tolerance | provisional (02) |
 | Sybil napad | Sybil attack | provisional (02) |
 | otvorena mreža | permissionless network | provisional (02) |
+| kriptografski sažetak | cryptographic hash function; sažetak = digest, hash | provisional (03) |
+| jednosmjernost (otpornost na praslike) / otpornost na podmetanje (na druge praslike) / otpornost na kolizije | preimage / second-preimage / collision resistance | approved HR (lecturer, 2026-11-27); EN provisional (03) |
+| pokazivač sažetkom | hash pointer | provisional (03) |
+| obvezuje (sažetak vrha obvezuje povijest) | commits to | provisional (03) |
+| zapisnik koji otkriva izmjenu | tamper-evident log | provisional (03) |
+| Merkleovo stablo; korijen | Merkle tree; Merkle root | provisional (03) |
+| dokaz pripadnosti | proof of membership (inclusion proof) | provisional (03) |
+| digitalni potpis; privatni ključ; javni ključ | digital signature; private (secret) key; public key | provisional (03) |
+| oznaka sa zajedničkim ključem | message authentication code (MAC) | provisional (03) |
+| izvor, cjelovitost, neporecivost | authentication, integrity, non-repudiation | provisional (03) |
+| dvoličnost | equivocation | provisional (03) |
+| ponavljanje (napad) | replay attack | provisional (03) |
+| zaglavlje / tijelo bloka | block header / body | provisional (03) |
+| neiskorišteni izlaz transakcije (UTXO); UTXO skup | unspent transaction output; UTXO set | provisional (04) |
+| naknada (transakcije) | (transaction) fee | provisional (04) |
+| rudar; rudarenje; rudarski bazen | miner; mining; mining pool | provisional (04) |
+| puni čvor; novčanik | full node; wallet | provisional (04) |
+| transakcije na čekanju (mempool) | mempool | provisional (04) |
+| cilj; težina; prilagodba težine | target; difficulty; difficulty adjustment | provisional (04) |
+| potvrde (broj potvrda) | confirmations | provisional (04) |
+| reorganizacija | reorganization (reorg) | provisional (04) |
+| pravilo najvećeg kumulativnog rada | most-cumulative-work (heaviest chain) rule | provisional (04); ne „najdulji lanac” |
+| napušteni blok | stale block | provisional (04) |
 
 Record lecturer-approved decisions here. Pri prvom uvođenju pojma na slajdu i u skripti uz hrvatski naziv u zagradi navesti engleski u kurzivu, npr. čvor (*node*) (nastavnik, 2026-10-27). Preserve protocol/API identifiers. Explain concepts before shorthand.
 

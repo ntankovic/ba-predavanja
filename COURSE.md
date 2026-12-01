@@ -6,7 +6,7 @@
 - Croatian course title: **Blockchain aplikacije** (lecturer confirmed, 2026-10-08).
 - Retained foundation identity: Nikola Tanković, Faculty of Informatics, Juraj Dobrila University of Pula. Confirm teaching staff before publication; no teaching assistant assigned here.
 - Croatian first, then translate reviewed content into English. English lecture titles/scopes below were supplied by the lecturer and are planning input, not reviewed teaching translations.
-- Lecture 00 is a Croatian slides-only **draft**; lecture 01 has a Croatian chapter/slides **draft** (120 minutes, 48 slides, 37 illustrations); lecture 02 has a Croatian chapter/slides **draft** (110 minutes, 37 slides, 25 illustrated). Lectures 03–12 are **planned scaffolds**. A structural build is not content completion.
+- Lecture 00 is a Croatian slides-only **draft**; lecture 01 has a Croatian chapter/slides **draft** (120 minutes, 48 slides, 37 illustrations); lecture 02 has a Croatian chapter/slides version reviewed and **ready** (120 minutes, 59 slides; lecturer, 2026-11-26). Lecture 03 has a Croatian chapter/slides **draft** (110 minutes, 43 slides, 32 illustrations, 6 interactive simulations). Lecture 04 has a Croatian chapter/slides **draft** (110 minutes, 42 slides, 22 illustrations, 4 interactive simulations). Lectures 05–12 are **planned scaffolds**. A structural build is not content completion.
 - Developed lectures: 90–120 minutes, 3–6 outcomes, roughly 30–40 substantive slides. Scaffold planning budget: 105 minutes.
 
 ## Pedagogical sequence

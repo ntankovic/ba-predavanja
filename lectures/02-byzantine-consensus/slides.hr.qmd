@@ -32,18 +32,20 @@ Ostavite pola minute za evidenciju putem QR koda ili poveznice. Isti QR kod kao 
 
 ## Gdje smo stali {.illustrated-slide}
 
-Pravilo „dva od tri”: B skupi glasove A + B za [tx~1~]{.tx}, C skupi A + C za [tx~2~]{.tx}.
+Koordinatora smo uklonili jer organizacije ne žele da itko sam odlučuje o fondu: operator bi mogao neprimjetno prepisati povijest.
+
+Pravilo „dva od tri”, **bez koordinatora**: svaki član sam broji glasove koje je primio. B vidi B + A za [tx~1~]{.tx}, C vidi C + A za [tx~2~]{.tx}.
 
 **A glasa za oba prijedloga, pa su obje isplate „konačne”: 140 iz 100.**
 
-![](assets/recap-two-of-three.hr.svg){width=900 fig-alt="Dva preklopljena skupa glasova: B i A za tx1, A i C za tx2; u presjeku je A, koji glasa za oba prijedloga. Lekcija 01: pravilo „dva od tri” dalo je 140 iz 100"}
+![](assets/recap-two-of-three.hr.svg){width=900 fig-alt="Dva preklopljena skupa glasova: B sam broji B i A za tx1, C sam broji C i A za tx2; u presjeku je A, koji glasa za oba prijedloga. Bez koordinatora svaki član broji glasove koje je sam primio: 140 iz 100"}
 
 ::: {.notes}
-Vrijeme: 1–4 min (3 min).
+Vrijeme: 1–3 min (2 min).
 
 Neka studenti bez gledanja u bilješke ponove tko je za što glasao i gdje je pravilo prekršeno.
 
-U trećem izvođenju studije slučaja iz predavanja 01 nije bilo koordinatora. B je predložio tx~1~ i skupio svoj glas i glas od A. C je predložio tx~2~ i skupio svoj glas i glas od A. Oba skupa imala su po dva glasa, pa su B i C proglasili različite isplate konačnima.
+Prva rečenica podsjeća zašto koordinatora više nema (predavanje 01, slajd „Povjerenje rastavljamo na konkretne ovlasti”): problem nije dostupnost, nego ovlast. Dodatne replike istog operatora ne uklanjaju njegovu moć da prepiše povijest. Ako studenti pitaju je li ovo centralno ili distribuirano odlučivanje: distribuirano. Dijagram crta oba skupa zajedno, ali nitko ih ne vidi zajedno; B zna samo za svoj skup, C samo za svoj. U trećem izvođenju studije slučaja iz predavanja 01 nije bilo koordinatora. B je predložio tx~1~ i skupio svoj glas i glas od A. C je predložio tx~2~ i skupio svoj glas i glas od A. Oba skupa imala su po dva glasa, pa su B i C proglasili različite isplate konačnima.
 
 Pravilo nije propalo zato što je glasanje loša ideja, nego zato što jedini zajednički član dvaju skupova nije poštovao protokol. Odatle dva pitanja: koliko članova treba da presjek uvijek sadrži poštenog člana i što kad ni broj članova ne znamo.
 :::
@@ -55,7 +57,7 @@ Pravilo nije propalo zato što je glasanje loša ideja, nego zato što jedini za
 ![](assets/two-questions.hr.svg){width=1040 fig-alt="Neki sudionici lažu: koliko poštenih treba? (bizantski članovi). Identiteti se mogu stvarati: što tada broji glasanje? (Sybil napad). Dva dijela predavanja, isti budžet F:100"}
 
 ::: {.notes}
-Vrijeme: 4–6 min (2 min).
+Vrijeme: 3–4 min (1 min).
 
 Napišite oba pitanja na ploču i ostavite ih vidljivima do kraja predavanja.
 
@@ -77,30 +79,96 @@ Nakon predavanja moći ćete:
 :::
 
 ::: {.notes}
-Vrijeme: 6–8 min (2 min).
+Vrijeme: 4–6 min (2 min).
 
-Najavite 110 minuta s dvije kratke vježbe i završnim ponavljanjem. „FLP” su inicijali autora rezultata (Fischer, Lynch, Paterson, 1985); objašnjavamo ga na slajdu „„FLP”: spor ili zaustavljen, opet”. Ne učimo popis protokola: za predloženo pravilo odlučivanja treba znati reći koje svojstvo jamči, uz koji model i koliko članova smije odstupati.
+Najavite 120 minuta s dvije kratke vježbe i završnim ponavljanjem. „FLP” su inicijali autora rezultata (Fischer, Lynch, Paterson, 1985); objašnjavamo ga na slajdu „„FLP”: spor ili zaustavljen, opet”. Ne učimo popis protokola: za predloženo pravilo odlučivanja treba znati reći koje svojstvo jamči, uz koji model i koliko članova smije odstupati.
+:::
+
+## Kako izgleda dogovor bez koordinatora? {.illustrated-slide}
+
+1. **Prijedlog:** član koji ima prijedlog šalje ga svim članovima.
+2. **Glas:** svaki član svima šalje glas, odnosno prijedlog koji podržava.
+3. **Lokalna odluka:** svaki član sam izvodi **isti algoritam** nad porukama koje je primio.
+
+Poruke kasne i ne stižu svima istim redom. Koliko glasova čekati prije odluke?
+
+![](assets/local-views.hr.svg){width=900 fig-alt="Član A: prijedlozi tx1 i tx2, glasovi A tx1, B tx1, C tx2: 2 glasa za tx1, 1 za tx2. Član B: prijedlozi tx1 i tx2, glasovi B tx1 i A tx1, glas od C još putuje: 2 glasa za tx1. Član C: prijedlog tx2, tx1 još putuje, glas C tx2: 1 glas za tx2. Pravilo odlučivanja svaki član primjenjuje sam, nad svojom memorijom. Isti algoritam, različite lokalne slike"}
+
+::: {.notes}
+Vrijeme: 6–9 min (3 min).
+
+Osnova prije definicije (nastavnik, 2026-11-11). Bez koordinatora nema mjesta koje vidi sve glasove. Svaki član ima vlastitu memoriju: prijedloge i glasove koje je primio. Svi izvode isti algoritam, ali nad različitim ulazima, jer poruke kasne ili se gube. U trenutku na slici A već vidi tri glasa, B dva, a C samo svoj.
+
+Pitajte studente: koliko glasova član treba čekati? Ako čeka glasove svih, a C stane, nitko nikad ne odluči. Ako odluči čim vidi prvi glas, A i C mogu odlučiti različito. To je napetost koju definicija konsenzusa mora uhvatiti, a pravilo kvoruma riješiti u drugom dijelu predavanja. A u primjeru ne predlaže ništa i glasa za prvi prijedlog koji je primio, tx~1~.
+
+Nastavak: „Što ishod takvog postupka ne smije biti?” je sljedeći slajd.
+:::
+
+## Što sve može poći krivo? {.illustrated-slide}
+
+Svaki član odlučuje sam, iz svoje memorije. Polazište: [S~7~]{.ver .v7} (F:100). B predlaže [tx~1~]{.tx} (80 na X), C predlaže [tx~2~]{.tx} (60 na Y), A ne predlaže ništa. Što ne valja u ovim ishodima?
+
+| | A odluči | B odluči | C odluči | Što ne valja? |
+|:---|:---|:---|:---|:---|
+| **1** | [tx~1~]{.tx} | [tx~1~]{.tx} | [tx~2~]{.tx} | [B i C odluče različito: stanje se račva u [S~8~]{.ver .v8} i [S~8~′]{.ver .v8}; 140 iz 100]{.fragment fragment-index=1} |
+| **2** | [tx~3~]{.tx} | [tx~3~]{.tx} | [tx~3~]{.tx} | [svi isto, ali [tx~3~]{.tx} nitko nije predložio]{.fragment fragment-index=2} |
+| **3** | ništa | ništa | ništa | [svi isto, ali odluka ne ovisi o prijedlozima]{.fragment fragment-index=3} |
+| **4** | čeka | čeka | stao | [nitko nikad ne odluči]{.fragment fragment-index=4} |
+: {tbl-colwidths="[6,15,15,15,49]"}
+
+::: {.notes}
+Vrijeme: 9–11 min (2 min).
+
+Prije definicije studenti sami prepoznaju loše ishode. Za svaki redak pitajte: biste li kao organizacija prihvatili taj ishod? Odgovore otkrivajte redak po redak.
+
+Redak 1: A i B primijene tx~1~ i imaju S~8~ (F:20), C primijeni tx~2~ i ima S~8~′ (F:40). Od istog S~7~ nastale su dvije povijesti, a iz fonda je ukupno „isplaćeno” 140. Takvo račvanje stanja u predavanju 04 zvat ćemo *fork*; ovdje samo uočite da je to posljedica različitih odluka.
+
+Redak 2: tx~3~ je izmišljena isplata, npr. 50 na Z. Redak 3 je protokol „uvijek odbij sve”: nikad ne griješi u dogovoru, ali ništa ne radi, iako su tx~1~ i tx~2~ svaka zasebno valjane. Redak 4: C je stao, a A i B čekaju njegov glas zauvijek.
+
+Ključna razlika za sljedeće slajdove: u retku 1 odluke se ne slažu međusobno, a u recima 2 i 3 slažu se, ali nisu povezane s prijedlozima.
+:::
+
+## Od pogrešnih ishoda do pravila igre {.illustrated-slide}
+
+- **Redak 1 → dogovor:** ispravni članovi smiju različito predlagati i glasati, ali **odluke** uspoređujemo **međusobno** i one se ne smiju razlikovati.
+- **Reci 2 i 3 → valjanost:** odluku uspoređujemo **s prijedlozima**; mora biti valjan prijedlog nekog člana. Bez toga bi protokol „uvijek odluči isto” trivijalno postigao dogovor.
+- **Redak 4 → okončanje:** svaki ispravan član na kraju odluči.
+- **Uz to:** odluka se donosi najviše jednom i ne mijenja se, a pravila vrijede samo za ispravne članove.
+
+**Dogovor bez valjanosti:** svi odluče izmišljeni [tx~3~]{.tx}. **Valjanost bez dogovora:** B odluči [tx~1~]{.tx}, C odluči [tx~2~]{.tx}.
+
+::: {.notes}
+Vrijeme: 11–14 min (3 min).
+
+Prvo razriješite zabunu „moraju li svi glasati isto?”: ne moraju. B glasa za tx~1~, C za tx~2~ i to je dopušteno; isti mora biti samo konačni ishod, jer svaki član svoju odluku primjenjuje na svoju kopiju stanja. Različite odluke znače razišle kopije: 140 iz 100. Valjanost postoji zato što bez nje postoji trivijalno rješenje: „uvijek odluči tx~3~” ili „uvijek odbij sve” daje dogovor i okončanje bez ijedne poruke. Valjanost traži da odluka ovisi o prijedlozima.
+
+Ovo je odgovor na najčešću zabunu: dogovor i valjanost oba su „sigurnost”, ali gledaju različite stvari. Dogovor gleda samo odluke i pita jesu li iste; prijedlozi ga ne zanimaju. Valjanost gleda svaku odluku zasebno i pita je li to valjan prijedlog; druge odluke je ne zanimaju. Zato nijedno ne slijedi iz drugoga: redak 2 ima dogovor bez valjanosti, a redak 1 valjanost bez dogovora (i tx~1~ i tx~2~ svaka zasebno prolazi pravila u S~7~).
+
+Sljedeći slajd ovo zapisuje kao definiciju.
 :::
 
 ## Prvo zadatak, onda protokol
 
 ::: {.definition number="2.1"}
-**Konsenzus (*consensus*)**: svaki od [n]{.expr} članova počinje s ulaznom vrijednošću (prijedlogom) i najviše jednom donosi nepromjenjivu odluku. Protokol rješava konsenzus uz najviše [f]{.expr} neispravnih članova ako u svakom izvođenju za ispravne članove vrijede:
+**Konsenzus (*consensus*)**: svaki od [n]{.expr} članova ima prijedlog (npr. [tx~1~]{.tx}) i najviše jednom donosi nepromjenjivu odluku. Uz najviše [f]{.expr} neispravnih članova, u svakom izvođenju za ispravne članove vrijedi:
 
-- **dogovor** (*agreement*): nijedna dva ispravna člana ne odluče različito;
-- **valjanost** (*validity*): ako svi članovi počnu s istom vrijednošću [v]{.expr}, odluka je [v]{.expr};
+- **dogovor** (*agreement*): ispravni članovi (oni koji slijede protokol) smiju različito predlagati i glasati, ali ne smiju odlučiti različito;
+- **valjanost** (*validity*): odluka je jedan od ponuđenih prijedloga i u skladu je s pravilima aplikacije (npr. pokriće);
 - **okončanje** (*termination*): svaki ispravan član na kraju odluči.
 
-Prema Dwork, Lynch i Stockmeyer (1988), §2.4.
 :::
 
 
 ::: {.notes}
-Vrijeme: 8–11 min (3 min).
+Vrijeme: 14–16 min (2 min).
 
 Pitajte zašto svojstva ne mogu vrijediti i za neispravne članove.
 
-Dosad smo predlagali pravila i tražili protuprimjere. Da bismo rekli je li protokol ispravan, najprije zapisujemo što od njega tražimo. U našem primjeru vrijednost je isplata koja postaje sljedeća promjena stanja: iz S~7~ u S~8~ prelazi tx~1~ ili tx~2~. Ispravan član (*correct*) slijedi protokol; neispravan može stati ili, u bizantskom modelu, ponašati se proizvoljno. Od člana koji laže ne možemo tražiti ništa, pa se svojstva odnose samo na ispravne.
+Prijedlog nije stanje. Stanje S~7~ je zajedničko polazište koje svi već imaju; prijedlog je isplata kojom član želi produžiti S~7~ (B: tx~1~, C: tx~2~). „Ulazna vrijednost” (*initial value*) je naziv iz DLS-a za taj prijedlog; na slajdu govorimo „prijedlog”.
+
+Dogovor i okončanje prema Dwork, Lynch i Stockmeyer (1988), §2.4; atribuciju recite usmeno (s okvira je maknuta radi prostora). Prijedlog je ulazna vrijednost (*initial value*): ono što član želi da se odluči. Valjanost je namjerno u aplikacijskom obliku, jer ga studenti izvode iz scenarija (nastavnik, 2026-11-11). Klasični DLS oblik je jaka jednoglasnost; vidi bilješke uz slajd „Valjanost”. Provjereno u DLS 1988, §2.4, str. 295 (2026-11-11): consistency „No two different processors in C decide differently”; termination „If R is infinite, then every processor in C makes a decision”; strong unanimity „If all initial values are v and if any processor in C decides, then it decides v”. C je skup ispravnih procesora. Uvjet se odnosi na početne vrijednosti svih članova, a ograničava odluke ispravnih. Slaba jednoglasnost isto traži samo kad nijedan član nije neispravan. Napomena (str. 292): za autentificirane bizantske kvarove uz djelomično sinkrone procesore gornja granica 2t + 1 vrijedi za jaku jednoglasnost samo ako početne vrijednosti potpisuje određeni „pošiljatelj”.
+
+Definicija samo zapisuje pravila koja su studenti izveli iz četiri ishoda. Pokažite uz svaku stavku redak iz kojeg je došla. Da bismo rekli je li protokol ispravan, najprije zapisujemo što od njega tražimo. U našem primjeru vrijednost je isplata koja postaje sljedeća promjena stanja: iz S~7~ u S~8~ prelazi tx~1~ ili tx~2~. Ispravan član (*correct*) slijedi protokol; neispravan može stati ili, u bizantskom modelu, ponašati se proizvoljno. Od člana koji laže ne možemo tražiti ništa, pa se svojstva odnose samo na ispravne.
 :::
 
 ## Dogovor: nitko ne odluči drukčije {.illustrated-slide}
@@ -112,7 +180,7 @@ Upravo to je prekršeno u studiji slučaja iz predavanja 01.
 ![](assets/agreement-broken.hr.svg){width=1040 fig-alt="B: odlučio tx1 konačan, F:20; C: odlučio tx2 konačan, F:40. Dva ispravna člana, dvije različite odluke: dogovor je prekršen"}
 
 ::: {.notes}
-Vrijeme: 11–14 min (3 min).
+Vrijeme: 16–18 min (2 min).
 
 Pitajte krši li dogovor član koji još čeka. Ne krši.
 
@@ -123,16 +191,22 @@ B je tx~1~ smatrao konačnim, C je tx~2~ smatrao konačnim, a oba su bila isprav
 
 Protokol „uvijek odbij sve” nikad ne daje dvije različite odluke.
 
-**Valjanost** isključuje izmišljenu ili unaprijed fiksiranu odluku. Za budžet tražimo strožu inačicu: odluka je valjan prijedlog nekog člana, [tx~1~]{.tx} ili [tx~2~]{.tx} iz [S~7~]{.ver .v7} s pokrićem.
+**Valjanost** veže odluku uz prijedloge: odluka je [tx~1~]{.tx} ili [tx~2~]{.tx}, i to samo ako u [S~7~]{.ver .v7} prolazi pravila iz predavanja 01. Time i [S~8~]{.ver .v8} čuva nenegativan saldo.
+
+Klasični formalni oblik (DLS 1988) je slabiji: ako svi predlože isto [v]{.expr}, odluka je [v]{.expr}.
 
 ![](assets/validity-trivial.hr.svg){width=1040 fig-alt="A, B i C odlučili su ništa; dogovor vrijedi (svi isto), valjanost ne vrijedi (nije prijedlog). Protokol „uvijek odbij sve” ispunjava dogovor, ali je beskoristan"}
 
 ::: {.notes}
-Vrijeme: 14–17 min (3 min).
+Vrijeme: 18–20 min (2 min).
 
 Tražite drugi trivijalan protokol koji ispunjava dogovor, npr. „uvijek odluči tx~1~”, i pitajte što krši.
 
-Definicija 2.1 koristi jaku jednoglasnost iz [DLS 1988, §2.4](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf): ako svi počnu s istom vrijednošću v, odluka je v. Za budžet je to preslabo, jer B i C predlažu različito; zato tražimo da S~8~ nastane iz tx~1~ ili tx~2~, i to samo ako isplata poštuje pravila iz predavanja 01: ovlast, pozitivan iznos i pokriće u S~7~. Sve inačice isključuju protokol koji odluku izmišlja ili je unaprijed fiksira.
+Definicija 2.1 koristi aplikacijski oblik valjanosti: S~8~ nastaje iz tx~1~ ili tx~2~, i to samo ako isplata poštuje pravila iz predavanja 01 u stanju S~7~: ovlast, pozitivan iznos i pokriće. Ako nijedan prijedlog ne prolazi pravila, odluka „ništa” je dopuštena; „uvijek ništa” krši valjanost samo zato što su ovdje tx~1~ i tx~2~ valjani. Klasični oblik iz [DLS 1988, §2.4, str. 295](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf) je jaka jednoglasnost: ako svi predlože istu vrijednost v, ispravan član koji odluči, odluči v. Kad se prijedlozi razlikuju, kao B-ov tx~1~ i C-ov tx~2~, taj uvjet ne kaže ništa, pa ne bi uhvatio retke 2 i 3 sa slajda „Što sve može poći krivo?”.
+
+Aplikacijska valjanost nije „stroža” inačica jednoglasnosti, nego drukčija: ako bi svi predložili isplatu bez pokrića, jednoglasnost bi tražila baš nju, a aplikacijsko pravilo je odbija. U literaturi se uvjet koji odluku provjerava zajedničkim predikatom naziva vanjska valjanost (*external validity*); izraz se pojavljuje u sažetku rada [Cachin, Kursawe, Petzold i Shoup, 2001](https://eprint.iacr.org/2001/006). Točna definicija iz rada nije provjerena (PDF nije bio dostupan), pa je ne navodimo kao citat.
+
+Zašto to čuva invarijante: svaka odluka provjerava se nad stanjem koje produžuje, pa ako je S~7~ ispravno, i S~8~ je ispravno (indukcija po koracima). Dogovor osigurava da svi ispravni imaju isto S~8~; valjanost bez dogovora ne bi spriječila dvostruko trošenje. Invarijanta vrijedi samo onoliko koliko pravilo provjere pokriva i samo ako ga svi ispravni članovi izračunaju jednako, nad istim stanjem. Sve inačice valjanosti isključuju protokol koji odluku izmišlja ili je unaprijed fiksira.
 :::
 
 ## Okončanje: odluka mora doći {.illustrated-slide}
@@ -144,7 +218,7 @@ Protokol „čekaj glasove svih” nikad ne krši dogovor. Ali ako C stane?
 ![](assets/termination-wait.hr.svg){width=1040 fig-alt="A i B čekaju glas od C, a C je stao; nitko nikad ne odluči. Protokol „čekaj sve” nikad ne krši dogovor, ali može zauvijek čekati"}
 
 ::: {.notes}
-Vrijeme: 17–20 min (3 min).
+Vrijeme: 20–22 min (2 min).
 
 Povežite s predavanjem 01: to je bio prvi prijedlog popravka „neka svi čekaju sve”.
 
@@ -158,7 +232,7 @@ Ako C stane, A i B čekaju zauvijek: isplata nikad ne prođe, korisnik nikad ne 
 ![](assets/properties.hr.svg){width=1040 fig-alt="Dogovor: nijedna dva ispravna člana ne odluče različito (sigurnost). Valjanost: odluka poštuje prijedloge, nije izmišljena (sigurnost). Okončanje: svaki ispravan član na kraju odluči (živost)."}
 
 ::: {.notes}
-Vrijeme: 20–23 min (3 min).
+Vrijeme: 22–24 min (2 min).
 
 Pitajte što bi korisnik budžeta radije prihvatio: da isplata kasni ili da prođu obje.
 
@@ -172,12 +246,15 @@ Kršenje sigurnosti uvijek pokazujemo konačnim dijelom izvođenja, npr. trenutk
 | „Svaki član odmah odluči svoj prijedlog.” | [dogovor]{.fragment fragment-index=1} | [B odluči [tx~1~]{.tx}, C odluči [tx~2~]{.tx}]{.fragment fragment-index=1} |
 | „Odluči [tx~1~]{.tx} bez obzira na prijedloge.” | [valjanost]{.fragment fragment-index=2} | [predložen je samo [tx~2~]{.tx}]{.fragment fragment-index=2} |
 | „Odluči tek kad svi glasaju isto.” | [okončanje]{.fragment fragment-index=3} | [C stane]{.fragment fragment-index=3} |
+| „Poredaj primljene prijedloge po fiksnom ključu i odluči prvi valjani.” | [dogovor]{.fragment fragment-index=4} | [B još nije primio [tx~2~]{.tx}, C jest]{.fragment fragment-index=4} |
 : {tbl-colwidths="[46,20,34]"}
 
 ::: {.notes}
-Vrijeme: 23–27 min (4 min).
+Vrijeme: 24–27 min (3 min).
 
 Dvije minute u parovima, zatim otkrivajte odgovore redak po redak.
+
+Četvrti prijedlog je dobar sastojak, ali nije protokol (pitanje nastavnika, 2026-11-11). Isto determinističko pravilo daje istu odluku samo nad istim skupom prijedloga. Ako je tx~2~ ispred tx~1~ po ključu, a B ga još nije primio, B odluči tx~1~, a C tx~2~. Bizantski A može uz to različitim članovima poslati različite prijedloge. Teški dio konsenzusa je dogovor o skupu ulaza, odnosno koliko dugo čekati; tu se vraćamo na okončanje i „FLP”. Ključ može biti i hash transakcije (predavanje 03). Sva ispravna strana mora izvršavati isti protokol, ali protokol ne mora biti deterministički: nasumični protokoli zaobilaze „FLP”.
 
 Treći prijedlog krši živost i kad se članovi ne slože: ako jedan glasa za tx~1~, a drugi za tx~2~, nitko ne skupi jednoglasnost. Pohvalite odgovore koji navedu konkretno izvođenje, a ne samo naziv svojstva.
 :::
@@ -209,7 +286,7 @@ Djelomično sinkrono (*partial synchrony*): mreža neko vrijeme može kasniti pr
 ![](assets/timing-models.hr.svg){width=1040 fig-alt="Prostorno-vremenski dijagram, B šalje, C prima. Sinkrono: poruka stiže unutar poznatog roka Δ. Asinkrono: poruka stiže kad stigne, bez gornje granice. Djelomično sinkrono: prije GST poruka kasni proizvoljno; od GST, kad se mreža smirila, stiže unutar roka Δ."}
 
 ::: {.notes}
-Vrijeme: 30–34 min (4 min).
+Vrijeme: 30–33 min (3 min).
 
 Pitajte koji je model u tablici iz predavanja 01 (redak Vrijeme: „nemamo poznat konačan rok dostave”). Asinkroni.
 
@@ -223,7 +300,7 @@ U **asinkronom** modelu svaki deterministički protokol za konsenzus može ne za
 ![](assets/flp-dilemma.hr.svg){width=1040 fig-alt="B nema glasa od C. Čeka dalje: možda zauvijek (C je stao). Odluči bez C: C je možda odlučio drukčije. B ne može razlikovati spor i zaustavljen čvor (lekcija 01)"}
 
 ::: {.notes}
-Vrijeme: 34–38 min (4 min).
+Vrijeme: 33–36 min (3 min).
 
 Neka studenti sami ispričaju oba ishoda prije nego što pokažete crtež.
 
@@ -235,17 +312,19 @@ Dokaz se oslanja na ono što smo vidjeli u predavanju 01: proces ne može razlik
 „FLP” **ne** kaže da je konsenzus nemoguć. Stvarni sustavi:
 
 - čuvaju sigurnost uvijek, a okončanje jamče kad se mreža smiri (djelomično sinkroni model);
-- istek roka (*timeout*) koriste samo za živost, npr. za zamjenu vođe;
+- istek roka (*timeout*) koriste samo za živost: pokreće novi krug glasanja, a nikad odluku;
 - ili koriste slučajnost i završavaju s vjerojatnošću 1.
 
 **Za budžet: dok mreža ne radi, isplata smije čekati, ali ne smije proći dvaput.**
 
 ::: {.notes}
-Vrijeme: 38–40 min (2 min).
+Vrijeme: 36–38 min (2 min).
 
 Pitajte koja od tri tvrdnje nije posljedica „FLP-a”: „konsenzus je nemoguć”, „asinkroni deterministički protokol može ne završiti”, „istek roka ne dokazuje pad”. Prva.
 
-„FLP” kaže da u potpuno asinkronom modelu deterministički protokol ne može jamčiti i sigurnost i okončanje u svakom izvođenju. Istek roka nikad nije razlog da se prekrši dogovor. Stanje „na čekanju” treba pokazati korisniku, kao u predavanju 01.
+„FLP” kaže da u potpuno asinkronom modelu deterministički protokol ne može jamčiti i sigurnost i okončanje u svakom izvođenju. Istek roka nikad nije razlog da se prekrši dogovor.
+
+Vođu ovdje namjerno ne uvodimo (nastavnik, 2026-11-26): govorimo o raspodijeljenom konsenzusu, a „vođa” studentima zvuči kao povratak koordinatora; osim toga nemaju svi protokoli vođu. Ako netko pita: mnogi protokoli rade u krugovima, a istek roka pokreće novi krug. Neki u svakom krugu ovlašćuju jednog predlagatelja, vođu, i istekom roka ga mijenjaju; u PBFT-u je vođa pogleda (*view*) v član v mod n ([PBFT 1999, §4 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Drugi nemaju vođu, npr. randomizirani protokoli iz treće točke. Ni vođa ne odlučuje sam: njegov prijedlog prolazi tek uz kvorum glasova. Pojam se uvodi tek uz PBFT. Stanje „na čekanju” treba pokazati korisniku, kao u predavanju 01.
 :::
 
 ## GST: pretpostavka za dokaz, ne postavka mreže {.illustrated-slide}
@@ -257,7 +336,7 @@ U praksi „zauvijek nakon GST” znači „dovoljno dugo da jedan krug završi�
 ![](assets/growing-timeouts.hr.svg){width=900 fig-alt="Tri kruga: istek roka 1 s neuspješan, 2 s neuspješan, 4 s uspješan; stvarno kašnjenje je 3 s i protokol ga ne zna. Neuspjeli krug udvostruči istek roka dok ne premaši stvarno kašnjenje"}
 
 ::: {.notes}
-Vrijeme: 40–43 min (3 min).
+Vrijeme: 38–40 min (2 min).
 
 Pitajte što sustav radi ako mreža nikad ne postane stabilna. Čeka; ne potvrđuje dvije isplate.
 
@@ -266,39 +345,159 @@ GST je alat modela, a ne svojstvo stvarne mreže. Nakon FLP-a Dwork, Lynch i Sto
 Protokol ne mora znati ni GST ni Δ: istek roka povećava nakon svakog neuspjelog kruga, npr. udvostručavanjem, dok ne premaši stvarno kašnjenje. Uvjet živosti u PBFT-u odgovara tome: kašnjenje ne smije neograničeno rasti brže od 2t ([PBFT 1999, §3](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Brojevi na slici su ilustracija.
 :::
 
+## Uloge i dostava glasova {.illustrated-slide}
+
+- **Član:** organizacija s kopijom stanja (A, B, C); glasa i odlučuje.
+- **Predlagatelj:** član koji šalje prijedlog, npr. B za [tx~1~]{.tx}. Uloga nije stalna: ovisno o protokolu, predlaže bilo koji član ili jedan član po krugu.
+
+![](assets/vote-delivery.hr.svg){width=720 fig-alt="Svatko svima: A, B i C šalju glas jedni drugima, a svaki član sam broji primljene glasove. Preko predlagatelja: A i C šalju glas predlagatelju B; B broji glasove i javlja odluku svima. Isto pravilo odlučivanja, dva načina dostave glasova"}
+
+Pravilo odlučivanja je isto (dva slajda dalje); preko predlagatelja ide manje poruka, ali mu vjerujemo da je ispravno brojao.
+
+::: {.notes}
+Vrijeme: 40–42 min (2 min).
+
+Slajd imenuje uloge i dva načina dostave glasova prije kvoruma, jer ih predavanje dalje koristi oba (nastavnik, 2026-11-26).
+
+Uloge u kontekstima predavanja: koordinator iz predavanja 01 bio je stalan i odlučivao sam; ovdje nema koordinatora. Član je jedna od organizacija A, B, C. Predlagatelj je član koji ima prijedlog; uz padove to može biti bilo koji član, a u simulaciji su to P₁ i P₂. Neki protokoli predlaganje u svakom krugu ograniče na jednog člana, vođu (npr. PBFT, slajd „Kako izgleda BFT protokol”); drugi nemaju vođu. Vođu ovdje namjerno ne imenujemo, jer zvuči kao koordinator (nastavnik, 2026-11-26). Kod bizantskih generala zapovjednik ima ulogu predlagatelja, a poručnici članova koji prepričavaju što su čuli. U PBFT-u vođa predlaže, a u fazama prepare i commit članovi glasove šalju svima ([PBFT 1999, §4.2](https://pmg.csail.mit.edu/papers/osdi99.pdf)).
+
+Dostava glasova: „svatko svima” koriste slajd „Kako izgleda dogovor bez koordinatora?”, animacija „Kvorumi korak po korak” i faze PBFT-a; svaki član sam izbroji kvorum i sam odluči, pa odluku nitko ne mora javljati. Cijena je n(n − 1) poruka po koraku. „Preko predlagatelja” koristi simulacija: članovi odgovaraju predlagatelju, on broji i javlja ishod. To je oko 2n poruka, ali pretpostavlja poštenog predlagatelja; bizantski predlagatelj mogao bi javiti kvorum koji nije skupio. Pitajte koji je način bliži koordinatoru iz predavanja 01 i zašto ipak nije isto: predlagatelj se mijenja i ne odlučuje bez glasova kvoruma.
+:::
+
 ## Kvorum: dovoljno glasova za odluku {.illustrated-slide}
 
 ::: {.definition number="2.2"}
 **Kvorum (*quorum*)**: skup članova čiji su glasovi za isti prijedlog dovoljni za odluku.
 :::
 
-**Uvjet sigurnosti:** svaka dva moguća kvoruma dijele **poštenog** člana. Na slici je to B, koji glasa samo za jedan prijedlog; u predavanju 01 bio je to A, koji je glasao dvaput.
+Uz [n = 3]{.expr} i pravilo „dva od tri” kvorum je bilo koji par članova. Unaprijed ne znamo koji će se skupiti: ovisi o tome čiji glasovi stignu prvi.
 
-![](assets/quorum-majority.hr.svg){width=680 fig-alt="Mogući kvorumi {A, B} za tx1 i {B, C} za tx2 dijele B. B je pošten i glasa samo za tx1: kvorum za tx1 je skupljen, a za tx2 ima samo C i ostaje nepotpun. Dvije većine od tri dijele člana; pošten član omogućuje samo jednu odluku"}
+![](assets/quorum-sets.hr.svg){width=760 fig-alt="Tri ploče s članovima A, B i C; u svakoj je zaokružen drugi par: kvorum {A, B}, kvorum {A, C}, kvorum {B, C}. n = 3, pravilo „dva od tri”: svaki par članova je kvorum"}
 
 ::: {.notes}
-Vrijeme: 43–45 min (2 min).
+Vrijeme: 42–43 min (1 min).
 
-Pitajte zašto „jedan od tri” nije kvorum. Dva takva skupa ne moraju se preklapati.
+Ovaj slajd samo uvodi pojam (nastavnik, 2026-11-25). Kvorum nije unaprijed određena skupina, nego bilo koji skup dovoljne veličine; uz n = 3 i pravilo „dva od tri” to su tri para. Koji će se kvorum stvarno skupiti, ovisi o tome čiji glasovi prvi stignu, pa u analizi moramo pretpostaviti bilo koji. Pitajte zašto „jedan od tri” nije kvorum: tada bi kvorum bio {A}, {B} ili {C}, a dva takva skupa nemaju zajedničkog člana. Odgovor vodi na sljedeći slajd.
+:::
 
-Kvorum mora biti dostupan: i kad f članova ne odgovara, ostali moraju moći skupiti kvorum, inače se krši okončanje. I dva kvoruma moraju se preklapati u poštenom članu, inače se krši dogovor. Uz n = 3 bez lažljivaca kvorumi {A, B} i {B, C} dijele B, koji glasa samo jednom, pa ne mogu proći obje isplate.
+## Pravilo odlučivanja: što član radi s glasovima
+
+Svaki član izvodi isto pravilo nad glasovima koje je **sam** primio:
+
+1. Od svakog člana broji **jedan** glas; drugi glas istog člana ne broji.
+2. Za svaki prijedlog broji primljene glasove.
+3. Dok nijedan prijedlog nema kvorum, **čeka** daljnje glasove.
+4. Čim neki prijedlog skupi kvorum, **odluči** ga; kasniji glasovi odluku ne mijenjaju.
+
+Kvorum nije vezan uz čvor. Ako A i B glasaju za [tx~1~]{.tx}, a C za [tx~2~]{.tx}, kad svi glasovi stignu, A, B i C izbroje **isti** kvorum {A,&nbsp;B} za [tx~1~]{.tx}. Uz dostavu preko predlagatelja ova četiri koraka izvodi samo predlagatelj, nad glasovima koje je primio, i odluku javlja ostalima.
+
+::: {.notes}
+Vrijeme: 43–44 min (1 min).
+
+Pravilo dosad nije bilo izrečeno (nastavnik, 2026-11-26): slajd „Kako izgleda dogovor bez koordinatora?” pita koliko glasova čekati, a slajd „Uloge i dostava glasova” kaže da je pravilo isto. Ovo je to pravilo. Korak 1 sprječava da isti član upotpuni kvorum dvaput. Korak 3 je razlog zašto kvorum mora biti dostupan (okončanje): ako ga nema, član čeka. Korak 4 daje nepromjenjivu odluku iz definicije konsenzusa.
+
+Kvorum je skup članova čije je glasove netko izbrojio, a ne nešto što pripada jednom čvoru. Primjer s A i B za tx~1~ i C za tx~2~: kad svi glasovi stignu, sva tri člana izbroje {A, B} za tx~1~. Ako C prvo primi glasove od A i C, to nije kvorum ni za jedan prijedlog, jer su glasovi za različite prijedloge; C čeka glas od B. Različiti čvorovi mogu izbrojiti različite kvorume za isti prijedlog, a za različite prijedloge samo kad se kvorumi ne preklapaju ili kad je u presjeku lažljivac; to pokazuju sljedeći slajdovi i primjer 4.
+:::
+
+## Preklapanje: zajednički član dvaju kvoruma {.illustrated-slide}
+
+![](assets/quorum-intersection.hr.svg){width=860 fig-alt="Obje ploče imaju n = 3 i članove A, B, C. Lijevo, kvorum 2 od 3: kvorum 1 = {A, B} (plavo) i kvorum 2 = {A, C} (narančasto) dijele A (zeleno); A glasa jednom, pa odluka može biti samo jedna. Desno, kvorum 1 od 3: kvorum 1 = {B} i kvorum 2 = {C} nemaju zajedničkog člana, pa B odluči tx1, a C tx2. n = 3: hoće li se kvorumi preklapati, ovisi o veličini kvoruma"}
+
+::: {.definition number="2.3"}
+**Preklapanje (presjek)**: dva kvoruma se preklapaju ako imaju barem jednog zajedničkog člana.
+:::
+
+::: {.notes}
+Vrijeme: 44–45 min (1 min).
+
+Primjer prije pojma (nastavnik, 2026-11-26): sljedeći slajd precizira koja se dva kvoruma moraju preklapati i u kakvom članu, pa pojam mora biti uveden prije. Obje ploče imaju tri člana; razlika je samo u veličini kvoruma. Obrubi pokazuju gdje leže dva moguća kvoruma, a ne tko je za što glasao. Lijevo, kvorum 2 od 3: {A, B} i {A, C} dijele A. Pošten A glasa jednom, odnosno svim članovima šalje isti glas, pa taj glas upotpunjuje najviše jedan od dvaju kvoruma. Desno, kvorum 1 od 3: {B} i {C} nemaju zajedničkog člana. B izbroji svoj glas za tx~1~ i odluči, C svoj za tx~2~ i odluči; nijedan glas ne veže ta dva kvoruma. Kvorum broji svaki član sam, nad glasovima koje je primio, pa dva kvoruma mogu izbrojiti različiti članovi. Lažljivac ne glasa jednom nego proturječno: B-u šalje tx~1~, a C-u tx~2~ (dvoličnost, *equivocation*). Pitajte: što ako je zajednički član A lažljivac? Odgovor dolazi uz bizantske članove.
+:::
+
+## Koji se kvorumi moraju preklapati i što to jamči {.illustrated-slide}
+
+Preklapanje koje smo upravo vidjeli ne smije ovisiti o sreći. **Tvrdnja:** broj članova i veličinu kvoruma biramo tako da se **svaka dva** kvoruma preklapaju u barem jednom **poštenom** članu. Pošten član šalje jedan glas, isti svima.
+
+- **Svaka dva:** uz [n = 3]{.expr} i kvorum 2 kvorumi su {A,&nbsp;B}, {A,&nbsp;C} i {B,&nbsp;C}; svaka dva dijele jednog člana.
+- **Blaži uvjet:** nije nužno da svi kvorumi imaju zajedničkog člana, dovoljno je da ga ima svaka dva. Ovdje nijedan član nije u sva tri.
+- **Što jamči:** ako je itko izbrojio kvorum za [tx~1~]{.tx}, nitko nikad ne izbroji kvorum za [tx~2~]{.tx}: **dogovor**.
+- **Što ne jamči:** da itko odluči; kvorum mora biti dostupan (**okončanje**).
+
+Koliko članova treba, ovisi o tome smiju li članovi samo stati ili i lagati.
+
+::: {.notes}
+Vrijeme: 45–46 min (1 min).
+
+Tvrdnja (nastavnik, 2026-11-25) objedinjuje oba praga koja slijede. Bez koordinatora nitko ne vidi sve glasove, a svaki član odlučuje iz svoje memorije. Ako se dva kvoruma ne preklapaju, dvije skupine mogu svaka skupiti kvorum za svoj prijedlog i nijedna ne zna za drugu. Zajednički pošteni član jedina je veza: njegov jedini glas može upotpuniti najviše jedan od dvaju kvoruma.
+
+Kvorum nije objekt u memoriji čvora: čvor pamti primljene glasove i za svaki prijedlog broji koliko ih ima. Jedan čvor može izbrojiti više kvoruma, ali samo za isti prijedlog (ako svi glasaju za tx~1~, C vidi {A, B}, {A, C} i {B, C}). Opasni su kvorumi za različite prijedloge, svejedno broji li ih isti član ili dva različita. „Svaka dva” odnosi se na sve parove mogućih kvoruma, jer unaprijed ne znamo koji će se skupiti.
+
+Zašto „svaka dva”, a ne „svi kvorumi dijele poštenog člana” (pitanje nastavnika, 2026-11-25)? Drugo bi značilo da postoji jedan član u svakom kvorumu. To nije potrebno: uz n = 3 nijedan član nije u sva tri kvoruma, a sustav je siguran, jer proturječje uvijek nastaje iz dviju odluka, dakle iz dva kvoruma. I bilo bi štetno: član koji je u svakom kvorumu je koordinator. Kad padne, nitko ne odlučuje; kad laže, sam bira ishod.
+
+Preklapanje jamči sigurnost, ne živost. Uz padove svi su pošteni, pa je dovoljan bilo koji zajednički član (n ≥ 2f + 1, sljedeći slajd i primjeri 1–2). Uz lažljivce presjek mora imati barem f + 1 člana (n ≥ 3f + 1, primjeri 3–4 nakon bizantskih generala). Razmatramo jedan krug glasanja; u protokolima s više krugova presjek osigurava i da novi krug sazna za već odlučenu vrijednost (simulacija).
 :::
 
 ## Uz padove: [n ≥ 2f + 1]{.expr} {.illustrated-slide}
 
-Toleriramo **padove**, ali svi su članovi **pošteni**. Ne znamo koji će pasti, nego samo koliko najviše: [f]{.expr}. Zato [n]{.expr} i kvorum biramo tako da uvjet vrijedi za svaki raspored kvarova.
+Pasti smije najviše [f]{.expr} članova, ne znamo kojih; svi su **pošteni**.
 
 1. **Živost:** čekamo najviše [n − f]{.expr} glasova, jer [f]{.expr} članova možda nikad ne odgovori.
-2. **Sigurnost:** dva kvoruma [n − f]{.expr} dijele barem [n − 2f]{.expr} članova. Kako nitko ne laže, dovoljan je jedan zajednički: **[n ≥ 2f + 1]{.expr}**.
+2. **Sigurnost:** dva kvoruma imaju zajedno [2(n − f)]{.expr} mjesta, a članova je samo [n]{.expr}, pa je barem [2(n − f) − n = n − 2f]{.expr} članova u oba. Kako nitko ne laže, dovoljan je jedan zajednički: **[n ≥ 2f + 1]{.expr}**.
 
-![](assets/crash-threshold.hr.svg){width=740 fig-alt="n = 3, f = 1: A i B rade, C je pao, kvorum 2 = n − f. n = 5, f = 2: A, B i C rade, D i E su pali, kvorum 3 = n − f. Uz padove: n ≥ 2f + 1, kvorum je većina"}
+![](assets/crash-threshold.hr.svg){width=720 fig-alt="Najgori slučaj, kvorumi na suprotnim krajevima. n = 4, f = 2, veličina kvoruma 2: kvorum 1 = {A, B} dok C i D šute, kvorum 2 = {C, D} dok A i B šute; 2 + 2 − 4 = 0, nema zajedničkog člana. n = 5, f = 2, veličina kvoruma 3: kvorum 1 = {A, B, C} dok D i E šute, kvorum 2 = {C, D, E} dok A i B šute; 3 + 3 − 5 = 1, zajednički je C. Dva kvoruma n − f dijele barem 2(n − f) − n = n − 2f članova"}
 
 ::: {.notes}
-Vrijeme: 45–49 min (4 min).
+Vrijeme: 46–48 min (2 min).
 
-Izvedite nejednakost na ploči zajedno sa studentima, korak po korak.
+Izvedite nejednakost na ploči zajedno sa studentima, korak po korak. Crtež prikazuje najgori slučaj (nastavnik, 2026-11-26): dva kvoruma gurnuta na suprotne krajeve, svaki skupljen dok ostalih f članova šuti (pali su ili kasne). Bilo koji drugi raspored dijeli barem toliko članova.
 
-Neka do f članova može stati, a nijedan ne laže. Dva kvoruma veličine n − f preklapaju se ako zajedno imaju više od n članova. Najmanji takav n je 2f + 1, a kvorum je većina, f + 1. U djelomično sinkronom modelu uz padove upravo je to granica ([DLS 1988, Tablica I](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)).
+Neka do f članova može stati, a nijedan ne laže. Dva kvoruma veličine n − f zajedno imaju 2(n − f) mjesta, a članova je samo n, pa barem 2(n − f) − n = n − 2f članova mora biti u oba. Preklapaju se, dakle, ako je n − 2f ≥ 1. Provjera na brojevima: n = 4, f = 2 daje 0 (dva para članova bez zajedničkog člana); n = 5, f = 2 daje 1; n = 3, f = 1 daje 1. Najmanji takav n je 2f + 1, a kvorum je većina, f + 1. U djelomično sinkronom modelu uz padove upravo je to granica ([DLS 1988, Tablica I](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)).
+:::
+
+## Primjer 1: padovi, [n = 3, f = 0]{.expr} {.illustrated-slide}
+
+Nitko ne pada, kvorum 2: [3 ≥ 2 · 0 + 1]{.expr} ✓. Svaki član broji glasove koje je primio.
+
+![](assets/quorum-overlap.hr.svg){width=1100 fig-alt="Članovi A, B i C; A i B glasaju tx1, C glasa tx2. Svaki u svojoj memoriji broji: tx1 ima glasove A i B, 2, kvorum; tx2 ima glas C, 1, premalo. Svi odluče tx1. Za tx2 trebao bi i glas od B, a B je već glasao za tx1. Padovi, f = 0: nitko ne pada; 3 ≥ 2 · 0 + 1"}
+
+::: {.notes}
+Vrijeme: 48–49 min (1 min).
+
+Prođite slikom član po član. A i B glasaju za tx~1~, C za tx~2~. Kad svi prime sve glasove, svaki izbroji isto: tx~1~ ima dva glasa (A, B), tx~2~ samo jedan (C). Dva glasa za tx~2~ mogao bi dati samo skup {B, C}, ali B je već glasao za tx~1~. C je glasao drukčije, a odlučio isto: to je dogovor iz definicije. Uz f = 0 nejednakost vrijedi s velikom rezervom; zanimljiv je sljedeći primjer.
+:::
+
+## Primjer 2: padovi, [n = 3, f = 1]{.expr} {.illustrated-slide}
+
+[C]{.org} glasa za [tx~2~]{.tx} i zatim padne (sivo). Kvorum je [n − f = 2]{.expr}: [3 ≥ 2 · 1 + 1]{.expr} ✓.
+
+![](assets/quorum-crash.hr.svg){width=1100 fig-alt="Članovi A i B glasaju tx1 i broje: tx1 ima glasove A i B, 2, kvorum; tx2 ima glas C, 1, premalo; odluče tx1. Član C (sivo) glasao je tx2, zatim pao i više ne odgovara; ne odlučuje. Kvorum 2 = n − f skupi se bez C; {A, C} i {B, C} dijele A ili B. Padovi, f = 1: C je pao; 3 ≥ 2 · 1 + 1"}
+
+**Živost:** kvorum se skupi bez C. **Sigurnost:** drugi mogući kvorum, {A,&nbsp;C} ili {B,&nbsp;C}, dijeli A ili B, a oni su već glasali za [tx~1~]{.tx}.
+
+::: {.notes}
+Vrijeme: 49–51 min (2 min).
+
+Ovo je granični slučaj n = 2f + 1. Protokol ne zna hoće li C pasti, pa ne smije čekati sva tri glasa; čeka n − f = 2. Pao član ne laže: prije pada glasao je samo jednom. Zato je dovoljan bilo koji zajednički član, kao na slajdu s tvrdnjom. Pitajte: što bi se dogodilo uz kvorum 3? A i B čekali bi C zauvijek (okončanje). A uz kvorum 1? {A} i {C} se ne preklapaju, pa bi A mogao odlučiti tx~1~, a C prije pada tx~2~ (dogovor).
+:::
+
+## Simulacija: zašto se kvorumi moraju preklapati {.quorum-sim-slide}
+
+```{=html}
+<div class="qs" data-mode="crash"></div>
+<script src="assets/quorum-sim.js"></script>
+```
+
+[**Napomena:** glasove ovdje skuplja predlagatelj (dostava preko predlagatelja). Članovi smiju samo pasti; nitko ne laže.]{style="font-size:0.62em;line-height:1.3;display:block"}
+
+::: {.notes}
+Vrijeme: 51–53 min (2 min).
+
+Interaktivna simulacija samo za model padova (nastavnik, 2026-11-26): lažljivci se uvode tek uz bizantske generale, pa ova verzija nema klizač b ni stanje „laže”; isti alat s lažljivcima ponavlja se nakon primjera 4. Nitko ne laže; pao član ne odgovara. Pokažite redom: scenarij „Padovi s preklapanjem, n = 3” (f = 1, pa q = 2): kvorum 1 = {A, B} potvrđuje 1, kvorum 2 = {B, C} nailazi na B, koji je već prihvatio 1, pa P₂ nastavlja s 1. Zatim „Padovi bez preklapanja, n = 2” (f = 1, pa q = 1; 2 < 2 · 1 + 1): {A} i {B} nemaju zajedničkog člana i potvrđuju 1 i 0. Scenariji koriste najmanji n koji još pokazuje pojavu (nastavnik, 2026-11-25). Pravilo protokola je uvijek uključeno (nastavnik, 2026-11-26): član pamti što je prihvatio i javlja to novom predlagatelju, koji tu vrijednost mora preuzeti. Presjek osigurava zajedničkog člana, a to pravilo osigurava da taj član prenese prethodnu odluku; bez njega bi B u oba kvoruma prihvatio i 1 i 0.
+
+Glasove skuplja predlagatelj (slajd „Uloge i dostava glasova”): manje poruka (oko 2n po koraku umjesto n² kad svatko šalje svima) i jedan prijedlog po krugu. Uz padove predlagatelju možemo vjerovati da je stvarno skupio kvorum.
+
+Naglasite da kvorum 1 i kvorum 2 nisu unaprijed zadane skupine ni dvije obvezne faze algoritma, nego dva moguća ishoda prikupljanja odgovora: ovisi o tome tko prvi odgovori. Zato analiziramo bilo koja dva. Simulacija razlikuje primitak zahtjeva, prihvaćanje vrijednosti i konačnu potvrdu. Scenariji se izvode jedan za drugim; istodobni predlagatelji traže brojeve rundi (npr. Paxos) i nisu dio ovog predavanja.
+
+Upravljanje: klizači mijenjaju n i f (koliko članova smije pasti); kvorum se ne bira zasebno, nego je q = n − f. Okvir s formulama provjerava presjek (barem 1 član), sigurnost n ≥ 2f + 1 i stvarni broj palih članova. „Sljedeći korak” ide događaj po događaj, „Pokreni simulaciju” ih vrti sve. Reci „Prvi odgovaraju P₁/P₂” imaju po jedan gumb za svakog člana: istaknuti su u kvorumu, a klik člana dodaje ili uklanja. Red „Stanje” mijenja stanje člana redom radi → pao → pada nakon P₁; isto radi i klik na člana na slici. Zanimljiv zadatak: u scenariju „Padovi s preklapanjem” neka B padne nakon kvoruma 1; kvorum 2 tada mora biti {A, C}, a A je već prihvatio 1 (2 + 2 − 3 = 1).
 :::
 
 ## Vježba: koliko padova podnosimo?
@@ -312,28 +511,14 @@ Neka do f članova može stati, a nijedan ne laže. Dva kvoruma veličine n − 
 [Četvrti član ne povećava [f]{.expr}, a povećava kvorum: zato se uz padove često bira neparan [n]{.expr}.]{.fragment fragment-index=3}
 
 ::: {.notes}
-Vrijeme: 49–52 min (3 min).
+Vrijeme: 53–55 min (2 min).
 
 Prvo n = 5, zatim n = 7, a n = 4 kao pitanje za brže studente. Za n = 4 dobivamo isti f kao za n = 3.
 :::
 
-## Zašto većina ne pomaže uz lažljivca {.illustrated-slide}
-
-Uz padove je bio dovoljan jedan zajednički član. Kvorumi {A, B} i {A, C} se preklapaju, ali u presjeku je samo bizantski A.
-
-**Uz [f]{.expr} lažljivaca presjek mora imati barem [f + 1]{.expr} člana: tada barem jedan od njih nije lažljivac.**
-
-![](assets/byz-overlap.hr.svg){width=760 fig-alt="Kvorum za tx1: A i B; kvorum za tx2: A i C; u presjeku je A, koji je bizantski i glasa za oba. Presjek postoji, ali je u njemu samo član koji laže"}
-
-::: {.notes}
-Vrijeme: 52–55 min (3 min).
-
-Pitajte koliko bi članova presjek morao imati uz f = 2. Tri.
-
-Preklapanje u bilo kojem članu nije dovoljno: treba preklapanje u poštenom članu. Ako presjek ima f + 1 člana, svih f lažljivaca ne može ga popuniti.
-:::
-
 ## Problem bizantskih generala {.illustrated-slide}
+
+[Dosad su članovi smjeli samo stati. Što ako član laže, kao A u predavanju 01?]{.bridge}
 
 Lamport, Shostak i Pease traže dva uvjeta, u radu nazvana IC1 i IC2 (*interactive consistency*):
 
@@ -344,7 +529,7 @@ Lamport, Shostak i Pease traže dva uvjeta, u radu nazvana IC1 i IC2 (*interacti
 ![](assets/generals.hr.svg){width=860 fig-alt="Zapovjednik šalje zapovijed „napad” poručniku 1 i poručniku 2; poručnici prepričavaju jedan drugome što su čuli. Lamport, Shostak i Pease (1982): izdajica može biti i zapovjednik"}
 
 ::: {.notes}
-Vrijeme: 55–59 min (4 min).
+Vrijeme: 55–58 min (3 min).
 
 Na ploči spojite uvjet 1 (IC1) s dogovorom i uvjet 2 (IC2) s valjanošću. IC je kratica za *interactive consistency* (interaktivna konzistentnost), naziv koji rad daje ovim dvama uvjetima.
 
@@ -358,7 +543,7 @@ Bez potpisanih poruka poručnik 1 ne zna je li izdajica zapovjednik ili poručni
 ![](assets/generals-two-views.hr.svg){width=1040 fig-alt="Slučaj a: odan zapovjednik šalje napad, izdajica poručnik 2 javlja poručniku 1 da je zapovjednik rekao povlačenje. Slučaj b: zapovjednik izdajica šalje napad poručniku 1 i povlačenje poručniku 2, koji to iskreno prenosi. Poručnik 1 u oba slučaja vidi isto"}
 
 ::: {.notes}
-Vrijeme: 59–63 min (4 min).
+Vrijeme: 58–62 min (4 min).
 
 Dvoje studenata neka glume poručnika 1 u oba slučaja i objasne zašto ne mogu odlučiti drukčije.
 
@@ -367,19 +552,68 @@ U slučaju a vrijedi IC2, pa poručnik 1 mora napasti. Slučaj b izgleda mu jedn
 
 ## Uz bizantske članove: [n ≥ 3f + 1]{.expr} {.illustrated-slide}
 
-Ista dva koraka kao uz padove, uz stroži uvjet presjeka:
+[f]{.expr} sada broji **sve** neispravne članove: one koji lažu, šute ili su pali, u bilo kojoj kombinaciji.
 
 1. **Živost:** i dalje čekamo najviše [n − f]{.expr} glasova.
-2. **Sigurnost:** presjek [n − 2f]{.expr} mora biti veći od [f]{.expr}, pa je barem jedan zajednički član pošten: **[n ≥ 3f + 1]{.expr}**, kvorum **[2f + 1]{.expr}**.
+2. **Sigurnost:** dva kvoruma i dalje dijele barem [n − 2f]{.expr} članova, ali do [f]{.expr} njih smije lagati. Da bi barem jedan bio pošten, [n − 2f ≥ f + 1]{.expr}: **[n ≥ 3f + 1]{.expr}**, kvorum **[2f + 1]{.expr}**.
 
-![](assets/byz-threshold.hr.svg){width=900 fig-alt="n = 4, f = 1: kvorum za tx1 je B, A, C; kvorum za tx2 je A, C, D; presjek je A i C (f + 1 = 2), barem jedan pošten. Uz bizantske članove: n ≥ 3f + 1, kvorum 2f + 1"}
+![](assets/byz-threshold.hr.svg){width=720 fig-alt="Najgori slučaj, kvorumi na suprotnim krajevima, a B je lažljivac. n = 3, f = 1, veličina kvoruma 2: kvorum 1 = {A, B} dok C šuti, kvorum 2 = {B, C} dok A šuti; 2 + 2 − 3 = 1, presjek je samo lažljivac B. n = 4, f = 1, veličina kvoruma 3: kvorum 1 = {A, B, C} dok D šuti, kvorum 2 = {B, C, D} dok A šuti; 3 + 3 − 4 = 2, presjek je B i C, a C je pošten"}
 
 ::: {.notes}
-Vrijeme: 63–67 min (4 min).
+Vrijeme: 62–66 min (4 min).
 
-Izvedite nejednakost na ploči uz prethodnu za padove i usporedite korake.
+Izvedite nejednakost na ploči uz prethodnu za padove i usporedite korake. Crtež je isti najgori slučaj kao uz padove (nastavnik, 2026-11-26), ali je zajednički član B lažljivac.
+
+Što broji f (pitanje nastavnika, 2026-11-26): sve neispravne članove zajedno. Bizantski član smije učiniti bilo što, pa i samo stati, pa je pad poseban slučaj; prag vrijedi za svaku mješavinu lažljivaca i palih. Članovi koji „šute” na crtežu ne moraju biti neispravni: mogu biti pošteni, a samo spori. Zato je najgori slučaj gori nego uz padove: kvorum se skupi bez f poštenih, ali sporih članova, a u njemu je do f lažljivaca. Ako lažljivce i pale brojimo odvojeno (b i f), dovoljno je n ≥ 2f + 3b + 1; to provjerava simulacija s lažljivcima.
 
 Protokol i dalje čeka samo n − f glasova, jer f članova može šutjeti. Dva kvoruma te veličine dijele barem 2(n − f) − n = n − 2f članova. Da bi u presjeku bio pošten, n − 2f > f, tj. n > 3f. Za f = 1: četiri člana, kvorum tri, presjek dva, najviše jedan laže. Castro i Liskov navode isti argument ([PBFT 1999, §3](https://pmg.csail.mit.edu/papers/osdi99.pdf)), a rezultat se slaže s 3m + 1 iz LSP 1982.
+:::
+
+## Primjer 3: lažljivci, [n = 3, f = 0]{.expr} {.illustrated-slide}
+
+Isto izvođenje kao u primjeru 1, ali u modelu s lažljivcima: [3 ≥ 3 · 0 + 1]{.expr} ✓. Uz [f = 0]{.expr} nitko ne laže, pa je svaki zajednički član pošten.
+
+![](assets/quorum-honest.hr.svg){width=1100 fig-alt="Članovi A, B i C; A i B glasaju tx1, C glasa tx2. Svaki broji: tx1 ima glasove A i B, 2, kvorum; tx2 ima glas C, 1, premalo. Svi odluče tx1. Zajednički član B je pošten i glasa samo jednom. Lažljivci, f = 0: nitko ne laže; 3 ≥ 3 · 0 + 1"}
+
+::: {.notes}
+Vrijeme: 66–67 min (1 min).
+
+Uz f = 0 modeli padova i lažljivaca se ne razlikuju: nitko ne pada i nitko ne laže, pa je izvođenje isto kao u primjeru 1. Razlika se pojavljuje tek uz f = 1, na sljedećem slajdu. Pitajte prije prelaska: koliko je članova potrebno uz jednog lažljivca? Četiri.
+:::
+
+## Primjer 4: lažljivci, [n = 3, f = 1]{.expr} {.illustrated-slide}
+
+[A]{.org} laže (crveno): B-u šalje glas za [tx~1~]{.tx}, a C-u za [tx~2~]{.tx}. [3 < 3 · 1 + 1 = 4]{.expr} ✗.
+
+![](assets/quorum-liar.hr.svg){width=1100 fig-alt="Član A (crveno) je lažljivac: B-u šalje tx1, C-u tx2, glasa za oba. Član B glasa tx1; tx1 ima glasove A i B, 2, kvorum; odluči tx1. Član C glasa tx2; tx2 ima glasove A i C, 2, kvorum; odluči tx2. Kvorumi {A, B} i {A, C} dijele samo A, a A laže: 140 iz 100. Lažljivci, f = 1: 3 < 3 · 1 + 1 = 4"}
+
+**Nijedan kvorum ne radi:** kvorum 2 krši dogovor (presjek je samo A); kvorum 3 traži i A-ov glas, a A može šutjeti, pa nitko ne odluči.
+
+::: {.notes}
+Vrijeme: 67–69 min (2 min).
+
+Ovo je izvođenje iz predavanja 01, sada pročitano kroz tvrdnju. Uz kvorum 2 svaka dva kvoruma dijele točno jednog člana, a taj član može biti lažljivac; njegov „zajednički” glas upotpuni oba kvoruma. B lokalno izbroji kvorum {A, B} za tx~1~, C lokalno izbroji kvorum {A, C} za tx~2~ i nijedan ne zna za drugog. Uz kvorum 3 lažljivac ne mora lagati, dovoljno je da šuti. Manji kvorum krši dogovor, veći okončanje, pa uz n = 3 i jednog lažljivca nijedno pravilo brojanja ne radi; treba četvrti član. Preklapanje u bilo kojem članu nije dovoljno: presjek mora imati f + 1 člana, da ga svih f lažljivaca ne može popuniti.
+
+Pitajte koliko bi članova presjek morao imati uz f = 2. Tri. Sljedeći slajd dodaje D: n = 4 = 3f + 1.
+:::
+
+## Simulacija s lažljivcima {.quorum-sim-slide}
+
+```{=html}
+<div class="qs" data-mode="byz"></div>
+<script src="assets/quorum-sim.js"></script>
+```
+
+[**Napomena:** predlagatelji P₁ i P₂ ovdje su pošteni; lažu samo članovi. Lažljivi predlagatelj mogao bi slagati da je skupio kvorum, pa BFT protokoli glasove šalju svima (PBFT) ili ih potpisuju.]{style="font-size:0.62em;line-height:1.3;display:block"}
+
+::: {.notes}
+Vrijeme: 69–70 min (1 min).
+
+Ista simulacija kao uz padove, sada s klizačem b i stanjem „laže” (nastavnik, 2026-11-26). Pokažite „Lažljivac, n = 3” (b = 1, q = 2): kvorumi {A, B} i {A, C} dijele samo lažljivca A, koji svakom predlagatelju kaže „još ništa nisam prihvatio”, pa nastaju 1 i 0, kao u primjeru 4. Zatim „Lažljivac, n = 4” (q = 3): kvorumi {A, B, C} i {A, C, D} dijele i poštenog C, koji prenese 1. Presjek mora imati barem b + 1 člana, da u njemu bude pošten.
+
+Kvorum je q = n − f − b, jer i lažljivac smije šutjeti (nastavnik, 2026-11-25). Okvir s formulama provjerava presjek (barem b + 1 član), sigurnost n ≥ 2f + 3b + 1 (uz b = 0 to je n ≥ 2f + 1, uz f = 0 n ≥ 3b + 1; izvod: 2(n − f − b) − n ≥ b + 1) i stvarni broj palih i lažljivih članova. Lažljivac (crveno) svakom predlagatelju kaže „još ništa nisam prihvatio” i prihvaća sve; izmišljanje vrijednosti nije modelirano, jer bi tražilo potvrde kao u PBFT-u. Red „Stanje” sada ide radi → pao → pada nakon P₁ → laže.
+
+Zašto su predlagatelji pošteni: uz dostavu preko predlagatelja bizantski predlagatelj može tvrditi da ima kvorum koji nema. Zato PBFT u fazama prepare i commit šalje glasove svima ([PBFT 1999, §4.2](https://pmg.csail.mit.edu/papers/osdi99.pdf)), a drugi protokoli koriste potpisane glasove. Lažljivci u simulaciji su samo članovi, nikad predlagatelji.
 :::
 
 ## Naš budžet s četiri organizacije {.illustrated-slide}
@@ -391,7 +625,7 @@ Dodajemo D. A je i dalje bizantski, kvorum je tri.
 ![](assets/four-orgs.hr.svg){width=920 fig-alt="A (bizantski) šalje DA za tx1 B-u i DA za tx2 C-u; D šalje DA za tx1 B-u; C traži glas za tx2 od D, D odbija jer je već glasao za v7; A + B + D = 3, tx1 konačan; B i D imaju tx1 v8, C ima samo 2 glasa za tx2. Četiri organizacije: pošten D ne glasa dvaput, tx2 ne skupi kvorum"}
 
 ::: {.notes}
-Vrijeme: 67–71 min (4 min).
+Vrijeme: 70–74 min (4 min).
 
 Pitajte što bi se dogodilo da D glasa za tx~2~ prije nego što primi zahtjev od B. Tada tx~1~ ne skupi kvorum, a tx~2~ prođe; obje isplate nikad.
 
@@ -406,10 +640,10 @@ A ne mora lagati: može i šutjeti da odluka zapne.
 
 [f]{.expr} broji **sve** neispravne članove: pad poštenog člana troši isti [f]{.expr} kao laž. Ako su neispravna dva (jedan laže, drugi je pao), sustav staje, ali ne donosi proturječne odluke.
 
-![](assets/silent-member.hr.svg){width=900 fig-alt="A šuti; B, C i D zajedno čine 3 = 2f + 1 glasa i donose odluku. n − f = 3 poštenih dovoljno je za kvorum i bez A"}
+![](assets/silent-member.hr.svg){width=900 fig-alt="A (bizantski, crveno) šuti; B, C i D zajedno čine 3 = 2f + 1 glasa i donose odluku. n − f = 3 poštenih dovoljno je za kvorum i bez A"}
 
 ::: {.notes}
-Vrijeme: 71–73 min (2 min).
+Vrijeme: 74–76 min (2 min).
 
 Pitajte zašto kvorum ne smije biti sva četiri člana. Jedan šutljiv član tada bi zaustavio sve.
 
@@ -426,7 +660,7 @@ Primjer za drugu rečenicu: A laže, a pošteni B padne. C i D imaju samo dva gl
 ```
 
 ::: {.notes}
-Vrijeme: 73–74 min (1 min).
+Vrijeme: 76–77 min (1 min).
 
 Prvi slajd animacije. Svaka strelica naprijed izvodi jedan korak: prijedloge, zatim glas po glas, na kraju ishod. Animacija stane nakon svakog koraka, a tekst kaže što slijedi. Nema središnje kutije s glasovima: svaki član svima šalje glas i sam broji primljene glasove (brojač ispod čvora), a odlučuje kad vidi kvorum. Dok scena miruje, pitajte što će odlučiti svaki član.
 
@@ -440,7 +674,7 @@ Ovdje: model padova, n = 3, f = 1, kvorum 2. C je pao; A i B odlučuju bez njega
 ```
 
 ::: {.notes}
-Vrijeme: 74–75 min (1 min).
+Vrijeme: 77–78 min (1 min).
 
 Svi su pošteni. B svima šalje isti glas za tx~1~, pa svaki član vidi dva glasa za tx~1~ i jedan za tx~2~. I C, koji je predložio tx~2~, odlučuje tx~1~: konsenzus. Pitajte: zašto je dovoljno da je zajednički član B pošten?
 :::
@@ -452,7 +686,7 @@ Svi su pošteni. B svima šalje isti glas za tx~1~, pa svaki član vidi dva glas
 ```
 
 ::: {.notes}
-Vrijeme: 75–76 min (1 min).
+Vrijeme: 78–79 min (1 min).
 
 Isti prag uz lažljivca. A je dvoličan (*equivocation*): B-u šalje glas za tx~1~, a C-u za tx~2~. B i C lokalno vide kvorum za različite prijedloge: 140 iz 100, kao u predavanju 01. Zaustavite se nakon A-ova glasa i pitajte što sada vidi B, a što C.
 :::
@@ -464,7 +698,7 @@ Isti prag uz lažljivca. A je dvoličan (*equivocation*): B-u šalje glas za tx~
 ```
 
 ::: {.notes}
-Vrijeme: 76–77 min (1 min).
+Vrijeme: 79–80 min (1 min).
 
 n = 3f + 1 = 4, kvorum 3. A je opet dvoličan, ali B i D vide tri glasa za tx~1~, a C samo po dva i čeka. Proturječne odluke nema. U stvarnom protokolu (PBFT) C kasnije sustigne ostale; animacija prikazuje jedan krug glasanja.
 :::
@@ -476,7 +710,7 @@ n = 3f + 1 = 4, kvorum 3. A je opet dvoličan, ali B i D vide tri glasa za tx~1~
 ```
 
 ::: {.notes}
-Vrijeme: 77–78 min (1 min).
+Vrijeme: 80–81 min (1 min).
 
 A šuti. B, C i D razmijene glasove i svaki vidi kvorum od tri: prag čuva i okončanje. Pitajte zašto kvorum ne smije biti četiri.
 :::
@@ -488,7 +722,7 @@ A šuti. B, C i D razmijene glasove i svaki vidi kvorum od tri: prag čuva i oko
 ```
 
 ::: {.notes}
-Vrijeme: 78–79 min (1 min).
+Vrijeme: 81–82 min (1 min).
 
 A laže, a pošteni D je pao: neispravna su dva, više od f. B i C vide samo po dva glasa i nitko ne odlučuje. Sustav staje, ali ne donosi proturječne odluke.
 :::
@@ -500,7 +734,7 @@ A laže, a pošteni D je pao: neispravna su dva, više od f. B i C vide samo po 
 ```
 
 ::: {.notes}
-Vrijeme: 79–80 min (1 min).
+Vrijeme: 82–83 min (1 min).
 
 Slobodni način: klik na člana mijenja njegovo stanje (ispravan → pao → laže → šuti), klizači mijenjaju n i f. Zadatak: pronađite najmanji n uz koji dva lažljivca ne mogu izazvati proturječne odluke (n = 7, f = 2). Pravila animacije: pošten predlagatelj glasa za svoj prijedlog, ostali pošteni za prvi prijedlog; lažljivac svakom primatelju šalje glas za ono za što je taj primatelj glasao; pali i šutljivi ne šalju ništa.
 :::
@@ -518,7 +752,7 @@ Dwork, Lynch i Stockmeyer (1988), Tablica I, pojednostavljeno; asinkrono = deter
 **Potpisi ne uklanjaju prag [3f + 1]{.expr} u djelomično sinkronoj mreži.**
 
 ::: {.notes}
-Vrijeme: 80–82 min (2 min).
+Vrijeme: 83–85 min (2 min).
 
 Neka studenti pronađu redak i stupac za naš budžet: bizantski, djelomično sinkrono, bez potpisa.
 
@@ -532,7 +766,7 @@ Isto opažanje: B nema glas od C. Razlika je u tome **smije li istek roka utjeca
 ![](assets/timing-algorithms.hr.svg){width=1000 fig-alt="Isto opažanje, B nema glas od C, dva algoritma. Sinkroni: zna rok Δ, nakon Δ zaključi da je C pao, odluči bez C; ispravno samo ako je Δ stvarna granica. Djelomično sinkroni: ne zna rok Δ, na isteku roka pokreće novi krug s duljim rokom, odlučuje tek s 2f + 1 glasova; istek roka nikad ne mijenja odluku. Vrijeme smije ubrzati odluku, ali je ne smije učiniti pogrešnom"}
 
 ::: {.notes}
-Vrijeme: 82–85 min (3 min).
+Vrijeme: 85–88 min (3 min).
 
 Pitajte: što bi na budžetu značilo pravilo „ako C ne odgovori za 3 s, C je pao, odluči bez njega”? Ako je C samo spor, možda je već sudjelovao u drugoj odluci: dvije isplate.
 
@@ -543,14 +777,17 @@ Algoritam GST ne vidi i ne obrađuje; GST postoji samo u analizi. Razlika je u k
 
 **BFT** (*Byzantine fault tolerance*): protokoli za konsenzus koji podnose bizantske članove. PBFT (Castro i Liskov, 1999) radi s [n = 3f + 1]{.expr}.
 
-![](assets/bft-phases.hr.svg){width=1040 fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: ostali biraju novog vođu. Shema BFT protokola, npr. PBFT"}
+- **Vođa** (*leader*): prijedloge šalje samo jedan član. Ne bira se glasanjem; redoslijed je unaprijed poznat: A, B, C, D, A, …
+- **Zamjena:** ako vođa šuti ili šalje proturječne prijedloge, nijedan prijedlog ne skupi kvorum. Kad istekne rok, vođa postaje sljedeći član po redu.
+
+![](assets/bft-phases.hr.svg){width=900 fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: nakon isteka roka vođa postaje sljedeći član po redu. Shema BFT protokola, npr. PBFT"}
 
 ::: {.notes}
-Vrijeme: 85–88 min (3 min).
+Vrijeme: 88–91 min (3 min).
 
 Pitajte gdje se u ovim fazama koristi istek roka. Samo za zamjenu vođe.
 
-Faze normalnog rada su *pre-prepare*, *prepare* i *commit*; priprema i potvrda čekaju kvorum. Ako vođa šuti ili šalje proturječne prijedloge, ostali biraju novog vođu ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za živost traži da kašnjenje ne raste neograničeno (§3). To je podjela iz prvog dijela predavanja. Detalje faza ne učimo napamet.
+Faze normalnog rada su *pre-prepare*, *prepare* i *commit*; priprema i potvrda čekaju kvorum. Vođa (*primary*) pogleda (*view*) v je član v mod n; pogledi se numeriraju redom, pa je redoslijed vođa svima poznat i nitko ne glasa o tome tko je vođa. Ako vođa šuti ili šalje proturječne prijedloge, zahtjev se ne izvrši; kad članovima istekne rok, prelaze u pogled v + 1, a vođa postaje sljedeći član (*view change*) ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za živost traži da kašnjenje ne raste neograničeno (§3). To je podjela iz prvog dijela predavanja. Detalje faza ne učimo napamet.
 :::
 
 ## Cijena BFT-a {.illustrated-slide}
@@ -560,7 +797,7 @@ U pripremi i potvrdi svaki član šalje poruku svakom drugom: **[n(n − 1)]{.ex
 ![](assets/bft-cost.hr.svg){width=900 fig-alt="Potpun graf s 4 člana: 12 poruka po koraku; potpun graf s 8 članova: 56 poruka po koraku. Svaki član šalje svakome: broj poruka raste s n²"}
 
 ::: {.notes}
-Vrijeme: 88–90 min (2 min).
+Vrijeme: 91–93 min (2 min).
 
 Izračunajte zajedno broj poruka za n = 10 (90) i n = 100 (9.900).
 
@@ -569,16 +806,18 @@ Castro i Liskov navode da dodatne replike smanjuju performanse jer se razmjenjuj
 
 ## Prešutna pretpostavka: znamo tko su članovi {.illustrated-slide}
 
-[n]{.expr} i [f]{.expr} brojimo po **organizacijama**. Deset poruka od A i dalje je jedan glas.
+Dosad smo [n]{.expr} i [f]{.expr} brojili po **organizacijama** s unaprijed dogovorenog popisa. Zato vrijedi prvi korak pravila odlučivanja, „od svakog člana jedan glas”: svi znaju tko je A, pa se njegov glas broji jednom, koliko god poruka poslao.
+
+Što ako takvog popisa nema?
 
 ![](assets/known-membership.hr.svg){width=1040 fig-alt="A, B, C i D, svi na popisu; popis članova dogovoren je unaprijed. Sve dosad: n i f brojimo po poznatim organizacijama"}
 
 ::: {.notes}
-Vrijeme: 90–92 min (2 min).
+Vrijeme: 93–95 min (2 min).
 
 Povežite sa slajdom „Tko uopće ima pravo glasa?” iz predavanja 01.
 
-To je dobra pretpostavka za konzorcij organizacija koje su se ugovorom dogovorile tko sudjeluje. Glas je vezan uz člana, ne uz poruku.
+To je dobra pretpostavka za konzorcij organizacija koje su se ugovorom dogovorile tko sudjeluje. Glas je vezan uz člana, ne uz poruku (slajd „Pravilo odlučivanja”, korak 1). Bez popisa članova taj korak više ne štiti: A ne šalje deset poruka, nego pokrene deset identiteta, a svaki od njih je za mrežu novi član (Sybil, dva slajda dalje).
 :::
 
 ## Otvorena mreža {.illustrated-slide}
@@ -588,7 +827,7 @@ Pridružiti se može bilo tko, bez popisa (*permissionless*). Mreža vidi samo *
 ![](assets/open-identities.hr.svg){width=1040 fig-alt="Četiri čvora s oznakama 3f9a, 71c2, b04e i e5d8; za svaki: tko je iza? Pridružiti se može bilo tko, bez popisa. Otvorena mreža vidi identitete, ne osobe ni organizacije"}
 
 ::: {.notes}
-Vrijeme: 92–94 min (2 min).
+Vrijeme: 95–97 min (2 min).
 
 Pitajte kako bi B mogao znati da su dva identiteta zapravo ista strana. U općem slučaju ne može.
 
@@ -602,7 +841,7 @@ Iza četiri identiteta mogu biti četiri organizacije ili jedna osoba s četiri 
 ![](assets/sybil.hr.svg){width=1000 fig-alt="Četiri organizacije A, B, C, D i jedna strana M s tri identiteta M1, M2, M3; 7 identiteta, mreža misli f = 2, ali M drži 3 glasa od 7. Douceur (2002): Sybil napad"}
 
 ::: {.notes}
-Vrijeme: 94–98 min (4 min).
+Vrijeme: 97–101 min (4 min).
 
 Neka studenti izračunaju koliko identiteta M mora stvoriti da sruši prag uz četiri poštene organizacije. Već dva: uz šest identiteta prag 3f + 1 dopušta samo f = 1, a M drži dva glasa.
 
@@ -618,7 +857,7 @@ Ako je identitet besplatan, napadač uvijek može premašiti svaki [f]{.expr}.
 **Klasični BFT ostaje ispravan, ali njegova pretpostavka o članstvu nije ispunjena.**
 
 ::: {.notes}
-Vrijeme: 98–100 min (2 min).
+Vrijeme: 101–103 min (2 min).
 
 Pitajte koja je pretpostavka iz tablice „Model je dio zadatka” ovdje prekršena. Članstvo.
 
@@ -632,7 +871,7 @@ Središnji upis vraća koordinatora; cijena po identitetu broji resurs, a ne ide
 ![](assets/limit-identities.hr.svg){width=1040 fig-alt="Središnji upis identiteta: netko odobrava članove, opet koordinator (lekcija 01). Cijena po identitetu: svaki glas troši teško umnoživ resurs, predavanje 04. Dva smjera; nijedan ne dolazi besplatno"}
 
 ::: {.notes}
-Vrijeme: 100–103 min (3 min).
+Vrijeme: 103–106 min (3 min).
 
 Pitajte koji resurs studenti mogu zamisliti kao cijenu identiteta i koji je od njih lako umnožiti. Ne imenujte Bitcoin; najavite samo predavanje 04.
 
@@ -652,7 +891,7 @@ Središnji upis može biti prihvatljiv u konzorciju, ali nije otvorena mreža. K
 **Klasični konsenzus nije pogrešan; rješava drukčiji problem.**
 
 ::: {.notes}
-Vrijeme: 103–105 min (2 min).
+Vrijeme: 106–108 min (2 min).
 
 Za naš budžet od tri organizacije pitajte koji stupac odgovara. Lijevi: članovi su poznati.
 
@@ -668,7 +907,7 @@ Naš budžet: fond **F ima 100**, B predlaže **[tx~1~]{.tx}** (80 iz F na raču
 **Za svaki istaknuti zaključak nađite izvođenje u kojem ne vrijedi.**
 
 ::: {.notes}
-Vrijeme: 105–109 min (4 min).
+Vrijeme: 108–112 min (4 min).
 
 Tri minute u parovima, zatim po jedan protuprimjer od svakog para.
 :::
@@ -678,7 +917,7 @@ Tri minute u parovima, zatim po jedan protuprimjer od svakog para.
 ![](assets/counter.hr.svg){width=1040 fig-alt="„podnosi lažljivca”: M doda 3 čvora, od 7 glasova drži 3 > f (Sybil napad). „konačna kad 3 glasa”: od 7 čvorova dva skupa od 3 ne moraju se ni preklapati (kvorum 2f + 1). „vođa je pao”: vođa samo kasni, ostali su tx1 već potvrdili („FLP”: spor ili stao?)."}
 
 ::: {.notes}
-Vrijeme: 109–112 min (3 min).
+Vrijeme: 112–115 min (3 min).
 
 Za svaki protuprimjer pitajte koji je slajd ranije pokazao isti problem.
 
@@ -690,7 +929,7 @@ Prvi zaključak vrijedi samo uz poznato članstvo. Drugi koristi apsolutan broj 
 ![](assets/recap.hr.svg){width=1040 fig-alt="Konsenzus: dogovor + valjanost (sigurnost) i okončanje (živost). Prag: pad n ≥ 2f + 1, bizantski n ≥ 3f + 1. Članstvo: f broji neovisne članove, ne identitete. Svaki prag vrijedi samo uz izričit model vremena, kvarova i članstva"}
 
 ::: {.notes}
-Vrijeme: 112–114 min (2 min).
+Vrijeme: 115–117 min (2 min).
 
 Neka svaki student zapiše jednu rečenicu koju bi rekao kolegi koji je propustio predavanje.
 
@@ -704,7 +943,7 @@ Dvaput smo prešutno pretpostavili: B zna da je „DA za [tx~1~]{.tx}” stvarno
 ![](assets/next-question.hr.svg){width=1040 fig-alt="Tko je poslao poruku? Provjerljiv potpis, predavanje 03. Je li zapis naknadno mijenjan? Povezani zapisi, predavanje 03. Prvo alati za provjeru, zatim otvorena mreža bez popisa članova (predavanje 04)"}
 
 ::: {.notes}
-Vrijeme: 114–116 min (2 min).
+Vrijeme: 117–119 min (2 min).
 
 Ostavite pitanja otvorena; ne uvodite hash funkcije ni Bitcoin. Predavanje 03 uvodi potpise i povezane zapise; pitanje otvorene mreže bez popisa članova vraća se u predavanju 04.
 :::
@@ -718,7 +957,7 @@ Ostavite pitanja otvorena; ne uvodite hash funkcije ni Bitcoin. Predavanje 03 uv
 - [Douceur: The Sybil Attack](https://courses.csail.mit.edu/6.895/fall02/papers/Douceur/iptps02-douceur.pdf), IPTPS 2002.
 
 ::: {.notes}
-Vrijeme: 116–117 min (1 min).
+Vrijeme: 119–120 min (1 min).
 
 Za čitanje prije predavanja 03 preporučite uvod i §2 rada Lamporta, Shostaka i Peasea.
 :::

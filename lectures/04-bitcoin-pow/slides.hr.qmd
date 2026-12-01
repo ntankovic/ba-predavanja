@@ -2,12 +2,19 @@
 title: "Bitcoin i dokaz rada"
 subtitle: "Blockchain aplikacije · 04"
 lang: hr
+author: "izv. prof. dr. sc. Nikola Tanković"
+institute: "Fakultet informatike, Sveučilište Jurja Dobrile u Puli"
+title-slide-attributes:
+  data-notes: |
+    Vrijeme: 0–0.5 min (0.5 min). Predstavite pitanje: kako otvorena mreža bira povijest bez glasovanja po identitetu?
 format:
   revealjs:
     css: assets/lecture.css
     width: 1120
     height: 700
     center: false
+    transition: none
+    lightbox: true
 ---
 
 ## Evidencija prisutnosti {#attendance .attendance-slide}
@@ -19,78 +26,529 @@ format:
 :::
 
 ::: {.notes}
+Vrijeme: 0.5–1 min (0.5 min).
 Ostavite pola minute za evidenciju putem QR koda ili poveznice. Isti QR kod kao u predavanju 00 (https://bit.ly/bc-tu-sam).
 :::
 
-## Ishodi učenja
+## Gdje smo stali {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Na blok 7 nastavljaju se dvije valjane grane. Kad su članovi poznati, između grana bira kvorum. Bez popisa članova napadač može stvoriti proizvoljno mnogo ključeva i nadglasati poštene čvorove.
 
-- Pratiti trošenje UTXO-a
-- Objasniti ulogu rada u izboru lanca
-- Analizirati račvanje i rizik dvostrukog trošenja
+![](assets/recap-sybil.hr.svg){width=1000 fig-alt="Blok 7 s granama 8a i 8b. Poznati članovi: kvorum 3 od 4 bira jednu granu. Otvorena mreža: lažni ključevi, pošteni čvorovi odlučuju različito"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 1–3 min (2 min).
+
+Ovo je kraj predavanja 03 i simulacija „Dvije grane i kvorum”. Pitajte što bi trebao imati glas da ga napadač ne može umnožiti besplatno. Zapišite prijedloge (novac, vrijeme, računanje, ugled) i vratite se na njih kod dokaza rada.
 :::
 
-## Problem i predznanje
+## Pitanje predavanja {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Kako otvorena mreža bira povijest bez glasovanja po identitetu?**
 
-Kako otvorena mreža bira povijest bez glasovanja po identitetu?
+Odgovor Bitcoina u tri dijela:
+
+1. transakcije troše izlaze, pa je dvostruko trošenje sukob oko istog izlaza;
+2. blok dodaje onaj tko pronađe **dokaz rada**: glas je izračun, a ne identitet;
+3. čvorovi prihvaćaju granu s **najviše uloženog rada**.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 3–4 min (1 min).
+
+Napišite pitanje na ploču; na kraju predavanja studenti odgovaraju u tri rečenice. Rezultat nije konačna odluka kao u predavanju 02, nego odluka čija se vjerojatnost poništenja smanjuje sa svakim blokom.
 :::
 
-## Pojmovi i pretpostavke
+## Ishodi i predznanje {.outcomes-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Nakon predavanja moći ćete:
 
-Bitcoin architecture; UTXO model; transactions; mining; PoW; difficulty; longest/heaviest-chain rule; forks; confirmations; double spending; incentives; 51% attacks
+1. **pratiti** promjene UTXO skupa i prepoznati dvostruko trošenje [Primjena]{.bloom .b3}
+2. **objasniti** kako dokaz rada i težina određuju tko dodaje blok [Razumijevanje]{.bloom .b2}
+3. **primijeniti** pravilo najvećeg kumulativnog rada na račvanje [Primjena]{.bloom .b3}
+4. **procijeniti** rizik dvostrukog trošenja na temelju broja potvrda [Vrednovanje]{.bloom .b5}
+5. **analizirati** što napadač s većinom računalne snage može, a što ne može [Analiza]{.bloom .b4}
+
+::: {.prereq}
+[Predznanje]{.prereq-label} Predavanje 02: kvorum, Sybil napad. Predavanje 03: sažetak, potpis, blok, dvije valjane grane.
+:::
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 4–6 min (2 min).
+
+Najavite 110 minuta, četiri simulacije i tri kratke vježbe. Bitcoin je ovdje primjer načina razmišljanja, a ne investicija; o cijeni i tržištu ne govorimo.
 :::
 
-## Primjer i tijek stanja
+## Bitcoin u jednoj slici {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Bitcoin je otvorena mreža ravnopravnih čvorova (*peer-to-peer*). **Novčanik** (*wallet*) izrađuje i potpisuje transakcije, **puni čvor** (*full node*) provjerava svaku transakciju i svaki blok, a **rudar** (*miner*) traži dokaz rada.
 
-Dvije transakcije pokušavaju potrošiti isti izlaz; pratiti privremene grane i potvrde.
+![](assets/network.hr.svg){width=1000 fig-alt="Mreža čvorova: novčanici, puni čvorovi i rudari. Nitko ne odobrava sudjelovanje; svatko može pokrenuti bilo koju ulogu"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 6–9 min (3 min).
+
+Nakamoto mrežu opisuje u šest koraka: transakcije se šalju svima; svaki čvor skuplja transakcije u blok; traži dokaz rada; pronađeni blok šalje svima; čvorovi prihvaćaju blok samo ako su sve transakcije valjane i nepotrošene; prihvaćanje izražavaju radom na sljedećem bloku ([Nakamoto, 2008, §5](https://bitcoin.org/bitcoin.pdf)). Usporedite s predavanjem 02: tamo su četiri organizacije znale jedna za drugu, ovdje nitko ne zna koliko čvorova postoji. Pitajte koji korak odgovara „glasanju”. Korak 6: čvor glasa tako da gradi na bloku.
 :::
 
-## Ispad i poboljšani dizajn
+## Gdje je saldo? {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Bitcoin ne zapisuje salda, nego izlaze transakcija: koliko svaki izlaz vrijedi i tko ga smije potrošiti.
 
-
+![](assets/accounts-vs-utxo.hr.svg){width=1000 fig-alt="Lijevo: model računa, F 100, X 0, Y 0. Desno: UTXO skup s izlazom u1, 100, vlasnik F. Saldo F je zbroj izlaza vlasnika F"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 9–11 min (2 min).
+
+Pitajte kako bi u modelu računa izgledalo dvostruko trošenje. Dvije isplate koje zajedno premašuju saldo; da bi ga otkrio, čvor mora znati redoslijed. Kod izlaza je sukob vidljiv i bez redoslijeda: dvije transakcije navode isti izlaz.
 :::
 
-## Rasprava i provjera razumijevanja
+## Neiskorišteni izlaz {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+::: {.definition number="4.1"}
+**Neiskorišteni izlaz transakcije** (*unspent transaction output*, UTXO): izlaz prethodne transakcije koji još nijedna transakcija nije potrošila. **UTXO skup** je popis svih takvih izlaza; on je stanje Bitcoina.
+:::
 
+Primjer: F posjeduje [u~1~ · 100 · F]{.utxo}. Saldo vlasnika F zbroj je svih njegovih izlaza, a izračunava ga novčanik.
 
+Izlaz se troši **samo jednom i uvijek u cijelosti**.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 11–13 min (2 min).
+
+U Bitcoin Coreu zapis UTXO skupa zove se *coin* („A UTXO entry”, `src/coins.h`). Pojednostavljujemo: izlaz je zaključan skriptom, a ne imenom vlasnika; dovoljno je reći da ga troši onaj tko ima odgovarajući privatni ključ.
 :::
 
-## Sažetak i literatura
+## Transakcija troši izlaze i stvara nove {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+::: {.definition number="4.2"}
+**Transakcija** (*transaction*): zapis koji troši postojeće izlaze (ulaze transakcije) i stvara nove izlaze. Zbroj izlaza ne smije premašiti zbroj ulaza; razlika je **naknada** (*fee*), koju dobiva rudar bloka (više o tome kod nagrade za blok).
+:::
 
-
+![](assets/tx-anatomy.hr.svg){width=1000 fig-alt="tx1: ulaz u1 (100, F, potpis F). Izlazi u2: 80 za X, u3: 19 za F (kusur). Naknada 1 ide rudaru"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 13–16 min (3 min).
+
+Obično ima dva izlaza: plaćanje i kusur ([Nakamoto, 2008, §9](https://bitcoin.org/bitcoin.pdf)). Naknada: „If the output value of a transaction is less than its input value, the difference is a transaction fee” (§6). Pitajte zašto F ne može potrošiti samo 80 od izlaza od 100. Izlaz je jedinica trošenja; ostatak mora postati novi izlaz, inače postaje naknada.
 :::
 
+## Promjena UTXO skupa {.illustrated-slide}
+
+[tx~1~]{.tx} uklanja [u~1~ · 100 · F]{.utxo} iz UTXO skupa i dodaje [u~2~ · 80 · X]{.utxo} i [u~3~ · 19 · F]{.utxo}.
+
+![](assets/utxo-trace.hr.svg){width=1000 fig-alt="Prije tx1: u1 (100, F). Poslije: u1 potrošen, u2 (80, X), u3 (19, F). Saldo F 100 → 19, saldo X 0 → 80, naknada 1"}
+
+::: {.notes}
+Vrijeme: 16–19 min (3 min).
+
+Neka studenti na papiru dodaju transakciju u kojoj X plaća 30 korisniku Y. Troši u~2~ (80), stvara 30 za Y i 49 za X, naknada 1. Provjerite da su naveli kusur.
+:::
+
+## Dvostruko trošenje {.illustrated-slide}
+
+Vlasnik ključa F potpiše i [tx~2~]{.tx}, koja troši isti izlaz [u~1~]{.utxo}: 60 za Y i 39 za F.
+
+![](assets/double-spend.hr.svg){width=1000 fig-alt="u1 (100, F). tx1: troši u1, 80 za X, 19 za F, potpis F. tx2: troši u1, 60 za Y, 39 za F, potpis F. Svaka je valjana; zajedno ne"}
+
+Potpis ne razrješava sukob jer je F potpisao obje transakcije. Potreban je **zajednički redoslijed**.
+
+::: {.notes}
+Vrijeme: 19–21 min (2 min).
+
+Nakamoto: „The only way to confirm the absence of a transaction is to be aware of all transactions” ([Nakamoto, 2008, §2](https://bitcoin.org/bitcoin.pdf)). Pitajte koji je čvor „u pravu”: onaj koji je prvo vidio tx~1~ ili tx~2~. Nijedan; treba zajednički redoslijed, a to je izbor povijesti.
+:::
+
+## Simulacija: UTXO skup i mempool {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="utxo"></div>
+<script src="assets/bitcoin-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 21–26 min (5 min).
+
+Redoslijed: tx~1~ na N1, tx~2~ na N2; čvorovi se ne slažu. „Čvorovi razmijene transakcije”: svaki odbija onu koju je vidio drugu (već troši u~1~). „N1 pronađe blok”: u~1~ je potrošen, nastaju u~2~ i u~3~, a N2 izbacuje tx~2~. Vratite i ponovite s N2: pobjeđuje tx~2~. Pitajte tko je odlučio koja isplata vrijedi. Onaj tko je pronašao blok, a to sljedeći dio predavanja čini skupim.
+:::
+
+## Tko dodaje sljedeći blok? {.illustrated-slide}
+
+Kvorum [2f + 1]{.expr} pretpostavlja poznat broj članova [n]{.expr}. Bez popisa članova glas po ključu ne vrijedi ništa jer napadač može stvoriti proizvoljno mnogo ključeva.
+
+![](assets/vote-cost.hr.svg){width=1000 fig-alt="Glas po ključu: 1 napadač, 1000 ključeva, 1000 glasova. Glas po radu: 1000 ključeva i dalje dijele 10 % računalne snage"}
+
+::: {.notes}
+Vrijeme: 26–28 min (2 min).
+
+Nakamoto isto kaže za IP adrese: većina po pravilu „jedna IP adresa, jedan glas” mogla bi se srušiti, jer IP adrese može zauzeti bilo tko ([Nakamoto, 2008, §4](https://bitcoin.org/bitcoin.pdf)).
+:::
+
+## Ideja: glas mora koštati {.illustrated-slide}
+
+Glas je **izračun**: tko ima dvostruko više računalne snage, ima dvostruko više glasova, bez obzira na broj ključeva.
+
+> „Proof-of-work is essentially one-CPU-one-vote.” (Nakamoto, 2008, §4)
+
+Računski rad svatko može sam provjeriti, dok novac i ugled traže nekoga tko vodi evidenciju.
+
+::: {.notes}
+Vrijeme: 28–30 min (2 min).
+
+Vratite se na prijedloge s početka. Ulog (*stake*) je odgovor Ethereuma u predavanju 06.
+:::
+
+## Dokaz rada {.illustrated-slide}
+
+::: {.definition number="4.3"}
+**Dokaz rada** (*proof of work*): vrijednost *nonce* za koju je sažetak zaglavlja bloka manji od cilja ili jednak cilju.
+:::
+
+![](assets/pow.hr.svg){width=1000 fig-alt="Zaglavlje: prethodni sažetak, korijen, vrijeme i težina, nonce. H(zaglavlje) uspoređuje se s ciljem. Nonce 0, 1, 2: iznad cilja; nonce 52 917: ispod cilja"}
+
+::: {.notes}
+Vrijeme: 30–32 min (2 min).
+
+Nakamoto: sažetak počinje određenim brojem nultih bitova; prosječan rad raste eksponencijalno s brojem bitova, a provjerava se jednim sažetkom (§4). Bitcoin Core odbacuje blok ako je sažetak veći od cilja (`src/pow.cpp`, `CheckProofOfWorkImpl`); sažetak zaglavlja je dvostruki SHA-256 (`src/hash.h`). Rudar ne „rješava zagonetku” pameću: pogađa, jer je sažetak jednosmjeran.
+:::
+
+## Simulacija: rudarenje {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="mine"></div>
+<script src="assets/bitcoin-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 32–37 min (5 min).
+
+Cilj je pojednostavljen kao broj vodećih nultih bitova; stvarni cilj je proizvoljan 256-bitni broj. Počnite s 12 bitova (oko 4000 pokušaja), zatim 16 i 20. Svaki dodatni bit udvostručuje prosječan broj pokušaja; tablica pokazuje i varijancu. Zatim „Provjeri”: jedan sažetak. Pitajte što bi se dogodilo da rudar promijeni transakciju nakon pronalaska noncea. Mijenja se korijen, pa i sažetak; rad treba ponoviti.
+:::
+
+## Teško naći, lako provjeriti {.illustrated-slide}
+
+![](assets/asymmetry.hr.svg){width=1000 fig-alt="Rudar: oko 2 na n pokušaja. Svaki čvor: jedan sažetak i jedna usporedba s ciljem"}
+
+Dokaz rada nije potpis: ne otkriva **tko** je obavio rad, nego samo **da ga je** netko obavio.
+
+::: {.notes}
+Vrijeme: 37–39 min (2 min).
+
+Pitajte što bi se dogodilo da je provjera jednako skupa kao rudarenje. Svaki čvor morao bi ponoviti rad svakog bloka; mreža ne bi mogla rasti.
+:::
+
+## Rudarenje je lutrija {.illustrated-slide}
+
+Rudar s udjelom [q]{.expr} ukupne računalne snage pronalazi sljedeći blok s vjerojatnošću [q]{.expr}. Dosadašnji neuspješni pokušaji ne približavaju ga rješenju.
+
+![](assets/lottery.hr.svg){width=1000 fig-alt="Tri rudara s udjelima 50, 30 i 20 % snage pronalaze isti udio blokova. Razmaci između blokova su slučajni, prosjek 10 minuta"}
+
+::: {.notes}
+Vrijeme: 39–42 min (3 min).
+
+Vrijeme do sljedećeg bloka nema „pamćenje”: rudar koji je radio pola sata nije bliže rješenju. Pitajte vrijedi li rudariti s 1 % snage. Očekivano da, ali uz veliku varijancu: prosječno jedan blok na 100. Zato se rudari udružuju u rudarske bazene (*mining pools*); to smanjuje varijancu, ali koncentrira odlučivanje.
+:::
+
+## Težina i prilagodba {.illustrated-slide}
+
+![](assets/difficulty.hr.svg){width=1000 fig-alt="Snaga se udvostruči: 2016 blokova traje 7 dana umjesto 14. Cilj se prepolovi, težina × 2. Rezultat: opet 10 minuta po bloku. Svakih 2016 blokova, promjena najviše × 4"}
+
+Ciljni razmak je 10 minuta po bloku, pa 2016 blokova traje dva tjedna.
+
+::: {.notes}
+Vrijeme: 42–45 min (3 min).
+
+Bitcoin Core: `nPowTargetTimespan = 14 * 24 * 60 * 60`, `nPowTargetSpacing = 10 * 60` (`src/kernel/chainparams.cpp`); interval 2016 = omjer tih dviju vrijednosti (`DifficultyAdjustmentInterval()`, `src/consensus/params.h`); ograničenje na faktor 4 (`CalculateNextWorkRequired`, `src/pow.cpp`). Nakamoto: pomični prosjek koji cilja prosječan broj blokova na sat (§4). Pitajte što se događa ako pola rudara isključi uređaje odmah nakon prilagodbe. Do sljedeće prilagodbe blok dolazi prosječno svakih 20 minuta.
+:::
+
+## Što rad veže {.illustrated-slide}
+
+![](assets/work-binds.hr.svg){width=1000 fig-alt="Blokovi 5 do 9. Izmjena bloka 6 traži novi dokaz rada za 6, 7 i 8, a mreža za to vrijeme dodaje blok 9"}
+
+U predavanju 03 izmjenu je mogao otkriti samo onaj tko pamti vrh. Sada je izmjena i **skupa**.
+
+::: {.notes}
+Vrijeme: 45–47 min (2 min).
+
+Nakamoto: „the work to change the block would include redoing all the blocks after it” (§4).
+:::
+
+## Vježba: težina
+
+1. Cilj traži 20 nultih bitova. Koliko je pokušaja potrebno u prosjeku? [[2^20^ ≈ 10^6^]{.expr}]{.fragment}
+2. Rudar ima 5 % snage. Koliko od 2016 blokova može očekivati? [oko 101]{.fragment}
+3. Prethodnih 2016 blokova trajalo je 7 dana. Što se događa s ciljem? [prepolovi se; težina se udvostruči]{.fragment}
+
+::: {.notes}
+Vrijeme: 47–49 min (2 min).
+
+Dvije minute u parovima.
+:::
+
+## Nagrada i naknade {.illustrated-slide}
+
+![](assets/reward.hr.svg){width=1000 fig-alt="Coinbase transakcija: nagrada 3,125 BTC od visine 840 000, plus naknade svih transakcija u bloku; izlazi potrošivi nakon 100 blokova. Početno 50 BTC, prepolovljenje svakih 210 000 blokova"}
+
+Rudar koji pronađe blok prvom transakcijom bloka (*coinbase*) isplaćuje sebi nagradu i **naknade** svih transakcija u bloku. Ukupno će biti izdano nešto manje od 21 milijuna BTC.
+
+::: {.notes}
+Vrijeme: 49–52 min (3 min).
+
+Prva transakcija bloka stvara nove novčiće za rudara ([Nakamoto, 2008, §6](https://bitcoin.org/bitcoin.pdf)). Blok čija prva transakcija isplaćuje više od nagrade i naknada je nevaljan (`ConnectBlock`, `src/validation.cpp`). 50 BTC, prepolovljenje svakih 210 000 blokova (`GetBlockSubsidy`; `nSubsidyHalvingInterval`); od visine 840 000: 50 / 2⁴ = 3,125 BTC (izračun). Zrelost 100 blokova (`COINBASE_MATURITY`, `src/consensus/consensus.h`) jer blok može završiti na napuštenoj grani. Pitajte što se događa kad nagrada padne prema nuli: ostaju samo naknade; je li to dovoljno, otvoreno je pitanje.
+:::
+
+## Vježba: koliko je naknada?
+
+Naknada = zbroj ulaza − zbroj izlaza. Transakcija smije potrošiti i više izlaza odjednom.
+
+| Transakcija | Ulazi | Izlazi | Naknada |
+|---|---|---|---|
+| X plaća 30 korisniku Y | [u~2~ · 80]{.utxo} | 30 za Y, 49 za X | [1]{.fragment} |
+| Y troši oba svoja izlaza i plaća 44 korisniku F | 30 + 15 | 44 za F | [1]{.fragment} |
+| F troši [u~3~ · 19]{.utxo} i plaća 20 korisniku X | 19 | 20 za X | [nevaljana: izlazi premašuju ulaze]{.fragment} |
+
+::: {.notes}
+Vrijeme: 52–54 min (2 min).
+
+Dvije minute samostalno. Sada studenti znaju tko naknadu dobiva i zašto: rudar je ubire u coinbase transakciji. Drugi redak pokazuje transakciju s dva ulaza (Nakamoto, §9: „multiple inputs and outputs”). Treći redak je namjerno nevaljan. Pitajte zašto bi itko platio naknadu kad bi transakcija bila valjana i bez nje: rudar bira koje transakcije uključuje u blok.
+:::
+
+## Račvanje {.illustrated-slide}
+
+Dva rudara gotovo istodobno pronađu blok na istom prethodnom bloku.
+
+![](assets/fork.hr.svg){width=1000 fig-alt="Blok 7; blok 8a (rudar M1) i blok 8b (rudar M2). Dio čvorova radi na 8a, dio na 8b. Blok 9 na 8a čini tu granu težom"}
+
+Svaki čvor nastavlja rad na bloku koji je prvi primio, a drugu granu čuva za slučaj da postane teža.
+
+::: {.notes}
+Vrijeme: 54–57 min (3 min).
+
+Nakamoto: čvorovi rade na prvom primljenom bloku, čuvaju drugu granu za slučaj da postane dulja; izjednačenje se razrješava sljedećim dokazom rada (§5). Pitajte zašto je ovo bezopasno ako su u 8a i 8b iste transakcije. Transakcije iz napuštene grane ionako su u pobjedničkoj ili se vraćaju na čekanje.
+:::
+
+## Pravilo najvećeg kumulativnog rada {.illustrated-slide}
+
+::: {.definition number="4.4"}
+**Pravilo najvećeg kumulativnog rada**: od svih valjanih grana čvor prihvaća onu s najvećim zbrojem rada svih blokova, a ne onu s najviše blokova.
+:::
+
+Rad bloka ≈ očekivani broj pokušaja: [2^256^ / (cilj + 1)]{.expr}.
+
+::: {.notes}
+Vrijeme: 57–60 min (3 min).
+
+Nakamoto govori o „najduljoj” grani, ali dodaje: „which has the greatest proof-of-work effort invested in it” (§4). Bitcoin Core zbraja rad kroz granu (`nChainWork`, `src/node/blockstorage.cpp`; formula u `src/chain.cpp`) i bira najveći zbroj (`CBlockIndexWorkComparator`: „First sort by most total work”).
+:::
+
+## Kraća grana može biti teža {.illustrated-slide}
+
+![](assets/heaviest.hr.svg){width=1000 fig-alt="Grana A: tri bloka s radom 10, ukupno 30. Grana B: dva bloka s radom 20, ukupno 40. Čvor bira B"}
+
+Kad bi se brojali blokovi, napadač bi mogao izrudariti mnogo lakih blokova i pobijediti njihovim brojem.
+
+::: {.notes}
+Vrijeme: 60–62 min (2 min).
+
+Pitajte kako bi napadač mogao imati blokove niže težine. Kad bi sam računao cilj; zato svaki čvor sam provjerava i težinu svakog bloka.
+:::
+
+## Reorganizacija {.illustrated-slide}
+
+Kad čvor sazna za težu granu, poništava blokove svoje grane do zajedničkog pretka i primjenjuje blokove nove grane. To je **reorganizacija** (*reorg*).
+
+![](assets/reorg.hr.svg){width=1000 fig-alt="Prije: 7 → 8a s tx1. Poslije: 7 → 8b s tx2 → 9b. 8a poništen; tx1 nevaljan jer je u1 potrošen"}
+
+::: {.notes}
+Vrijeme: 62–64 min (2 min).
+
+Transakcije iz napuštenih blokova vraćaju se na čekanje; one u sukobu s novom granom postaju nevaljane. Pitajte što se dogodi s tx~1~ ako je u 8b uključen tx~2~. tx~1~ postaje nevaljan; X ostaje bez isplate.
+:::
+
+## Simulacija: utrka grana {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="race"></div>
+<script src="assets/bitcoin-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 64–69 min (5 min).
+
+Dvije skupine rudara s podesivim udjelom; blokovi stižu slučajno (prosjek 10 minuta), a blok jedne skupine druga vidi tek nakon kašnjenja mreže. Svi blokovi imaju istu težinu, pa je ovdje rad isto što i broj blokova. Pokrenite uz kašnjenje 30 s: račvanja su rijetka. Povećajte kašnjenje na 300 s (pola prosječnog razmaka): mnogo više napuštenih blokova i reorganizacija, ali duboke reorganizacije ostaju rijetke. Pitajte zašto je deset minuta između blokova razumno kad širenje bloka kroz mrežu traje sekunde.
+:::
+
+## Potvrde {.illustrated-slide}
+
+::: {.definition number="4.5"}
+**Broj potvrda** (*confirmations*): broj blokova od bloka s transakcijom do vrha, uključujući taj blok.
+:::
+
+![](assets/confirmations.hr.svg){width=1000 fig-alt="tx1 u bloku 8; blokovi 9, 10 i 11 iznad. tx1 ima 4 potvrde"}
+
+Konačnost je **probabilistička**: s brojem potvrda vjerojatnost poništenja pada, ali nikad ne postaje nula.
+
+::: {.notes}
+Vrijeme: 69–71 min (2 min).
+
+Pitajte koliko potvrda ima transakcija u mempoolu. Nula.
+:::
+
+## Napad dvostrukim trošenjem {.illustrated-slide}
+
+![](assets/attack-steps.hr.svg){width=1000 fig-alt="Iz bloka 7 javna grana 8a–11a s tx1 za X i tajna grana napadača 8b–12b s tx2. 1: tx1 u bloku 8a. 2: napadač tajno rudari. 3: trgovac nakon 4 potvrde isporučuje robu. 4: tajna grana ima 5 blokova, javna 4. 5: napadač objavljuje granu, reorganizacija poništava tx1"}
+
+::: {.notes}
+Vrijeme: 71–74 min (3 min).
+
+Ovo je scenarij iz Nakamotova §11. Y je drugi račun istog vlasnika. Neka studenti kažu u kojem koraku trgovac griješi ako je z = 0: isporučuje prije nego što je transakcija u ikakvom bloku.
+:::
+
+## Koliko potvrda? {.illustrated-slide}
+
+[p]{.expr} je vjerojatnost da sljedeći blok pronađe pošten rudar, a [q = 1 − p]{.expr} da ga pronađe napadač. Napadač koji zaostaje [z]{.expr} blokova sustiže javnu granu s vjerojatnošću [(q/p)^z^]{.expr}.
+
+| udio napadača [q]{.expr} | 0,10 | 0,15 | 0,20 | 0,25 | 0,30 | 0,35 | 0,40 | 0,45 |
+|---|---|---|---|---|---|---|---|---|
+| potrebne potvrde za [P < 0,1 %]{.expr} | 5 | 8 | 11 | 15 | 24 | 41 | 89 | 340 |
+
+::: {.notes}
+Vrijeme: 74–77 min (3 min).
+
+Tablica je iz [Nakamoto, 2008, §11](https://bitcoin.org/bitcoin.pdf). Za q = 0,1: 0,2046 uz jednu potvrdu, 0,0009 uz pet. Za q ≥ 0,5 napadač uvijek sustiže. Model pretpostavlja stalne udjele i zanemaruje kašnjenje mreže: red veličine, ne jamstvo. Pitajte zašto broj potvrda raste naglo kad se q približava 0,5: omjer q/p ide prema 1.
+:::
+
+## Simulacija: napadač i potvrde {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="attack"></div>
+<script src="assets/bitcoin-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 77–82 min (5 min).
+
+Formula je Nakamotova funkcija AttackerSuccessProbability prepisana u JavaScript; daje iste brojeve kao tablice u radu (npr. q = 0,1, z = 5: 0,0009137). Simulacija ponavlja utrku 20 000 puta: blokovi redom, svaki napadačev s vjerojatnošću q; napadač uspijeva kad sustigne javnu granu. Simulacija obično daje nešto veće vjerojatnosti od formule, jer formula napadačev napredak aproksimira Poissonovom razdiobom; pad s brojem potvrda je isti. Recite studentima da formulu čitaju kao red veličine. Pokažite q = 0,10 i z = 1 (oko 20 %), zatim z = 6, pa q = 0,40.
+:::
+
+## Napad 51 % {.illustrated-slide}
+
+![](assets/majority.hr.svg){width=1000 fig-alt="Može: poništiti vlastite nedavne transakcije, izostavljati tuđe transakcije, napuštati tuđe blokove. Ne može: potrošiti tuđe izlaze, stvoriti novac mimo pravila, nametnuti nevaljan blok punim čvorovima"}
+
+::: {.notes}
+Vrijeme: 82–85 min (3 min).
+
+Nakamoto: napad „does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker” (§11). Povežite s predavanjem 02: prag više nije broj članova nego udio rada. Pitajte što je teže steći u otvorenoj mreži: 51 % identiteta ili 51 % računalne snage.
+:::
+
+## Poticaji
+
+Zašto napadač s velikom snagom ne bi napadao?
+
+- poštenim rudarenjem dobiva više novih novčića nego svi ostali zajedno;
+- napad bi smanjio vrijednost i njegove vlastite imovine.
+
+To je ekonomski argument, a ne kriptografsko jamstvo: vrijedi dok god je napad skuplji od dobiti koju donosi.
+
+::: {.notes}
+Vrijeme: 85–87 min (2 min).
+
+Argument je iz [Nakamoto, 2008, §6](https://bitcoin.org/bitcoin.pdf). Pitajte vrijedi li isti argument za mali *blockchain* s istim algoritmom dokaza rada. Ne: napadač može unajmiti snagu koja je velika u odnosu na tu mrežu.
+:::
+
+## Konačnost: kvorum i dokaz rada
+
+| | Kvorum poznatih članova (02) | Dokaz rada (04) |
+|---|---|---|
+| tko glasa | popis od [n]{.expr} članova | svatko tko ima računalnu snagu |
+| prag | [2f + 1]{.expr} od [n]{.expr} | većina rada |
+| konačnost | čim se skupi kvorum | probabilistička, raste s brojem potvrda |
+| čega se odričemo | otvorenosti | trenutne konačnosti; troši energiju |
+
+::: {.notes}
+Vrijeme: 87–90 min (3 min).
+
+Neka studenti za svaki redak kažu što bi trebalo aplikaciji iz predavanja 01 (četiri organizacije). Njima kvorum poznatih članova odgovara bolje; dokaz rada rješava problem koji oni nemaju.
+:::
+
+## Vježba: smije li trgovac isporučiti? {.exercise-compact}
+
+| Situacija | Odgovor |
+|---|---|
+| Kava od 3 eura, transakcija u mempoolu, 0 potvrda | [da: rizik je malen u odnosu na iznos]{.fragment} |
+| Automobil, 1 potvrda, napadač možda ima 10 % snage | [ne: napad uspijeva u oko 20 % slučajeva]{.fragment} |
+| Automobil, 6 potvrda, 10 % snage | [da: rizik je oko 0,02 %]{.fragment} |
+| Iznos veći od nagrade bloka, napadač možda ima 40 % snage | [ne još: čekati mnogo dulje (89 potvrda za 0,1 %) ili odbiti plaćanje]{.fragment} |
+
+::: {.notes}
+Vrijeme: 90–93 min (3 min).
+
+Tri minute u parovima. „Šest potvrda” je dogovor u praksi, a ne pravilo protokola; broj ovisi o iznosu i procjeni napadača. Vrijednosti za q = 0,1: z = 1: 0,2046; z = 6: 0,00024 (Nakamoto, §11).
+:::
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+> „Bitcoin je nepromjenjiv: transakcija u bloku **zauvijek je konačna**. Napadač s 51 % snage **može ukrasti tuđi novac**. Pobjeđuje grana s **najviše blokova**.”
+
+Za svaku podebljanu tvrdnju pronađite protuprimjer.
+
+::: {.notes}
+Vrijeme: 93–97 min (4 min).
+
+Četiri minute u skupinama od troje. Ne otkrivajte odgovore prije sljedećeg slajda.
+:::
+
+## Tri tvrdnje, tri protuprimjera {.illustrated-slide}
+
+![](assets/counter.hr.svg){width=1000 fig-alt="„Zauvijek konačna”: reorganizacija poništi vršni blok. „Ukrasti tuđi novac”: napadač nema tuđe privatne ključeve. „Najviše blokova”: pobjeđuje najveći kumulativni rad"}
+
+::: {.notes}
+Vrijeme: 97–100 min (3 min).
+
+Za svaki protuprimjer pitajte koji ga je slajd pokazao: „Reorganizacija”, „Napad 51 %”, „Kraća grana može biti teža”.
+:::
+
+## Sažetak {.illustrated-slide}
+
+![](assets/recap.hr.svg){width=1000 fig-alt="UTXO: stanje su neiskorišteni izlazi, sukob je isti izlaz. Dokaz rada: glas je izračun, ne identitet. Najveći rad: čvor bira granu s najviše rada. Potvrde: rizik pada eksponencijalno uz q manji od 1/2"}
+
+::: {.notes}
+Vrijeme: 100–103 min (3 min).
+
+Neka studenti odgovore na pitanje predavanja u tri rečenice. Sigurnost počiva na pretpostavci poštene većine rada i na poticajima.
+:::
+
+## Cijena dokaza rada
+
+- energija se troši **namjerno**: zato je glas skup;
+- rudarenje se koncentrira u bazenima i na specijaliziranom sklopovlju;
+- blok nastaje prosječno svakih 10 minuta, a za veće iznose treba čekati više potvrda.
+
+Zato su razvijeni drukčiji pristupi; jedan od njih tema je predavanja 06.
+
+::: {.notes}
+Vrijeme: 103–106 min (3 min).
+
+Kratka rasprava: koje bi od tih ograničenja smetalo aplikaciji iz predavanja 01?
+:::
+
+## Otvoreno pitanje za predavanje 05 {.illustrated-slide}
+
+![](assets/next-question.hr.svg){width=1000 fig-alt="Što ako transakcija izvršava program? Bitcoin premješta vrijednost između izlaza, uz ograničen jezik skripti. Predavanje 05: Ethereum i programabilni blockchain"}
+
+::: {.notes}
+Vrijeme: 106–109 min (3 min).
+
+Ostavite pitanje otvorenim i najavite Ethereum.
+:::
+
+## Dodatna literatura {.references-slide}
+
+- [S. Nakamoto: Bitcoin: A Peer-to-Peer Electronic Cash System](https://bitcoin.org/bitcoin.pdf), 2008, §2, §4–6, §9, §11.
+- [Bitcoin Core, izvorni kod](https://github.com/bitcoin/bitcoin): `src/pow.cpp`, `src/kernel/chainparams.cpp`, `src/validation.cpp`.
+- [Narayanan et al.: Bitcoin and Cryptocurrency Technologies](https://bitcoinbook.cs.princeton.edu/), 2016, poglavlja 2–3.
+
+::: {.notes}
+Vrijeme: 109–110 min (1 min).
+
+Za čitanje prije predavanja 05 preporučite Nakamotov rad (devet stranica).
+:::

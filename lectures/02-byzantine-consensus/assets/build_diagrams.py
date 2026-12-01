@@ -53,9 +53,10 @@ def dot(cx, cy, label, state='', r=34):
     return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2.2"{dash}/>' + text(cx, cy + 8, label, 22, ink, 700)
 
 
-def bracket(x1, x2, y, label, colour=BLUE, up=True):
+def bracket(x1, x2, y, label, colour=BLUE, up=True, dashed=False):
     d = -14 if up else 14
-    return (f'<path d="M{x1},{y - d} L{x1},{y} L{x2},{y} L{x2},{y - d}" fill="none" stroke="{colour}" stroke-width="2.6"/>'
+    dash = ' stroke-dasharray="7 6"' if dashed else ''
+    return (f'<path d="M{x1},{y - d} L{x1},{y} L{x2},{y} L{x2},{y - d}" fill="none" stroke="{colour}" stroke-width="2.6"{dash}/>'
             + text((x1 + x2) / 2, y + (-12 if up else 30), label, 19, colour, 600))
 
 
@@ -135,8 +136,8 @@ def fig(fn):
 
 @fig
 def recap_two_of_three():
-    return 345, venn('B', 'A', 'C', 'tx1: glasovi A + B', 'tx2: glasovi A + C', 'bad', 'A glasa za oba prijedloga'), \
-        'Lekcija 01: pravilo „dva od tri” dalo je 140 iz 100'
+    return 345, venn('B', 'A', 'C', 'tx1: B sam broji B + A', 'tx2: C sam broji C + A', 'bad', 'A glasa za oba prijedloga'), \
+        'Bez koordinatora: svaki član broji glasove koje je sam primio · 140 iz 100'
 
 
 @fig
@@ -144,6 +145,27 @@ def two_questions():
     return 230, rows(['Neki sudionici lažu|Koliko poštenih treba? (bizantski članovi)',
                       'Identiteti se mogu stvarati|Što tada broji glasanje? (Sybil napad)']), \
         'Dva dijela predavanja, isti budžet F:100'
+
+
+@fig
+def local_views():
+    # No coordinator: every member runs the same algorithm on what it has received (lecturer, 2026-11-11).
+    left = lambda x, y, v, size=17, col=INK, w=400: text(x, y, v, size, col, w).replace('text-anchor="middle"', 'text-anchor="start"', 1)
+    cards = [('A', ['prijedlozi: tx1, tx2', 'glasovi: A tx1 · B tx1 · C tx2'], '2 glasa za tx1, 1 za tx2', BLUE),
+             ('B', ['prijedlozi: tx1, tx2', 'glasovi: B tx1 · A tx1', 'glas od C još putuje'], '2 glasa za tx1', BLUE),
+             ('C', ['prijedlozi: tx2', 'tx1 još putuje', 'glasovi: C tx2'], '1 glas za tx2', AMBER)]
+    s = ''
+    for k, (name, lines, tally, col) in enumerate(cards):
+        x = 20 + k * 345
+        s += f'<rect x="{x}" y="15" width="310" height="200" rx="12" fill="#f8fbfd" stroke="#c6dbe8" stroke-width="1.5"/>'
+        s += f'<rect x="{x}" y="15" width="7" height="200" fill="{col}"/>'
+        s += left(x + 24, 48, 'Član ' + name, 22, INK, 700) + left(x + 120, 48, 'memorija', 15, MUTED)
+        for i, ln in enumerate(lines):
+            s += left(x + 24, 88 + i * 32, ln, 18, MUTED if 'putuje' in ln else INK)
+        s += f'<rect x="{x + 18}" y="170" width="274" height="34" rx="17" fill="#fff" stroke="{col}" stroke-width="1.5"/>'
+        s += text(x + 155, 193, tally, 17, col, 700)
+    s += text(520, 252, 'Pravilo odlučivanja svaki član primjenjuje sam, nad svojom memorijom.', 19, INK, 600)
+    return 310, s, 'Isti algoritam, različite lokalne slike'
 
 
 @fig
@@ -157,7 +179,7 @@ def consensus_task():
 
 @fig
 def agreement_broken():
-    s = node(60, 20, 400, 130, 'B', 'odlučio: tx1 konačan · F:20', 'bad') + node(580, 20, 400, 130, 'C', 'odlučio: tx2 konačan · F:40', 'bad')
+    s = node(60, 20, 400, 130, 'B', 'odlučio: tx1 konačan · F:20') + node(580, 20, 400, 130, 'C', 'odlučio: tx2 konačan · F:40')
     s += text(520, 95, '≠', 46, RED, 700)
     return 230, s, 'Dva ispravna člana, dvije različite odluke: dogovor je prekršen'
 
@@ -178,10 +200,20 @@ def termination_wait():
 
 @fig
 def properties():
-    return 320, rows(['Dogovor|Nijedna dva ispravna člana ne odluče različito.',
-                      'Valjanost|Odluka poštuje prijedloge, nije izmišljena.',
-                      'Okončanje|Svaki ispravan član na kraju odluči.'], sub_x=620) + \
-        ''.join(text(1000, 60 + i * 90, lab, 17, MUTED, 600).replace('middle', 'end') for i, lab in enumerate(['sigurnost', 'sigurnost', 'živost'])), ''
+    # Left-aligned columns and a category pill per row (lecturer, 2026-11-11): centred columns looked ragged.
+    left = lambda x, y, v, size, col, w=400: text(x, y, v, size, col, w).replace('text-anchor="middle"', 'text-anchor="start"', 1)
+    tones = {'sigurnost': ('#eef6fa', '#9cc4da', '#105d80'), 'živost': ('#fff6ea', '#ebcf9f', '#8a5a1c')}
+    s, h, gap = '', 78, 12
+    for i, (title, sub, cat) in enumerate([('Dogovor', 'Nijedna dva ispravna člana ne odluče različito.', 'sigurnost'),
+                                            ('Valjanost', 'Odluka poštuje prijedloge, nije izmišljena.', 'sigurnost'),
+                                            ('Okončanje', 'Svaki ispravan član na kraju odluči.', 'živost')]):
+        y, c = 15 + i * (h + gap), ROW_COLOURS[i % 4]
+        fill, stroke, ink = tones[cat]
+        s += f'<rect x="25" y="{y}" width="990" height="{h}" rx="12" fill="#f3f8fb"/><rect x="25" y="{y}" width="7" height="{h}" fill="{c}"/>'
+        s += left(62, y + h / 2 + 8, title, 23, c, 600) + left(240, y + h / 2 + 7, sub, 21, INK)
+        s += f'<rect x="845" y="{y + h / 2 - 19}" width="140" height="38" rx="19" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+        s += text(915, y + h / 2 + 6, cat, 17, ink, 700)
+    return 285, s, ''
 
 
 @fig
@@ -254,22 +286,178 @@ def quorum_majority():
         'Dvije većine od tri dijele člana; pošten član omogućuje samo jednu odluku'
 
 
+def capsule(p1, p2, colour, dashed=False, pad=38):
+    """Rounded outline around two member dots, rotated along the line between them."""
+    import math
+    (x1, y1), (x2, y2) = p1, p2
+    mx, my, d = (x1 + x2) / 2, (y1 + y2) / 2, math.hypot(x2 - x1, y2 - y1)
+    ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+    dash = ' stroke-dasharray="8 6"' if dashed else ''
+    return (f'<rect x="{mx - d / 2 - pad:.1f}" y="{my - pad:.1f}" width="{d + 2 * pad:.1f}" height="{2 * pad}" rx="{pad}" fill="none" '
+            f'stroke="{colour}" stroke-width="2.6"{dash} transform="rotate({ang:.1f} {mx:.1f} {my:.1f})"/>')
+
+
+def link(p1, p2, r=34, off=0, **kw):
+    """Arrow between two dots, trimmed to their edges and shifted sideways by off (for two-way pairs)."""
+    import math
+    (x1, y1), (x2, y2) = p1, p2
+    d = math.hypot(x2 - x1, y2 - y1)
+    ux, uy = (x2 - x1) / d, (y2 - y1) / d
+    nx, ny = -uy * off, ux * off
+    return arrow(round(x1 + ux * r + nx, 1), round(y1 + uy * r + ny, 1),
+                 round(x2 - ux * (r + 8) + nx, 1), round(y2 - uy * (r + 8) + ny, 1), **kw)
+
+
+@fig
+def vote_delivery():
+    # Roles and vote delivery named before the quorum (lecturer, 2026-11-26): the deck used both patterns without naming them.
+    s = ''
+    for x0, title in ((20, 'svatko svima'), (540, 'preko predlagatelja')):
+        s += f'<rect x="{x0}" y="15" width="480" height="330" rx="14" fill="#f8fbfd" stroke="#c6dbe8" stroke-width="1.5"/>'
+        s += text(x0 + 240, 50, title, 21, INK, 700)
+    left = {'A': (260, 100), 'B': (160, 230), 'C': (360, 230)}
+    for a, b in (('A', 'B'), ('A', 'C'), ('B', 'C')):
+        s += link(left[a], left[b], off=7) + link(left[b], left[a], off=7)
+    for l, (x, y) in left.items():
+        s += dot(x, y, l)
+    s += text(260, 300, 'svaki član svima šalje glas', 18, INK, 600) + text(260, 326, 'i sam broji primljene glasove', 18, INK, 600)
+    right = {'B': (780, 100), 'A': (680, 230), 'C': (880, 230)}
+    for l in 'AC':
+        s += link(right[l], right['B'], off=8) + link(right['B'], right[l], off=8, color=GREEN, dash=True)
+    s += text(655, 150, 'glas', 18, BLUE, 700) + text(905, 150, 'glas', 18, BLUE, 700)
+    s += text(780, 205, 'odluka', 18, GREEN, 700)
+    for l, (x, y) in right.items():
+        s += dot(x, y, l)
+    s += text(780, 300, 'članovi glas šalju predlagatelju B;', 18, INK, 600) + text(780, 326, 'B broji glasove i javlja odluku svima', 18, INK, 600)
+    return 395, s, 'Isto pravilo odlučivanja, dva načina dostave glasova'
+
+
+@fig
+def quorum_sets():
+    # Colour rule (lecturer, 2026-11-25): red only for a lying member, grey only for an unavailable one.
+    # What a quorum is, nothing more (lecturer, 2026-11-25): n = 3, rule "any 2 of 3" gives three possible quorums.
+    # Grey is reserved for unavailable members and red for liars, so members outside a quorum stay plain.
+    # Triangle layout (lecturer, 2026-11-26): in a row, the {A, C} outline also enclosed B; in a triangle every pair is adjacent.
+    s = ''
+    for k, pair in enumerate(['AB', 'AC', 'BC']):
+        x0, cx = 20 + k * 345, 20 + k * 345 + 155
+        pos = {'A': (cx, 62), 'B': (cx - 58, 150), 'C': (cx + 58, 150)}
+        s += f'<rect x="{x0}" y="15" width="310" height="230" rx="14" fill="#f8fbfd" stroke="#c6dbe8" stroke-width="1.5"/>'
+        s += capsule(pos[pair[0]], pos[pair[1]], GREEN)
+        for l, (x, y) in pos.items():
+            s += dot(x, y, l, '', 28)
+        s += text(cx, 225, 'kvorum {' + pair[0] + ', ' + pair[1] + '}', 20, GREEN, 700)
+    return 310, s, 'n = 3, pravilo „dva od tri”: svaki par članova je kvorum'
+
+
+@fig
+def quorum_intersection():
+    # Both panels with n = 3 (lecturer, 2026-11-26): left two quorums that overlap, right two that do not; the
+    # outlines show where each quorum lies. Colours follow the simulation: quorum 1 blue, quorum 2 orange, shared green.
+    Q1, Q2 = '#1585b4', '#d17a12'
+    s = ''
+    for x0, title in ((20, 'kvorum 2 od 3: s preklapanjem'), (540, 'kvorum 1 od 3: bez preklapanja')):
+        s += f'<rect x="{x0}" y="15" width="480" height="320" rx="14" fill="#f8fbfd" stroke="#c6dbe8" stroke-width="1.5"/>'
+        s += text(x0 + 240, 50, title, 20, INK, 700)
+    for cx, pairs, shared, lines in (
+            (260, (('A', 'B'), ('A', 'C')), 'A', ('{A, B} i {A, C} dijele A; A glasa jednom,', 'pa odluka može biti samo jedna')),
+            (780, (('B', 'B'), ('C', 'C')), '', ('{B} i {C} nemaju zajedničkog člana:', 'B odluči tx1, a C tx2'))):
+        pos = {'A': (cx, 110), 'B': (cx - 64, 200), 'C': (cx + 64, 200)}
+        s += capsule(pos[pairs[0][0]], pos[pairs[0][1]], Q1, pad=40) + capsule(pos[pairs[1][0]], pos[pairs[1][1]], Q2, pad=40)
+        for l, (x, y) in pos.items():
+            s += dot(x, y, l, '', 28)
+            if l == shared:
+                s += f'<circle cx="{x}" cy="{y}" r="28" fill="#e8f4ec" fill-opacity=".9" stroke="{GREEN}" stroke-width="3"/>' + text(x, y + 8, l, 22, GREEN, 700)
+        s += text(cx - 165, 205, 'kvorum 1', 17, Q1, 700) + text(cx + 165, 205, 'kvorum 2', 17, Q2, 700)
+        s += text(cx, 280, lines[0], 18, INK, 600) + text(cx, 306, lines[1], 18, INK, 600)
+    return 385, s, 'n = 3: hoće li se kvorumi preklapati, ovisi o veličini kvoruma'
+
+
+def memory_cards(cards, bottom, bottom_col=INK):
+    """Per-member memory: each member counts the votes it received (lecturer, 2026-11-25).
+    cards = (name, state, lines, result, tone); state '' normal, 'bad' liar (red), 'down' unavailable (grey)."""
+    left = lambda x, y, v, size=17, col=INK, w=400: text(x, y, v, size, col, w).replace('text-anchor="middle"', 'text-anchor="start"', 1)
+    look = {'': ('#f8fbfd', '#c6dbe8', BLUE, INK), 'bad': ('#fdf5f6', '#e3a5ad', RED, RED), 'down': ('#f1f3f5', '#c9d1d8', '#b5c0c8', MUTED)}
+    s = ''
+    for k, (name, state, lines, result, tone) in enumerate(cards):
+        x = 20 + k * 345
+        fill, stroke, bar, ink = look[state]
+        dash = ' stroke-dasharray="7 5"' if state == 'down' else ''
+        s += f'<rect x="{x}" y="15" width="310" height="200" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="1.5"{dash}/>'
+        s += f'<rect x="{x}" y="15" width="7" height="200" fill="{bar}"/>'
+        s += left(x + 24, 48, 'Član ' + name, 22, ink, 700) + left(x + 120, 48, 'memorija', 15, MUTED)
+        for i, ln in enumerate(lines):
+            col = MUTED if (state == 'down' or 'premalo' in ln) else (RED if state == 'bad' and i == 0 else INK)
+            s += left(x + 24, 88 + i * 30, ln, 17, col)
+        s += pill(x + 155, 187, 274, result, tone, 18, 34)
+    s += text(520, 252, bottom, 19, bottom_col, 600)
+    return s
+
+
+HONEST = [(m, '', ['glasa: ' + v, 'tx1: glasovi A, B → 2, kvorum', 'tx2: glas C → 1, premalo'], 'odluči tx1', 'good')
+          for m, v in (('A', 'tx1'), ('B', 'tx1'), ('C', 'tx2'))]
+
+
+@fig
+def quorum_overlap():
+    # Example 1: crashes, n = 3, f = 0.
+    return 310, memory_cards(HONEST, 'Za tx2 trebao bi i glas od B, a B je već glasao za tx1.'), \
+        'Padovi, f = 0: nitko ne pada; 3 ≥ 2 · 0 + 1'
+
+
+@fig
+def quorum_crash():
+    # Example 2: crashes, n = 3, f = 1; C voted tx2 and then crashed (grey).
+    cards = HONEST[:2] + [('C', 'down', ['glasao: tx2', 'zatim pao', 'više ne odgovara'], 'ne odlučuje', 'down')]
+    return 310, memory_cards(cards, 'Kvorum 2 = n − f skupi se bez C; {A, C} i {B, C} dijele A ili B.'), \
+        'Padovi, f = 1: C je pao; 3 ≥ 2 · 1 + 1'
+
+
+@fig
+def quorum_honest():
+    # Example 3: liars allowed, n = 3, f = 0: the same run, nobody lies.
+    return 310, memory_cards(HONEST, 'Zajednički član B je pošten i glasa samo jednom.'), \
+        'Lažljivci, f = 0: nitko ne laže; 3 ≥ 3 · 0 + 1'
+
+
+@fig
+def quorum_liar():
+    # Example 4: liars, n = 3, f = 1: A (red) votes for both, so B and C decide differently.
+    cards = [('A', 'bad', ['lažljivac', 'B-u šalje: tx1', 'C-u šalje: tx2'], 'glasa za oba', 'bad'),
+             ('B', '', ['glasa: tx1', 'tx1: glasovi A, B → 2, kvorum', 'tx2: glas C → 1, premalo'], 'odluči tx1', 'good'),
+             ('C', '', ['glasa: tx2', 'tx2: glasovi A, C → 2, kvorum', 'tx1: glas B → 1, premalo'], 'odluči tx2', 'bad')]
+    return 310, memory_cards(cards, 'Kvorumi {A, B} i {A, C} dijele samo A, a A laže: 140 iz 100.', RED), \
+        'Lažljivci, f = 1: 3 < 3 · 1 + 1 = 4'
+
+
+def overlap_rows(rows):
+    """Worst case for two quorums of size n − f: pushed to opposite ends, each formed while the other f members are silent.
+    rows = (n, f, liars, verdict, ok). Shared honest members green, a liar red (lecturer colour rule, 2026-11-25)."""
+    Q1, Q2 = '#1585b4', '#d17a12'
+    s = ''
+    for k, (n, f, liars, verdict, ok) in enumerate(rows):
+        y0, q, names = 20 + k * 195, n - f, 'ABCDE'[:n]
+        x = lambda i: 330 + i * 100
+        s += text(150, y0 + 82, f'n = {n}, f = {f}', 22, INK, 700) + text(150, y0 + 110, f'veličina kvoruma: n − f = {q}', 16, MUTED, 600)
+        s += bracket(x(0) - 32, x(q - 1) + 32, y0 + 32, 'kvorum 1: ' + ', '.join(names[q:]) + ' šut' + ('e' if f > 1 else 'i'), Q1, True)
+        s += bracket(x(n - q) - 32, x(n - 1) + 32, y0 + 140, 'kvorum 2: ' + ', '.join(names[:n - q]) + ' šut' + ('e' if f > 1 else 'i'), Q2, False)
+        for i, l in enumerate(names):
+            shared = q - 1 >= i >= n - q
+            if l in liars:
+                s += dot(x(i), y0 + 86, l, 'bad', 30)
+            elif shared:
+                s += f'<circle cx="{x(i)}" cy="{y0 + 86}" r="30" fill="#e8f4ec" stroke="{GREEN}" stroke-width="3"/>' + text(x(i), y0 + 94, l, 22, GREEN, 700)
+            else:
+                s += dot(x(i), y0 + 86, l, '', 30)
+        s += text(900, y0 + 82, f'{q} + {q} − {n} = {2 * q - n}', 22, GREEN if ok else RED, 700)
+        s += text(900, y0 + 110, verdict + (' ✓' if ok else ' ✗'), 17, GREEN if ok else RED, 600)
+    return s
+
+
 @fig
 def crash_threshold():
-    s = text(140, 40, 'n = 3, f = 1', 22, INK, 700) + text(140, 210, 'n = 5, f = 2', 22, INK, 700)
-    for i, st in enumerate(['', '', 'down']):
-        s += dot(320 + i * 110, 75, 'ABC'[i], st)
-    s += bracket(286, 464, 135, 'kvorum 2 = n − f', GREEN, False)
-    for i, st in enumerate(['', '', '', 'down', 'down']):
-        s += dot(320 + i * 110, 245, 'ABCDE'[i], st)
-    s += bracket(286, 574, 305, 'kvorum 3 = n − f', GREEN, False)
-    return 400, s, 'Uz padove: n ≥ 2f + 1, kvorum je većina'
-
-
-@fig
-def byz_overlap():
-    return 345, venn('B', 'A', 'C', 'kvorum za tx1: A + B', 'kvorum za tx2: A + C', 'bad', 'A je bizantski: glasa za oba'), \
-        'Presjek postoji, ali je u njemu samo član koji laže'
+    # Overlap derivation drawn (lecturer, 2026-11-26). No caption: the slide text states the formula.
+    return 420, overlap_rows([(4, 2, '', 'nema zajedničkog', False), (5, 2, '', 'zajednički: C', True)]), ''
 
 
 @fig
@@ -299,14 +487,9 @@ def generals_two_views():
 
 @fig
 def byz_threshold():
-    s = ''
-    for i, (k, st) in enumerate([('B', ''), ('A', 'bad'), ('C', ''), ('D', '')]):
-        s += dot(300 + i * 150, 150, k, st)
-    s += bracket(262, 638, 95, 'kvorum za tx1: B, A, C', BLUE)
-    s += bracket(412, 788, 215, 'kvorum za tx2: A, C, D', AMBER, False)
-    s += text(140, 140, 'n = 4', 22, INK, 700) + text(140, 168, 'f = 1', 22, INK, 700)
-    s += pill(520, 300, 720, 'presjek: A i C (f + 1 = 2) → barem jedan pošten', 'good', 20, 52)
-    return 380, s, 'Uz bizantske članove: n ≥ 3f + 1, kvorum 2f + 1'
+    # Same worst-case picture as for crashes (lecturer, 2026-11-26); the shared member B is the liar.
+    return 420, overlap_rows([(3, 1, 'B', 'presjek samo lažljivac B', False),
+                              (4, 1, 'B', 'presjek B, C: C je pošten', True)]), ''
 
 
 @fig
@@ -320,8 +503,8 @@ def four_orgs():
 
 @fig
 def silent_member():
-    s = dot(230, 110, 'A', 'down') + dot(410, 110, 'B') + dot(590, 110, 'C') + dot(770, 110, 'D')
-    s += text(230, 175, 'šuti', 18, MUTED, 600)
+    s = dot(230, 110, 'A', 'bad') + dot(410, 110, 'B') + dot(590, 110, 'C') + dot(770, 110, 'D')
+    s += text(230, 175, 'bizantski, šuti', 18, RED, 600)
     s += bracket(376, 804, 200, 'B + C + D = 3 = 2f + 1 → odluka', GREEN, False)
     return 300, s, 'n − f = 3 poštenih dovoljno je za kvorum i bez A'
 
@@ -355,7 +538,7 @@ def bft_phases():
         s += pill(cx, 70, 220, t, 'plain', 22, 56) + text(cx, 130, sub, 16, MUTED)
         if i < 3:
             s += arrow(cx + 114, 70, cx + 142, 70)
-    s += pill(520, 215, 760, 'vođa šuti ili laže → ostali biraju novog vođu', 'note', 19, 52)
+    s += pill(520, 215, 760, 'vođa šuti ili laže → istek roka → vođa je sljedeći član po redu', 'note', 19, 52)
     return 300, s, 'Shema BFT protokola, npr. PBFT (Castro i Liskov, 1999)'
 
 

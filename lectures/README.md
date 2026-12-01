@@ -1,14 +1,14 @@
 # Lecture registry
 
-Lectures 00 (slides), 01 (chapter and slides, 116 minutes) and 02 (chapter and slides, 117 minutes) are Croatian drafts awaiting review; lectures 03–12 remain planned scaffolds. Croatian first.
+Lectures 00 (slides) and 01 (chapter and slides, 116 minutes) are Croatian drafts awaiting review; 02 (chapter and slides, 120 minutes, 59 slides) is Croatian-reviewed and ready (lecturer, 2026-11-26); 03 (chapter and slides, 110 minutes, 43 slides with six simulations) and 04 (chapter and slides, 110 minutes, 42 slides with four simulations) are Croatian drafts awaiting review; lectures 05–12 remain planned scaffolds. Croatian first.
 
 | Week | Title | Directory | Owner | Status |
 |---|---|---|---|---|
 | 00 | Orientation | [00-course-introduction](00-course-introduction/) | coordinating agent | draft (HR); planned (EN) |
 | 01 | From Distributed to Decentralized Systems | [01-decentralized-systems](01-decentralized-systems/) | coordinating agent | draft (HR); planned (EN) |
-| 02 | Consensus and the Byzantine Generals Problem | [02-byzantine-consensus](02-byzantine-consensus/) | coordinating agent | draft (HR); planned (EN) |
-| 03 | Blockchain Foundations | [03-blockchain-foundations](03-blockchain-foundations/) | unassigned | planned |
-| 04 | Bitcoin and Proof of Work | [04-bitcoin-pow](04-bitcoin-pow/) | unassigned | planned |
+| 02 | Consensus and the Byzantine Generals Problem | [02-byzantine-consensus](02-byzantine-consensus/) | coordinating agent | ready (HR); planned (EN) |
+| 03 | Blockchain Foundations | [03-blockchain-foundations](03-blockchain-foundations/) | coordinating agent | draft (HR); planned (EN) |
+| 04 | Bitcoin and Proof of Work | [04-bitcoin-pow](04-bitcoin-pow/) | coordinating agent | draft (HR); planned (EN) |
 | 05 | Ethereum and Programmable Blockchains | [05-ethereum-execution](05-ethereum-execution/) | unassigned | planned |
 | 06 | Proof of Stake and Modern Ethereum | [06-ethereum-pos](06-ethereum-pos/) | unassigned | planned |
 | 07 | Smart Contracts with Solidity | [07-solidity](07-solidity/) | unassigned | planned |

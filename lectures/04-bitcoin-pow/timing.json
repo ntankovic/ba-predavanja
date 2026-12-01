@@ -1,0 +1,296 @@
+[
+  {
+    "slide": 1,
+    "title": "Bitcoin i dokaz rada",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1,
+    "end": 3,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3,
+    "end": 4,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4,
+    "end": 6,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Bitcoin u jednoj slici",
+    "start": 6,
+    "end": 9,
+    "minutes": 3
+  },
+  {
+    "slide": 7,
+    "title": "Gdje je saldo?",
+    "start": 9,
+    "end": 11,
+    "minutes": 2
+  },
+  {
+    "slide": 8,
+    "title": "Neiskorišteni izlaz",
+    "start": 11,
+    "end": 13,
+    "minutes": 2
+  },
+  {
+    "slide": 9,
+    "title": "Transakcija troši izlaze i stvara nove",
+    "start": 13,
+    "end": 16,
+    "minutes": 3
+  },
+  {
+    "slide": 10,
+    "title": "Promjena UTXO skupa",
+    "start": 16,
+    "end": 19,
+    "minutes": 3
+  },
+  {
+    "slide": 11,
+    "title": "Dvostruko trošenje",
+    "start": 19,
+    "end": 21,
+    "minutes": 2
+  },
+  {
+    "slide": 12,
+    "title": "Simulacija: UTXO skup i mempool",
+    "start": 21,
+    "end": 26,
+    "minutes": 5
+  },
+  {
+    "slide": 13,
+    "title": "Tko dodaje sljedeći blok?",
+    "start": 26,
+    "end": 28,
+    "minutes": 2
+  },
+  {
+    "slide": 14,
+    "title": "Ideja: glas mora koštati",
+    "start": 28,
+    "end": 30,
+    "minutes": 2
+  },
+  {
+    "slide": 15,
+    "title": "Dokaz rada",
+    "start": 30,
+    "end": 32,
+    "minutes": 2
+  },
+  {
+    "slide": 16,
+    "title": "Simulacija: rudarenje",
+    "start": 32,
+    "end": 37,
+    "minutes": 5
+  },
+  {
+    "slide": 17,
+    "title": "Teško naći, lako provjeriti",
+    "start": 37,
+    "end": 39,
+    "minutes": 2
+  },
+  {
+    "slide": 18,
+    "title": "Rudarenje je lutrija",
+    "start": 39,
+    "end": 42,
+    "minutes": 3
+  },
+  {
+    "slide": 19,
+    "title": "Težina i prilagodba",
+    "start": 42,
+    "end": 45,
+    "minutes": 3
+  },
+  {
+    "slide": 20,
+    "title": "Što rad veže",
+    "start": 45,
+    "end": 47,
+    "minutes": 2
+  },
+  {
+    "slide": 21,
+    "title": "Vježba: težina",
+    "start": 47,
+    "end": 49,
+    "minutes": 2
+  },
+  {
+    "slide": 22,
+    "title": "Nagrada i naknade",
+    "start": 49,
+    "end": 52,
+    "minutes": 3
+  },
+  {
+    "slide": 23,
+    "title": "Vježba: koliko je naknada?",
+    "start": 52,
+    "end": 54,
+    "minutes": 2
+  },
+  {
+    "slide": 24,
+    "title": "Račvanje",
+    "start": 54,
+    "end": 57,
+    "minutes": 3
+  },
+  {
+    "slide": 25,
+    "title": "Pravilo najvećeg kumulativnog rada",
+    "start": 57,
+    "end": 60,
+    "minutes": 3
+  },
+  {
+    "slide": 26,
+    "title": "Kraća grana može biti teža",
+    "start": 60,
+    "end": 62,
+    "minutes": 2
+  },
+  {
+    "slide": 27,
+    "title": "Reorganizacija",
+    "start": 62,
+    "end": 64,
+    "minutes": 2
+  },
+  {
+    "slide": 28,
+    "title": "Simulacija: utrka grana",
+    "start": 64,
+    "end": 69,
+    "minutes": 5
+  },
+  {
+    "slide": 29,
+    "title": "Potvrde",
+    "start": 69,
+    "end": 71,
+    "minutes": 2
+  },
+  {
+    "slide": 30,
+    "title": "Napad dvostrukim trošenjem",
+    "start": 71,
+    "end": 74,
+    "minutes": 3
+  },
+  {
+    "slide": 31,
+    "title": "Koliko potvrda?",
+    "start": 74,
+    "end": 77,
+    "minutes": 3
+  },
+  {
+    "slide": 32,
+    "title": "Simulacija: napadač i potvrde",
+    "start": 77,
+    "end": 82,
+    "minutes": 5
+  },
+  {
+    "slide": 33,
+    "title": "Napad 51 %",
+    "start": 82,
+    "end": 85,
+    "minutes": 3
+  },
+  {
+    "slide": 34,
+    "title": "Poticaji",
+    "start": 85,
+    "end": 87,
+    "minutes": 2
+  },
+  {
+    "slide": 35,
+    "title": "Konačnost: kvorum i dokaz rada",
+    "start": 87,
+    "end": 90,
+    "minutes": 3
+  },
+  {
+    "slide": 36,
+    "title": "Vježba: smije li trgovac isporučiti?",
+    "start": 90,
+    "end": 93,
+    "minutes": 3
+  },
+  {
+    "slide": 37,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 93,
+    "end": 97,
+    "minutes": 4
+  },
+  {
+    "slide": 38,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 97,
+    "end": 100,
+    "minutes": 3
+  },
+  {
+    "slide": 39,
+    "title": "Sažetak",
+    "start": 100,
+    "end": 103,
+    "minutes": 3
+  },
+  {
+    "slide": 40,
+    "title": "Cijena dokaza rada",
+    "start": 103,
+    "end": 106,
+    "minutes": 3
+  },
+  {
+    "slide": 41,
+    "title": "Otvoreno pitanje za predavanje 05",
+    "start": 106,
+    "end": 109,
+    "minutes": 3
+  },
+  {
+    "slide": 42,
+    "title": "Dodatna literatura",
+    "start": 109,
+    "end": 110,
+    "minutes": 1
+  }
+]

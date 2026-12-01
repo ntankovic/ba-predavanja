@@ -1,40 +1,47 @@
-# 04 — Bitcoin and Proof of Work
+# 04 — Bitcoin i dokaz rada
 
-- Status: planned scaffold; owner: unassigned
-- Croatian title (provisional): Bitcoin i dokaz rada
-- Croatian content review: not started; English translation review: not started
-- Duration target: 105 minutes (90–120 when developed)
-- Target: 30–40 substantive slides; current files are outlines only
-- Incoming state: concepts and handoff from Week 3
-- Main question: Kako otvorena mreža bira povijest bez glasovanja po identitetu?
-- Scope: Bitcoin architecture; UTXO model; transactions; mining; PoW; difficulty; longest/heaviest-chain rule; forks; confirmations; double spending; incentives; 51% attacks
-- Scenario: Dvije transakcije pokušavaju potrošiti isti izlaz; pratiti privremene grane i potvrde.
-- Handoff: Bitcoin model i probabilistička potvrda; precizirati kumulativni rad.
+- Status: **draft** (HR), čeka nastavnikov pregled; vlasnik: coordinating agent. Engleski: planned.
+- Trajanje: **110 minuta**, uključujući četiri simulacije, tri vježbe, raspravu i ponavljanje.
+- Opseg: 42 slajda uključujući naslov, evidenciju, ishode i literaturu; 22 originalna dijagrama u `assets/build_diagrams.py`; četiri interaktivne simulacije u `assets/bitcoin-lab.js` (UTXO i mempool, rudarenje, utrka grana, napad i potvrde).
+- `chapter.hr.qmd` je cjelovita skripta; `slides.hr.qmd` izveden je iz nje, s bilješkama i vremenom za svaki slajd. `timing.json` evidentira intervale.
+- Pitanje predavanja: Kako otvorena mreža bira povijest bez glasovanja po identitetu?
+- Ulaz iz 03: dvije valjane grane i Sybil napad u otvorenoj mreži (simulacija „Dvije grane i kvorum”).
+- Izlaz prema 05: što ako transakcija izvršava program?
 
-## Planned outcomes
+## Ishodi
 
-- Pratiti trošenje UTXO-a
-- Objasniti ulogu rada u izboru lanca
-- Analizirati račvanje i rizik dvostrukog trošenja
+1. Pratiti promjene UTXO skupa i prepoznati dvostruko trošenje (primjena).
+2. Objasniti kako dokaz rada i težina određuju tko dodaje blok (razumijevanje).
+3. Primijeniti pravilo najvećeg kumulativnog rada na račvanje i reorganizaciju (primjena).
+4. Procijeniti rizik dvostrukog trošenja iz broja potvrda i udjela napadača (vrednovanje).
+5. Analizirati što napadač s većinom snage može, a što ne može (analiza).
 
-## Provisional 105-minute allocation
+## Tijek i trajanje
 
-| Segment | Minutes |
-|---|---:|
-| Recall and problem | 10 |
-| Concepts and assumptions | 25 |
-| Worked scenario and state trace | 25 |
-| Failure and correction | 20 |
-| Discussion and activity | 15 |
-| Recap and next question | 10 |
+| Slajdovi | Tema | Minute |
+|---|---|---:|
+| 1–5 | Naslov, evidencija, gdje smo stali, pitanje, ishodi | 6 |
+| 6–12 | Bitcoin i UTXO: mreža, saldo, UTXO, transakcija, promjena UTXO skupa, dvostruko trošenje, simulacija | 20 |
+| 13–23 | Dokaz rada: glas po radu, definicija, simulacija rudarenja, asimetrija, lutrija, težina, što rad veže, vježba (težina), nagrada i naknade, vježba (naknade) | 28 |
+| 24–29 | Izbor povijesti: račvanje, najveći kumulativni rad, kraća teža grana, reorganizacija, simulacija utrke, potvrde | 17 |
+| 30–36 | Napadi: dvostruko trošenje, Nakamotova tablica, simulacija napada, 51 %, poticaji, konačnost, vježba | 22 |
+| 37–42 | Ponavljanje, protuprimjeri, sažetak, cijena dokaza rada, otvoreno pitanje, literatura | 17 |
 
-These are planning allocations, not evidence of a completed lecture. Add slide-level timing only when authored.
+## Granice sadržaja
 
-## Next authoring tasks
+Skripte (Script), SegWit, Taproot, adrese i formati ključeva se ne uče; izlaz je pojednostavljen kao „troši ga vlasnik privatnog ključa”. Cilj dokaza rada u simulaciji pojednostavljen je kao broj vodećih nultih bitova. Ne govorimo o cijeni ni tržištu. Dokaz uloga ostaje za 06, programabilnost za 05. Pravilo izbora povijesti je najveći kumulativni rad, ne broj blokova (COURSE.md).
 
-- [ ] Research and verify primary sources; record access/version and supported claims.
-- [ ] Develop the complete Croatian script and original explanatory diagrams.
-- [ ] Derive 30–40 substantive slides with notes and timing.
-- [ ] Review assumptions, guarantees, failure cases and continuity.
-- [ ] Build HTML/PDF and inspect both; headless browser only.
-- [ ] Lecturer reviews Croatian; translate and review English afterward.
+## Pregled i provjere
+
+Status `draft` do nastavnikova pregleda. Provjereno: izvori u izvornim tekstovima (`sources.md`); Nakamotova formula u simulaciji daje vrijednosti iz tablica u §11; izgradnja HTML slajdova i PDF poglavlja; svi slajdovi u headless Chromeu; simulacije pokrenute u headless Chromeu.
+
+## Otvoreno
+
+- Novi pojmovi dodani u `references/terminology.md` kao *provisional* (UTXO, naknada, rudar, rudarski bazen, mempool, cilj/težina, potvrde, reorganizacija, najveći kumulativni rad).
+- Datum bloka 840 000 nije provjeren i ne navodi se.
+- Knjiga Narayanana et al. navedena je kao dodatna literatura, nije provjerena.
+
+## Promjene
+
+- 2026-11-30 (v1.1): jezična redaktura svih slajdova, tekstova u dijagramima i simulacijama (cjelovite rečenice, rod i padeži; u simulaciji UTXO ispravljen poredak „tx₁ već troši u₁”); usklađeno poglavlje. Vježba „Koliko je naknada?” premještena iza slajda „Nagrada i naknade”, jer tek ondje studenti saznaju tko naknadu dobiva; dodano pravilo „naknada = ulazi − izlazi” i napomena da transakcija smije trošiti više izlaza (Nakamoto, §9). Dijagram „Napad dvostrukim trošenjem” umjesto pet crvenih traka prikazuje javnu i tajnu granu iz bloka 7 s numeriranim koracima 1–5.
+- 2026-11-27 (v1.0): prvi cjeloviti hrvatski nacrt (poglavlje, 42 slajda, timing.json, 22 dijagrama, četiri simulacije).

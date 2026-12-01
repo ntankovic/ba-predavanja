@@ -1,0 +1,303 @@
+[
+  {
+    "slide": 1,
+    "title": "Temelji blockchaina",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1,
+    "end": 3,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Dva pitanja predavanja",
+    "start": 3,
+    "end": 4,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4,
+    "end": 6,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Naivna provjera: usporedi cijelu kopiju",
+    "start": 6,
+    "end": 8,
+    "minutes": 2
+  },
+  {
+    "slide": 7,
+    "title": "Kriptografski sažetak",
+    "start": 8,
+    "end": 11,
+    "minutes": 3
+  },
+  {
+    "slide": 8,
+    "title": "Simulacija: mala promjena, potpuno drugi sažetak",
+    "start": 11,
+    "end": 14,
+    "minutes": 3
+  },
+  {
+    "slide": 9,
+    "title": "Tri svojstva sigurnog sažetka",
+    "start": 14,
+    "end": 18,
+    "minutes": 4
+  },
+  {
+    "slide": 10,
+    "title": "Simulacija: pogađanje ulaza i kolizija",
+    "start": 18,
+    "end": 21,
+    "minutes": 3
+  },
+  {
+    "slide": 11,
+    "title": "Sigurnost je pretpostavka o algoritmu",
+    "start": 21,
+    "end": 23,
+    "minutes": 2
+  },
+  {
+    "slide": 12,
+    "title": "Što sažetak ne radi",
+    "start": 23,
+    "end": 25,
+    "minutes": 2
+  },
+  {
+    "slide": 13,
+    "title": "Vježba: koje svojstvo štiti napadnutoga?",
+    "start": 25,
+    "end": 27,
+    "minutes": 2
+  },
+  {
+    "slide": 14,
+    "title": "Naivno: sažetak uz svaki zapis",
+    "start": 27,
+    "end": 29,
+    "minutes": 2
+  },
+  {
+    "slide": 15,
+    "title": "Pokazivač sažetkom",
+    "start": 29,
+    "end": 32,
+    "minutes": 3
+  },
+  {
+    "slide": 16,
+    "title": "Simulacija: izmjena bloka korak po korak",
+    "start": 32,
+    "end": 37,
+    "minutes": 5
+  },
+  {
+    "slide": 17,
+    "title": "Jedan sažetak vrha čuva cijelu povijest",
+    "start": 37,
+    "end": 39,
+    "minutes": 2
+  },
+  {
+    "slide": 18,
+    "title": "Otkriva izmjenu, ne sprječava je",
+    "start": 39,
+    "end": 41,
+    "minutes": 2
+  },
+  {
+    "slide": 19,
+    "title": "Mnogo transakcija u jednom bloku",
+    "start": 41,
+    "end": 43,
+    "minutes": 2
+  },
+  {
+    "slide": 20,
+    "title": "Merkleovo stablo",
+    "start": 43,
+    "end": 46,
+    "minutes": 3
+  },
+  {
+    "slide": 21,
+    "title": "Simulacija: dokaz pripadnosti",
+    "start": 46,
+    "end": 51,
+    "minutes": 5
+  },
+  {
+    "slide": 22,
+    "title": "Vježba: koliko sažetaka?",
+    "start": 51,
+    "end": 52,
+    "minutes": 1
+  },
+  {
+    "slide": 23,
+    "title": "Tko je poslao poruku? Zajednička tajna ne pomaže",
+    "start": 52,
+    "end": 55,
+    "minutes": 3
+  },
+  {
+    "slide": 24,
+    "title": "Javni i privatni ključ",
+    "start": 55,
+    "end": 59,
+    "minutes": 4
+  },
+  {
+    "slide": 25,
+    "title": "D potpisuje glas",
+    "start": 59,
+    "end": 62,
+    "minutes": 3
+  },
+  {
+    "slide": 26,
+    "title": "Što potpis jamči",
+    "start": 62,
+    "end": 64,
+    "minutes": 2
+  },
+  {
+    "slide": 27,
+    "title": "Što potpis ne jamči",
+    "start": 64,
+    "end": 67,
+    "minutes": 3
+  },
+  {
+    "slide": 28,
+    "title": "Ponovljena poruka",
+    "start": 67,
+    "end": 69,
+    "minutes": 2
+  },
+  {
+    "slide": 29,
+    "title": "Simulacija: potpisi i napadi",
+    "start": 69,
+    "end": 73,
+    "minutes": 4
+  },
+  {
+    "slide": 30,
+    "title": "Vježba: smije li B prihvatiti glas?",
+    "start": 73,
+    "end": 75,
+    "minutes": 2
+  },
+  {
+    "slide": 31,
+    "title": "Transakcija kao potpisan zapis",
+    "start": 75,
+    "end": 78,
+    "minutes": 3
+  },
+  {
+    "slide": 32,
+    "title": "Blok: zaglavlje i tijelo",
+    "start": 78,
+    "end": 81,
+    "minutes": 3
+  },
+  {
+    "slide": 33,
+    "title": "Blockchain kao replicirano stanje",
+    "start": 81,
+    "end": 85,
+    "minutes": 4
+  },
+  {
+    "slide": 34,
+    "title": "Izmjena starog bloka: koje provjere padaju",
+    "start": 85,
+    "end": 88,
+    "minutes": 3
+  },
+  {
+    "slide": 35,
+    "title": "Nepromjenjivost je uvjetna",
+    "start": 88,
+    "end": 90,
+    "minutes": 2
+  },
+  {
+    "slide": 36,
+    "title": "Dvije valjane grane",
+    "start": 90,
+    "end": 92,
+    "minutes": 2
+  },
+  {
+    "slide": 37,
+    "title": "Simulacija: dvije grane i kvorum",
+    "start": 92,
+    "end": 95,
+    "minutes": 3
+  },
+  {
+    "slide": 38,
+    "title": "Sažeci i potpisi ne biraju povijest",
+    "start": 95,
+    "end": 97,
+    "minutes": 2
+  },
+  {
+    "slide": 39,
+    "title": "Ponavljanje: što ne štima u ovom prijedlogu?",
+    "start": 97,
+    "end": 101,
+    "minutes": 4
+  },
+  {
+    "slide": 40,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 101,
+    "end": 104,
+    "minutes": 3
+  },
+  {
+    "slide": 41,
+    "title": "Sažetak",
+    "start": 104,
+    "end": 107,
+    "minutes": 3
+  },
+  {
+    "slide": 42,
+    "title": "Otvoreno pitanje za predavanje 04",
+    "start": 107,
+    "end": 109,
+    "minutes": 2
+  },
+  {
+    "slide": 43,
+    "title": "Dodatna literatura",
+    "start": 109,
+    "end": 110,
+    "minutes": 1
+  }
+]

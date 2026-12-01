@@ -2,19 +2,19 @@
   "number": 2,
   "title_en": "Consensus and the Byzantine Generals Problem",
   "title_hr": "Konsenzus i problem bizantskih generala",
-  "status": "draft",
+  "status": "ready",
   "scaffold": false,
-  "duration_minutes": 117,
+  "duration_minutes": 120,
   "target_substantive_slides": {
     "min": 30,
     "max": 40
   },
   "authoring_language": "hr",
-  "review_hr": "pending",
+  "review_hr": "approved",
   "translation_en": "not_started",
   "language_status": {
-    "hr": "draft",
+    "hr": "ready",
     "en": "planned"
   },
-  "slides_version": "1.27"
+  "slides_version": "1.74"
 }

@@ -2,12 +2,19 @@
 title: "Temelji blockchaina"
 subtitle: "Blockchain aplikacije · 03"
 lang: hr
+author: "izv. prof. dr. sc. Nikola Tanković"
+institute: "Fakultet informatike, Sveučilište Jurja Dobrile u Puli"
+title-slide-attributes:
+  data-notes: |
+    Vrijeme: 0–0.5 min (0.5 min). Predstavite pitanje: kako povezati provjerljive zapise i otkriti naknadnu izmjenu?
 format:
   revealjs:
     css: assets/lecture.css
     width: 1120
     height: 700
     center: false
+    transition: none
+    lightbox: true
 ---
 
 ## Evidencija prisutnosti {#attendance .attendance-slide}
@@ -19,78 +26,554 @@ format:
 :::
 
 ::: {.notes}
+Vrijeme: 0.5–1 min (0.5 min).
 Ostavite pola minute za evidenciju putem QR koda ili poveznice. Isti QR kod kao u predavanju 00 (https://bit.ly/bc-tu-sam).
 :::
 
-## Ishodi učenja
+## Gdje smo stali {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Četiri organizacije, kvorum tri: dva kvoruma uvijek dijele poštenog člana. Svaki član broji glasove koje je sam primio.
 
-- Objasniti ulogu sažetka i potpisa
-- Pratiti promjenu kroz povezane blokove
-- Razlikovati dokaz izmjene od konsenzusa o povijesti
+Dvije pretpostavke nismo opravdali:
 
-::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
-:::
-
-## Problem i predznanje
-
-**PLAN — sadržaj još nije razrađen ni pregledan.**
-
-Kako povezati provjerljive zapise i otkriti naknadnu izmjenu?
+![](assets/recap-votes.hr.svg){width=1000 fig-alt="D šalje B-u poruku „DA za tx1 · v7”. B pita: je li poruka stvarno od D? Je li zapis kasnije promijenjen? U predavanju 02 oba smo odgovora prešutno pretpostavili"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 1–3 min (2 min).
+
+Pitajte kako bi lažljivac A iskoristio to da B ne može provjeriti pošiljatelja. Poslao bi glasove u ime C i D i sam skupio kvorum.
+
+Druga pretpostavka: zapis o odluci ne može se kasnije neprimjetno promijeniti. Inače D može tvrditi da je glasao drukčije, a tko čuva povijest može je prepisati. Oba pitanja postavio je zadnji slajd predavanja 02.
 :::
 
-## Pojmovi i pretpostavke
+## Dva pitanja predavanja {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Kako povezati provjerljive zapise i otkriti naknadnu izmjenu?**
 
-Hash functions; hash pointers; Merkle trees; digital signatures; public/private keys; transactions; blocks; append-only ledgers; immutability; blockchain as replicated state
+![](assets/two-questions.hr.svg){width=1000 fig-alt="Tko je poslao poruku? Digitalni potpis: svatko može provjeriti, samo vlasnik ključa može potpisati. Je li zapis mijenjan? Sažetak i povezani zapisi: svaka izmjena postaje vidljiva. Dva alata za provjeru; nijedan ne bira zajedničku povijest"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 3–4 min (1 min).
+
+Napišite oba pitanja na ploču i ostavite ih vidljivima do kraja predavanja. Najavite i ograničenje: nijedan od alata ne odlučuje koja je povijest prava; to ostaje posao konsenzusa.
 :::
 
-## Primjer i tijek stanja
+## Ishodi i predznanje {.outcomes-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Nakon predavanja moći ćete:
 
-Promijeniti zapis u nastavnom lancu i pratiti koje se provjere mijenjaju.
+1. **objasniti** tri svojstva kriptografskog sažetka i napad koji svako sprječava [Razumijevanje]{.bloom .b2}
+2. **pratiti** kako izmjena jednog bloka mijenja sažetke svih kasnijih [Primjena]{.bloom .b3}
+3. **izračunati** i provjeriti dokaz pripadnosti u Merkleovu stablu [Primjena]{.bloom .b3}
+4. **razlikovati** što digitalni potpis jamči, a što ne [Analiza]{.bloom .b4}
+5. **obrazložiti** zašto sažeci i potpisi ne biraju zajedničku povijest [Vrednovanje]{.bloom .b5}
+
+::: {.prereq}
+[Predznanje]{.prereq-label} Predavanje 02: kvorum, bizantski član, poznato članstvo i Sybil napad.
+:::
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 4–6 min (2 min).
+
+Najavite 110 minuta s tri kratke vježbe i završnim ponavljanjem. Ne učimo kako su algoritmi iznutra građeni; za svaki alat treba znati reći što jamči, uz koju pretpostavku i što ne jamči.
 :::
 
-## Ispad i poboljšani dizajn
+## Naivna provjera: usporedi cijelu kopiju {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+[B]{.node} i [D]{.node} imaju po tisuću zapisa. Jesu li kopije jednake?
 
-
+![](assets/naive-compare.hr.svg){width=1000 fig-alt="B i D imaju svaki povijest od 1000 zapisa. Prva mogućnost: pošalji svih 1000 zapisa i usporedi. Druga: pošalji 32 bajta, otisak cijele povijesti. Isti otisak znači istu povijest, ako otisak ne mogu imati dvije različite povijesti"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 6–8 min (2 min).
+
+Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svaku moguću povijest. Povijesti ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći. Ta rečenica priprema svojstva na sljedećim slajdovima.
 :::
 
-## Rasprava i provjera razumijevanja
+## Kriptografski sažetak {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+::: {.definition number="3.1"}
+**Kriptografski sažetak** (*cryptographic hash function*): funkcija [H]{.expr} koja ulazu bilo koje duljine pridružuje niz fiksne duljine; isti ulaz uvijek daje isti sažetak.
+:::
 
+SHA-256: 256 bitova, odnosno 32 bajta ili 64 heksadekadska znaka.
 
+![](assets/hash-function.hr.svg){width=1000 fig-alt="Ulazi „tx1: 80 iz F na X” i „cijela povijest, 1 GB” ulaze u funkciju H (SHA-256). Izlazi: f2588032…49fd28, 256 bita, i drugi niz od 64 heksadekadska znaka, također 256 bita. Ulaz bilo koje duljine, sažetak uvijek iste duljine"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 8–11 min (3 min).
+
+Izračunajte sažetak uživo, npr. `printf 'tx1: 80 iz F na X' | shasum -a 256`, i pokažite da isti ulaz uvijek daje isti rezultat. SHA-256 definira FIPS 180-4, §6.2 ([FIPS 180-4, 2015](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)).
+
+Naglasite da sažetak nije sažimanje podataka: gigabajt se ne može smjestiti u 32 bajta, pa se iz sažetka ulaz ne može vratiti.
 :::
 
-## Sažetak i literatura
+## Simulacija: mala promjena, potpuno drugi sažetak {.lab-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
-
-
+```{=html}
+<div class="cl" data-w="hash"></div>
+<script src="assets/crypto-lab.js"></script>
+```
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 11–14 min (3 min).
+
+Interaktivno: SHA-256 računa se u pregledniku dok tipkate. Promijenite 80 u 90 (120 od 256 bitova različito), zatim samo veliko/malo slovo ili razmak na kraju. Neka studenti pogode koliko će se bitova razlikovati prije nego što pokažete broj. Odgovor oko polovice slijedi iz toga da se sažetak ponaša kao slučajan niz. Broj 120 izračunat je za ova dva ulaza; standard tvrdi samo da svaka promjena poruke s vrlo velikom vjerojatnošću daje drukčiji sažetak ([FIPS 180-4, objava standarda, t. 3](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)).
+
+Posljedica za napadača: ne može postupno mijenjati ulaz i pratiti kako se približava željenom sažetku.
 :::
 
+## Tri svojstva sigurnog sažetka {.illustrated-slide}
+
+„Ne može se pronaći” znači: bilo bi potrebno neizvedivo mnogo računanja.
+
+![](assets/hash-properties.hr.svg){width=1000 fig-alt="Jednosmjernost: zadan je sažetak, nađi bilo koji ulaz s njim. Otpornost na podmetanje: zadan je ulaz, nađi drugi s istim sažetkom. Otpornost na kolizije: nađi bilo koja dva ulaza s istim sažetkom"}
+
+SHA-256, jednosmjernost: pogoditi ulaz za jedan zadani sažetak, oko [2^256^]{.expr} pokušaja.<br>
+Kolizija: dovoljan je bilo koji par. Uz [k]{.expr} sažetaka ima oko [k^2^/2]{.expr} parova, pa je [k ≈ 2^128^]{.expr} (paradoks rođendana).
+
+::: {.notes}
+Vrijeme: 14–18 min (4 min).
+
+Za svako svojstvo pitajte tko bira što: kod jednosmjernosti napadač ne bira ništa, kod podmetanja bira drugi ulaz, kod kolizije oba. Definicije i jakosti: [SP 800-107 Rev. 1, §4.1 i Tablica 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf).
+
+Primjeri za naš slučaj. Jednosmjernost: objavljen je samo sažetak tajne, tajna ostaje skrivena ako se ne može pogoditi. Podmetanje: D pamti sažetak povijesti, napadač ne može podmetnuti drukčiju povijest s istim sažetkom. Kolizija: napadač unaprijed pripremi dvije verzije zapisa, jednu pokaže na potpis, a drugu kasnije podmetne. Kolizije su lakše zbog paradoksa rođendana: napadač sam bira mnogo ulaza, a bilo koja dva smiju imati isti sažetak. Svaki par podudara se s vjerojatnošću [2^−256^]{.expr}; uz [k]{.expr} sažetaka ima oko [k^2^/2]{.expr} parova, pa podudaranje očekujemo kad je [k^2^ ≈ 2^256^]{.expr}, tj. [k ≈ 2^128^]{.expr}. Usporedba: u grupi od 23 osobe vjerojatnost da dvije dijele rođendan veća je od 1/2, iako je dana 365.
+:::
+
+## Simulacija: pogađanje ulaza i kolizija {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="birthday"></div>
+<script src="assets/crypto-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 18–21 min (3 min).
+
+Sažetak je skraćen na n bitova da se napad može izvesti uživo; brojevi rastu jednako i za punih 256 bitova. Algoritmi: pogađanje ulaza računa sažetak za „pokušaj 1”, „pokušaj 2”, … i svaki uspoređuje samo s ciljem, pa jedan pokušaj daje jednu usporedbu. Kolizija računa sažetke za „ulaz 1”, „ulaz 2”, … i sprema ih u tablicu (hash map); svaki novi sažetak traži u tablici, čime ga uspoređuje sa svim prethodnima. Nakon k pokušaja provjereno je k(k − 1)/2 parova. Plave i narančaste trake mjere usporedbe na istoj ljestvici 2ⁿ: obje se pune do sličnog broja usporedbi, ali kolizija do njega stigne s mnogo manje pokušaja. Cijena kolizije je memorija: tablica drži sve dosadašnje sažetke. Uz n = 20 pogađanje ulaza traži oko milijun pokušaja, a kolizija oko 1300. Neka studenti prije pokretanja procijene oba broja. Zatim povećajte n za 2: pogađanje ulaza postaje četiri puta dulje, kolizija samo dvostruko. Za kolizije se uspoređuje svaki novi ulaz sa svim prethodnima, pa uz k ulaza ima oko k²/2 parova (paradoks rođendana). Očekivani broj pokušaja za koliziju je oko √(π/2 · 2ⁿ) ≈ 1,25 · 2ⁿ⸍², za pogađanje ulaza 2ⁿ.
+:::
+
+## Sigurnost je pretpostavka o algoritmu {.illustrated-slide}
+
+Svojstva nisu dokazana: pretpostavljamo da nitko ne zna brži napad od pogađanja.
+
+![](assets/sha1-collision.hr.svg){width=1000 fig-alt="SHA-1 (1995): 2017. dvije različite PDF datoteke s istim sažetkom (Stevens et al.). SHA-256: kolizija nije poznata; očekivana otpornost na kolizije 128 bita (NIST). Svojstva su pretpostavka o algoritmu, a ne zakon prirode"}
+
+::: {.notes}
+Vrijeme: 21–23 min (2 min).
+
+Pitajte što bi kolizija SHA-256 značila za zapis koji je D potpisao prije deset godina. Sustav mora moći zamijeniti algoritam, a dugotrajni zapisi trebaju navesti koji je algoritam korišten. Izvor za SHA-1: [Stevens et al., 2017](https://shattered.io/static/shattered.pdf).
+:::
+
+## Što sažetak ne radi {.illustrated-slide}
+
+![](assets/hash-limits.hr.svg){width=1000 fig-alt="Ne skriva pogodiv ulaz: iznos je 80 ili 60? Izračunaj oba sažetka i usporedi. Ne kaže tko: isti sažetak može izračunati bilo tko. Ne bira povijest: dvije različite povijesti imaju dva ispravna sažetka"}
+
+::: {.notes}
+Vrijeme: 23–25 min (2 min).
+
+Za svaku zabludu pitajte koji će je alat u nastavku predavanja popraviti. Druga vodi na potpis, treća na konsenzus, a prva ostaje ograničenje sažetka: jednosmjernost štiti samo ulaze koje je nemoguće pogoditi.
+:::
+
+## Vježba: koje svojstvo štiti napadnutoga? {.exercise-compact}
+
+::: {.prop-choices}
+[**jednosmjernost** · sažetak → ulaz]{.answer-chip .answer-a}
+[**otpornost na podmetanje** · ulaz → drugi ulaz]{.answer-chip .answer-b}
+[**otpornost na kolizije** · bilo koja dva]{.answer-chip .answer-c}
+:::
+
+| Napad | Koje svojstvo štiti napadnutoga? |
+|---|---|
+| [D]{.node} je zapamtio sažetak svoje kopije povijesti. Napadač mu želi predati drukčiju povijest koju bi [D]{.node} prihvatio kao istu. | [otpornost na podmetanje]{.fragment .answer-chip .answer-b} |
+| Napadač sam sastavi dvije verzije ugovora tako da im se sažeci podudaraju. [C]{.node} pohrani sažetak prve verzije kao dokaz dogovora, a napadač kasnije pokaže drugu. | [otpornost na kolizije]{.fragment .answer-chip .answer-c} |
+| Korisnik objavi samo sažetak svoje duge slučajne lozinke. Napadač želi saznati lozinku. | [jednosmjernost]{.fragment .answer-chip .answer-a} |
+| Fond objavi samo sažetak iznosa isplate. Napadač zna da je iznos 80 ili 60 i želi saznati koji. | [nijedno: ulaz se može pogoditi]{.fragment} |
+
+::: {.notes}
+Vrijeme: 25–27 min (2 min).
+
+Dvije minute u parovima, zatim otkrivajte odgovore redak po redak. Zadnji redak namjerno nema odgovor među trima svojstvima. Drugi redak: kolizija, a ne podmetanje, jer napadač bira obje verzije; ništa mu nije zadano unaprijed. Kad se kasnije uvedu potpisi, isti napad vrijedi za potpis: postupak potpisivanja obično najprije izračuna sažetak poruke i potpisuje njega ([FIPS 186-5, uvod](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf): „A hash function is often used in the signature generation process”), pa potpis prve verzije vrijedi i za drugu.
+:::
+
+## Naivno: sažetak uz svaki zapis {.illustrated-slide}
+
+Uz svaki zapis upišemo njegov sažetak. Tko može promijeniti zapis, može promijeniti i sažetak.
+
+![](assets/naive-list.hr.svg){width=1000 fig-alt="Zapisi 6, 7 i 8, svaki sa svojim sažetkom. Napadač promijeni zapis 7 (bilo je 30, sada 50) i upiše njegov novi sažetak; sve tri provjere prolaze. Sažetak uz svaki zapis: tko mijenja zapis, mijenja i sažetak"}
+
+::: {.notes}
+Vrijeme: 27–29 min (2 min).
+
+Sažetak uz zapis štiti od slučajnog oštećenja, ne od namjerne izmjene. Pitajte gdje bi sažetak trebao biti pohranjen da ga napadač ne može promijeniti. Odgovor koji tražimo: u sljedećem zapisu, i tako dalje do kraja.
+:::
+
+## Pokazivač sažetkom {.illustrated-slide}
+
+::: {.definition number="3.2"}
+**Pokazivač sažetkom** (*hash pointer*): kaže gdje je zapis i koji je njegov sažetak, pa se zapis može pronaći i provjeriti.
+:::
+
+Svaki blok sadrži sažetak prethodnog: [h~8~]{.expr} ovisi o [h~7~]{.expr}, a [h~7~]{.expr} o [h~6~]{.expr}.
+
+![](assets/hash-chain.hr.svg){width=1000 fig-alt="Blok 6 (prethodni: h5, 20 iz X na Y), blok 7 (prethodni: h6, 30 iz F na X), blok 8 (prethodni: h7, 10 iz Y na F); h6 = H(blok 6), h7 = H(blok 7), h8 = H(blok 8). Svaki blok sadrži sažetak prethodnog: pokazivač sažetkom"}
+
+::: {.notes}
+Vrijeme: 29–32 min (3 min).
+
+Nacrtajte tri bloka na ploči i upišite sažetke kao h~6~, h~7~, h~8~; brojeve ne treba računati. Zapise od sada zovemo blokovima. Ideju povezivanja zapisa sažecima za vremenske žigove dokumenata predložili su Haber i Stornetta (1991).
+:::
+
+## Simulacija: izmjena bloka korak po korak {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="chain"></div>
+<script src="assets/crypto-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 32–37 min (5 min).
+
+Interaktivno, sa stvarnim SHA-256 sažecima (blok = broj, prethodni sažetak, zapis). Redoslijed: (a) u bloku 7 promijenite 30 u 50: h~7~ se mijenja, veza 7→8 pada; (b) „Napadač: preračunaj veze do vrha”: sve veze vrijede, ali vrh se razlikuje od onoga koji D pamti. Time je pokriven i sljedeći slajd; što ako vrh nitko ne pamti, slijedi na slajdu „Otkriva izmjenu, ne sprječava je”. Neka jedan student na ploči „izmijeni” blok 7, a drugi prati koje sažetke mora promijeniti da izmjena ostane skrivena. Koraci: (1) drukčiji blok 7 daje h~7~′ ≠ h~7~; (2) blok 8 i dalje sadrži stari h~7~, pa provjera veze ne prolazi; (3) da je sakrije, napadač u blok 8 upiše h~7~′, čime se mijenja h~8~; (4) isto za svaki kasniji blok, do vrha. Izmjena starog bloka ne ostaje lokalna: ili je veza prekinuta, ili je promijenjen sažetak vrha.
+:::
+
+## Jedan sažetak vrha čuva cijelu povijest {.illustrated-slide}
+
+![](assets/head-hash.hr.svg){width=1000 fig-alt="B ima vrh h8, D ima vrh h8; usporede 32 bajta. Isti h8, isti blok 8, isti h7 u njemu, …, ista cijela povijest. Sažetak vrha obvezuje cijelu povijest iza njega"}
+
+Sažetak vrha **obvezuje** (*commits to*) cijelu povijest, uz otpornost na podmetanje.
+
+::: {.notes}
+Vrijeme: 37–39 min (2 min).
+
+Ovo je otisak koji smo tražili na početku: usporedba 32 bajta zamjenjuje usporedbu tisuću zapisa. Pitajte što D treba zapamtiti da bi kasnije mogao provjeriti bilo koji stari blok. Samo sažetak vrha.
+:::
+
+## Otkriva izmjenu, ne sprječava je {.illustrated-slide}
+
+Napadač koji kontrolira kopiju preračuna blokove 7 i 8: nova povijest je ispravno povezana.
+
+![](assets/tamper-evident.hr.svg){width=1000 fig-alt="D pamti stari vrh h8: napadač ponudi novu povijest s vrhom h8′ različitim od h8, D odmah vidi izmjenu. Nitko ne pamti stari vrh: napadač preračuna blokove 7 i 8, nova povijest je ispravno povezana. Povezani zapisi otkrivaju izmjenu; ne sprječavaju je"}
+
+::: {.notes}
+Vrijeme: 39–41 min (2 min).
+
+Takvu strukturu zovemo zapisnikom koji otkriva izmjenu (*tamper-evident log*), a ne zapisnikom koji izmjenu onemogućuje. Pitajte tko bi u konzorciju četiriju organizacija trebao pamtiti sažetak vrha. Svaka organizacija, jer nijedna ne vjeruje drugima.
+:::
+
+## Mnogo transakcija u jednom bloku {.illustrated-slide}
+
+Blok 9: [tx~3~]{.tx} 20 iz X na Y, [tx~4~]{.tx} 10 iz Y na F, [tx~5~]{.tx} 5 iz X na F, [tx~6~]{.tx} 15 iz Y na X.
+
+![](assets/many-tx.hr.svg){width=1000 fig-alt="Blok 9 s transakcijama tx3, tx4, tx5, tx6 i još 1000 drugih. Klijent pita: je li tx5 u bloku 9? Treba li preuzeti sve? Naivno: da provjeri jednu transakciju, klijent preuzme cijeli blok"}
+
+::: {.notes}
+Vrijeme: 41–43 min (2 min).
+
+Pitajte tko je takav klijent u praksi: npr. aplikacija na mobitelu koja ne čuva cijelu povijest. Uz tisuću transakcija naivno rješenje preuzima tisuću transakcija da bi provjerilo jednu.
+:::
+
+## Merkleovo stablo {.illustrated-slide}
+
+::: {.definition number="3.3"}
+**Merkleovo stablo** (*Merkle tree*): binarno stablo u kojem su listovi sažeci transakcija, a svaki viši čvor sažetak sažetaka djece; vrh je **korijen** (*Merkle root*).
+:::
+
+![](assets/merkle-tree.hr.svg){width=1000 fig-alt="Listovi h3 = H(tx3), h4 = H(tx4), h5 = H(tx5), h6 = H(tx6); iznad njih h34 = H(h3 ‖ h4) i h56 = H(h5 ‖ h6); korijen = H(h34 ‖ h56). Merkleovo stablo četiriju transakcija"}
+
+::: {.notes}
+Vrijeme: 43–46 min (3 min).
+
+Korijen obvezuje sve transakcije kao što sažetak vrha obvezuje povijest: promjena transakcije mijenja njezin list, zatim roditelja i na kraju korijen. Znak ‖ je spajanje nizova bajtova. Pitajte što se radi kad je broj transakcija neparan. Postoji više konvencija, npr. zadnji list se ponovi; protokol mora propisati jednu. Struktura nosi ime po Ralphu Merkleu (1987).
+:::
+
+## Simulacija: dokaz pripadnosti {.lab-slide}
+
+Klijent zna samo korijen iz zaglavlja. Za odabranu transakciju dobije sažetke susjeda ([]{.swatch .sw-green} zeleno) i sam izračuna put ([]{.swatch .sw-orange} narančasto).
+
+```{=html}
+<div class="cl" data-w="merkle"></div>
+<script src="assets/crypto-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 46–51 min (5 min).
+
+Interaktivno, osam transakcija i stvarni sažeci. Kliknite tx~5~: dokaz su tri zelena sažetka, klijent računa narančasti put. Zatim „Napadač: izmijeni odabranu”: put i korijen se mijenjaju i ne odgovaraju zaglavlju. Klizač pokazuje rast dokaza: [⌈log~2~ n⌉]{.expr} sažetaka, 10 za 1024, 20 za oko milijun. Neka studenti za tx~3~ sami navedu sažetke dokaza prije klika. To su h~4~, h~12~ i h~5678~ (sažeci susjeda na svakoj razini). Onaj tko šalje dokaz ne može podmetnuti transakciju koje nema: trebao bi pronaći sažetke koji daju isti korijen, a to bi kršilo otpornost na podmetanje. Za oko milijun transakcija dokaz ima 20 sažetaka.
+:::
+
+## Vježba: koliko sažetaka?
+
+Blok ima 1000 transakcija.
+
+1. Koliko sažetaka ima dokaz pripadnosti jedne transakcije? [[⌈log~2~ 1000⌉ = 10]{.expr}, 320 bajtova uz SHA-256]{.fragment}
+2. Što dokaz ne kaže? [je li blok dio prave povijesti i je li transakcija valjana]{.fragment}
+
+::: {.notes}
+Vrijeme: 51–52 min (1 min).
+
+Bez stabla klijent bi preuzeo svih 1000 transakcija. Drugo pitanje postavite glasno i ostavite otvorenim; vraća se na kraju predavanja.
+:::
+
+## Tko je poslao poruku? Zajednička tajna ne pomaže {.illustrated-slide}
+
+Oznaka sa zajedničkim ključem [K]{.expr} (*MAC*) dokazuje samo „izradio ju je netko tko zna [K]{.expr}”.
+
+![](assets/shared-secret.hr.svg){width=1000 fig-alt="D i B znaju isti ključ K. D šalje „DA za tx1” s oznakom izračunatom s K. B može izraditi „DA za tx2” s ispravnom oznakom. C ne može razlikovati je li poruku izradio D ili B. Zajednička tajna dokazuje samo „netko tko zna K”"}
+
+Treba oznaka koju **svatko može provjeriti**, a **izraditi samo jedan**.
+
+::: {.notes}
+Vrijeme: 52–55 min (3 min).
+
+Prelazimo na prvo pitanje predavanja. Sažetak ne kaže tko je poruku poslao, jer ga može izračunati bilo tko. MAC (*message authentication code*) između dvaju sudionika radi, ali u konzorciju ne: B zna isti ključ. Pitajte bi li pomoglo da svaki par članova ima svoj ključ. B i D i dalje dijele ključ, pa B može krivotvoriti poruku od D prema sebi, a C je ne može provjeriti.
+:::
+
+## Javni i privatni ključ {.illustrated-slide}
+
+::: {.definition number="3.4"}
+**Digitalni potpis** (*digital signature*): par ključeva [sk]{.expr} (privatni) i [pk]{.expr} (javni); [potpiši(sk, m) → σ]{.expr}, [provjeri(pk, m, σ) → da/ne]{.expr}.
+:::
+
+![](assets/keys.hr.svg){width=1000 fig-alt="D čuva privatni ključ skD. Popis članova: A: pkA, B: pkB, C: pkC, D: pkD. 1. potpiši(skD, poruka) daje potpis; to može samo D. 2. provjeri(pkD, poruka, potpis) daje da ili ne; to može bilo tko s popisom. Privatni ključ potpisuje, javni ključ provjerava"}
+
+::: {.notes}
+Vrijeme: 55–59 min (4 min).
+
+Bez privatnog ključa nije moguće izraditi ispravan potpis za poruku koju vlasnik nije potpisao. Privatni ključ mora ostati tajan; javni ne mora, ali mu se mora sačuvati cjelovitost ([FIPS 186-5, 2023, §3](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)). Algoritmi: npr. ECDSA i EdDSA (FIPS 186-5, §6 i §7); uz Ed25519 javni ključ ima 32 bajta, a potpis 64 bajta ([RFC 8032, §1](https://www.rfc-editor.org/rfc/rfc8032)). Ideju javnog ključa objavili su Diffie i Hellman 1976.
+
+U konzorciju svaka organizacija generira svoj par ključeva, a javni ključevi upisani su na popis članova iz predavanja 02. Analogija s lokotom vrijedi samo djelomično: potpis se ne „otključava”, nego provjerava.
+:::
+
+## [D]{.node} potpisuje glas {.illustrated-slide}
+
+[m]{.expr} = „DA za [tx~1~]{.tx} · [S~7~]{.ver .v7} · krug 3”, [σ~D~ = potpiši(sk~D~, m)]{.expr}
+
+![](assets/signed-vote.hr.svg){width=1000 fig-alt="Poruka od D: „DA za tx1 · v7 · krug 3” s potpisom σD; B provjerava s pkD: da. Ista poruka izmijenjena u „DA za tx2 · v7 · krug 3” s istim potpisom σD; provjera: ne. Potpis veže točno ovaj sadržaj uz vlasnika ključa"}
+
+Lažljivac [A]{.node .liar} više ne može glasati u ime [D]{.node}: nema [sk~D~]{.expr}.
+
+::: {.notes}
+Vrijeme: 59–62 min (3 min).
+
+Potpis ne veže samo pošiljatelja, nego pošiljatelja i točno taj sadržaj. Pitajte zašto poruka sadrži S~7~ i broj kruga. Odgovor slijedi dva slajda dalje (ponovljena poruka).
+:::
+
+## Što potpis jamči {.illustrated-slide}
+
+![](assets/sig-guarantees.hr.svg){width=1000 fig-alt="Izvor: poruku je potpisao vlasnik privatnog ključa skD. Cjelovitost: poruka nije mijenjana nakon potpisivanja. Neporecivost: D ne može poreći potpis pred trećom stranom. Što potpis jamči, uz pretpostavku da je skD tajan"}
+
+Neporecivost odgovara na drugu pretpostavku iz predavanja 02: [D]{.node} ne može kasnije tvrditi da je glasao drukčije.
+
+::: {.notes}
+Vrijeme: 62–64 min (2 min).
+
+Tri jamstva navodi i standard: otkrivanje neovlaštene izmjene, provjera identiteta potpisnika i neporecivost ([FIPS 186-5, sažetak](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)). Pitajte koje od triju jamstava ima i oznaka sa zajedničkim ključem. Cjelovitost i izvor između dvaju sudionika, ali ne neporecivost.
+:::
+
+## Što potpis ne jamči {.illustrated-slide}
+
+![](assets/sig-limits.hr.svg){width=1000 fig-alt="Dvoličnost: A potpiše i „DA za tx1” i „DA za tx2”; potpis to ne sprječava, ali dva potpisa dokazuju laž. Čiji je ključ? Potpis kaže „vlasnik pkD”; da je to organizacija D, kaže popis članova. Ukraden ključ: tko ima skD, potpisuje kao D; potpis to ne može otkriti"}
+
+Ni **valjanost**: [B]{.node} može ispravno potpisati [tx~2~]{.tx} i bez pokrića.
+
+::: {.notes}
+Vrijeme: 64–67 min (3 min).
+
+Povežite dvoličnost s lažljivcem A iz primjera 4 u predavanju 02: s potpisima B i C mogu usporediti poruke i dokazati da je A glasao dvaput. Potpis zato ne smanjuje prag iz predavanja 02 sam po sebi, ali omogućuje otkrivanje lažljivca.
+
+Ključ i vlasnik: ako napadač na popisu zamijeni pk~D~ svojim ključem, njegovi potpisi prolaze kao potpisi od D; vezu ključa i vlasnika treba dobiti pouzdanim putem. Potpis kaže tko je nešto rekao, a ne je li to istina ni je li dopušteno.
+:::
+
+## Ponovljena poruka {.illustrated-slide}
+
+![](assets/replay.hr.svg){width=1000 fig-alt="Krug 3: D potpiše „DA: 80 iz F na X”. Krug 5: napadač ponovno pošalje istu poruku. Potpis je i dalje ispravan, druga isplata od 80? Popravak: poruka navodi stanje i krug, „DA za tx1 · v7 · krug 3”"}
+
+::: {.notes}
+Vrijeme: 67–69 min (2 min).
+
+Takav napad zove se ponavljanje (*replay attack*). Potpis ne kaže kada ni za koje stanje poruka vrijedi, osim ako to piše u samoj poruci. Isto vrijedi za transakcije: transakcija mora navesti stanje ili redni broj, inače se može izvršiti dvaput. Pitajte jesu li glasovi iz predavanja 02 bili zaštićeni. Jesu, ako su navodili S~7~; zato smo stanje pisali u svaki glas.
+:::
+
+## Simulacija: potpisi i napadi {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="sig"></div>
+<script src="assets/crypto-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 69–73 min (4 min).
+
+Ključevi se generiraju u pregledniku (Ed25519 preko WebCrypto; gdje ga nema, ECDSA P-256), a potpisi su stvarni. B uvijek provjerava ključem s popisa članova. Redoslijed: „D potpiše” (prihvaćeno); „zamijeni tx1 s tx2” (potpis ne odgovara: cjelovitost); „A potpiše svojim ključem” (potpis ne odgovara pk~D~: izvor); „ponovi staru poruku u krugu 5” (odbačeno zbog kruga; isključite provjeru kruga i ponovite: ista se poruka broji dvaput); „D potpiše i tx2” (dvoličnost: potpis je ne sprječava, ali dva potpisa je dokazuju). Neka studenti prije svakog klika kažu ishod.
+:::
+
+## Vježba: smije li [B]{.node} prihvatiti glas?
+
+Glas od [D]{.node} u krugu 3 za [S~7~]{.ver .v7}:
+
+| Poruka | Odluka |
+|---|---|
+| „DA za [tx~1~]{.tx} · [S~7~]{.ver .v7} · krug 3”, provjera s [pk~D~]{.expr} s popisa | [da]{.fragment} |
+| ista poruka, provjera s ključem koji je pošiljatelj priložio | [ne: ključ nije s popisa]{.fragment} |
+| „DA za [tx~1~]{.tx} · [S~7~]{.ver .v7} · krug 2”, potpis ispravan | [ne: drugi krug]{.fragment} |
+| „DA za [tx~2~]{.tx} · [S~7~]{.ver .v7} · krug 3”, a [B]{.node} već ima „DA za [tx~1~]{.tx}” od [D]{.node} za isti krug | [nijednu: dokaz dvoličnosti]{.fragment} |
+
+::: {.notes}
+Vrijeme: 73–75 min (2 min).
+
+Dvije minute u parovima, zatim otkrivajte odgovore redak po redak. Drugi redak je najčešća pogreška: potpis se uvijek provjerava ključem s popisa članova, nikad ključem koji šalje sam pošiljatelj.
+:::
+
+## Transakcija kao potpisan zapis {.illustrated-slide}
+
+![](assets/tx-record.hr.svg){width=1000 fig-alt="TRANSAKCIJA tx1: iz F, na X, iznos 80, osnova v7, potpis σB (predlaže B). Transakcija je potpisan zapis promjene; svaki član sam provjerava pokriće"}
+
+Potpis: tko je predložio. Osnova [S~7~]{.ver .v7}: ne može se izvršiti dvaput. Pokriće: provjerava svaki član.
+
+::: {.notes}
+Vrijeme: 75–78 min (3 min).
+
+Sada slažemo alate. Pitajte što bi se dogodilo da tx~1~ ne navodi osnovu S~7~. Mogla bi se ponoviti nakon što fond ponovno dobije sredstva. Valjanost provjerava svaki član prema pravilima koja su svi prihvatili; potpis tu provjeru ne zamjenjuje.
+:::
+
+## Blok: zaglavlje i tijelo {.illustrated-slide}
+
+::: {.definition number="3.5"}
+**Blok** (*block*): transakcije sa zaglavljem; zaglavlje sadrži redni broj, sažetak prethodnog zaglavlja i Merkleov korijen transakcija.
+:::
+
+![](assets/block-structure.hr.svg){width=1000 fig-alt="Blok 8. Zaglavlje: broj 8, prethodni h7, korijen transakcija r8. Tijelo: tx1 i ostale transakcije. h8 = H(zaglavlje); r8 = Merkleov korijen. Sažetak zaglavlja preko korijena obvezuje i sve transakcije"}
+
+::: {.notes}
+Vrijeme: 78–81 min (3 min).
+
+Zaglavlje je kratko, a obvezuje sve: preko sažetka prethodnog bloka cijelu povijest, a preko korijena sve transakcije. Pitajte zašto se sažetak računa nad zaglavljem, a ne nad cijelim blokom. Zaglavlje je dovoljno za obvezu, a klijent ga može preuzeti bez tijela. Konkretni sustavi u zaglavlje dodaju i druga polja, npr. vrijeme.
+:::
+
+## Blockchain kao replicirano stanje {.illustrated-slide}
+
+::: {.definition number="3.6"}
+***Blockchain***: niz blokova povezanih pokazivačima sažetkom. Uz poznato početno stanje i deterministička pravila svaki niz blokova određuje jedno stanje.
+:::
+
+![](assets/replicated-state.hr.svg){width=1000 fig-alt="Replike A, B, C i D; svaka računa v7 + blok 8 → v8. Isto početno stanje, isti blokovi, isto pravilo, isto stanje. Blockchain kao replicirano stanje: svaka replika sama primjenjuje blokove"}
+
+::: {.notes}
+Vrijeme: 81–85 min (4 min).
+
+Povežite s predavanjem 01: replike su tada slale stanje, a sada šalju blokove. Nitko ne mora vjerovati tuđem izračunu stanja; svatko ga može ponoviti. Replike se moraju složiti oko niza blokova, a za to je dovoljno složiti se o sažetku vrha. Pitajte što bi se dogodilo da pravilo ovisi o lokalnom satu replike. Replike bi iz istih blokova dobile različita stanja; pravila moraju biti deterministička.
+:::
+
+## Izmjena starog bloka: koje provjere padaju {.illustrated-slide}
+
+Netko promijeni transakciju u bloku 7 nakon što su ga svi prihvatili.
+
+![](assets/old-block-change.hr.svg){width=1000 fig-alt="1. promijenjena transakcija u bloku 7. 2. korijen r7 drukčiji, h7 drukčiji. 3. blok 8 sadrži stari h7, veza ne vrijedi. 4. popravak bloka 8 mijenja h8, vrh drukčiji. 5. potpisi i glasovi za stari blok 7 ne odgovaraju novom. Izmjena starog bloka: koje provjere padaju i kojim redom"}
+
+::: {.notes}
+Vrijeme: 85–88 min (3 min).
+
+Ovo je scenarij predavanja. Neka studenti za svaki korak kažu koji alat ga otkriva: Merkleovo stablo (1), sažetak zaglavlja (2), pokazivač sažetkom (3–4), potpis (5). Izmjenitelj ne može izraditi nove glasove bez tuđih privatnih ključeva; da bi ostali prihvatili izmjenu, morao bi uvjeriti dovoljno organizacija da odbace vrh koji pamte.
+:::
+
+## Nepromjenjivost je uvjetna {.illustrated-slide}
+
+![](assets/immutability.hr.svg){width=1000 fig-alt="Otkriva: izmjenu vidi svatko tko pamti stari vrh. Ne sprječava: tko kontrolira sve kopije, može prepisati sve blokove. Ovisi: o tome tko odlučuje koji je vrh pravi. Nepromjenjivost je uvjetno jamstvo, a ne fizička nemogućnost izmjene"}
+
+::: {.notes}
+Vrijeme: 88–90 min (2 min).
+
+Za *blockchain* se često kaže da je nepromjenjiv; točnije je da izmjenu čini vidljivom. Ako sve četiri organizacije zajedno odluče prepisati povijest, mogu preračunati blokove i potpisati nove glasove. Pitajte bi li *blockchain* kojim upravlja jedna organizacija bio nepromjenjiv. Ne: ona kontrolira sve kopije.
+:::
+
+## Dvije valjane grane {.illustrated-slide}
+
+Iz [S~7~]{.ver .v7}: [B]{.node} složi blok 8a s [tx~1~]{.tx}, [C]{.node} blok 8b s [tx~2~]{.tx}. Svaka današnja provjera prolazi za obje grane.
+
+![](assets/fork.hr.svg){width=1000 fig-alt="Blok 7, stanje v7. Iz njega blok 8a (predložio B): prethodni h7 ispravan, tx1, potpis ispravan; i blok 8b (predložio C): prethodni h7 ispravan, tx2, potpis ispravan. 80 + 60 = 140 iz fonda od 100. Obje grane su ispravno povezane i potpisane; sažetak ne bira između njih"}
+
+::: {.notes}
+Vrijeme: 90–92 min (2 min).
+
+Sukob iz predavanja 01 vraća se u novom obliku. Takvo stanje zovemo račvanjem (*fork*): dva valjana nastavka iste povijesti. Pitajte koja je grana prava. Neka studenti primijete da nijedan od današnjih alata ne može odgovoriti.
+:::
+
+## Simulacija: dvije grane i kvorum {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="fork"></div>
+<script src="assets/crypto-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 92–95 min (3 min).
+
+Korak 1: A i B prvo prime 8a, C i D 8b; svaka provjera prolazi, a replike imaju različita stanja fonda (20 i 40). Korak 2: poznati članovi, kvorum 3 od 4 iz predavanja 02; svi vide iste četiri glasove, pa uz podjelu 2 : 2 nitko ne odlučuje i čeka se novi krug. Klikom premjestite jednog člana (npr. D glasa za 8a): 8a dobiva tri glasa i svi odlučuju 8a. Korak 3: bez popisa članova napadač stvori pet ključeva i svakom članu pošalje pet lažnih glasova za blok za koji taj član glasa. Uz podjelu 2 : 2 A i B vide 7 : 2 za 8a, a C i D 7 : 2 za 8b; pošteni članovi donose dvije različite odluke. Svaki član odlučuje samo iz glasova koje je sam vidio. To je pitanje za predavanje 04.
+:::
+
+## Sažeci i potpisi ne biraju povijest {.illustrated-slide}
+
+![](assets/choose-history.hr.svg){width=1000 fig-alt="Poznati članovi: kvorum 2f + 1 potpisanih glasova bira jedan blok 8 (predavanje 02). Otvorena mreža: nema popisa javnih ključeva, tko tada bira? (predavanje 04). Povijest bira konsenzus; sažeci i potpisi samo čine izbor provjerljivim"}
+
+::: {.notes}
+Vrijeme: 95–97 min (2 min).
+
+Među poznatim članovima blok 8 je prihvaćen kad ga potpiše kvorum od 2f + 1 članova, a dva takva kvoruma za 8a i 8b ne mogu nastati jer dijele poštenog člana (predavanje 02). Potpisani glasovi kvoruma postaju dokaz koji svatko može provjeriti, a sažetak bloka jamči da su glasali baš za taj blok. Pitajte zašto potpisani glasovi kvoruma nisu dovoljni u otvorenoj mreži. Napadač stvori dovoljno ključeva i sam potpiše kvorum (Sybil napad).
+:::
+
+## Ponavljanje: što ne štima u ovom prijedlogu?
+
+> „Isplate zapisujemo u *blockchain*, **pa je povijest nepromjenjiva**. Svaku isplatu potpisuje predlagatelj, **pa znamo da je valjana**. Iznose u blokovima ne objavljujemo, nego samo njihove sažetke, **pa su iznosi tajni**.”
+
+Za svaku podebljanu tvrdnju pronađite izvođenje u kojem ne vrijedi.
+
+::: {.notes}
+Vrijeme: 97–101 min (4 min).
+
+Pet minuta u skupinama od troje. Ne otkrivajte odgovore prije sljedećeg slajda.
+:::
+
+## Tri tvrdnje, tri protuprimjera {.illustrated-slide}
+
+![](assets/counter.hr.svg){width=1000 fig-alt="„Nepromjenjiv”: stari vrh nitko ne pamti, preračunata povijest prolazi. „Potpisano, dakle valjano”: B potpiše tx2 bez pokrića; potpis je ispravan. „Sažetak skriva iznos”: 80 ili 60, izračunaj oba i usporedi. Tri tvrdnje iz prijedloga i protuprimjer za svaku"}
+
+::: {.notes}
+Vrijeme: 101–104 min (3 min).
+
+Za svaki protuprimjer pitajte koji je slajd ranije pokazao isti problem: „Otkriva izmjenu, ne sprječava je” i „Nepromjenjivost je uvjetna”; „Što potpis ne jamči”; „Što sažetak ne radi”.
+:::
+
+## Sažetak {.illustrated-slide}
+
+![](assets/recap.hr.svg){width=1000 fig-alt="Sažetak: kratak otisak, izmjena ulaza postaje vidljiva. Povezani zapisi: sažetak vrha obvezuje cijelu povijest. Potpis: tko je poslao i da nije mijenjano, uz poznat pkD. Blockchain: replicirano stanje; povijest bira konsenzus. Alati za provjeru; nijedan sam ne bira zajedničku povijest"}
+
+::: {.notes}
+Vrijeme: 104–107 min (3 min).
+
+Neka svaki student zapiše jednu rečenicu koju bi rekao kolegi koji je propustio predavanje. Svaki alat vrijedi uz pretpostavku: sažetak uz otpornost algoritma, potpis uz tajan privatni ključ i pouzdano poznat javni ključ, povezani zapisi uz nekoga tko pamti vrh.
+:::
+
+## Otvoreno pitanje za predavanje 04 {.illustrated-slide}
+
+![](assets/next-question.hr.svg){width=1000 fig-alt="Tko smije dodati sljedeći blok kad nema popisa članova? Glasanje po ključevima ne radi: ključeve može stvarati bilo tko (Sybil). Predavanje 04: otvorena mreža bira povijest bez popisa članova"}
+
+::: {.notes}
+Vrijeme: 107–109 min (2 min).
+
+Ostavite pitanje otvorenim; ne uvodite dokaz rada. Među poznatim organizacijama blok bira kvorum potpisanih glasova; u otvorenoj mreži to ne radi.
+:::
+
+## Dodatna literatura {.references-slide}
+
+- [NIST: FIPS 180-4, Secure Hash Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf), 2015, §6.2.
+- [NIST: SP 800-107 Rev. 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf), 2012, §4.1–4.2.
+- [NIST: FIPS 186-5, Digital Signature Standard](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf), 2023, §3.
+- [Stevens et al.: The first collision for full SHA-1](https://shattered.io/static/shattered.pdf), CRYPTO 2017.
+- [Narayanan et al.: Bitcoin and Cryptocurrency Technologies](https://bitcoinbook.cs.princeton.edu/), 2016, poglavlje 1.
+
+::: {.notes}
+Vrijeme: 109–110 min (1 min).
+
+Za čitanje prije predavanja 04 preporučite prvo poglavlje knjige Narayanana et al.
+:::
