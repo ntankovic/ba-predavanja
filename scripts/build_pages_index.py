@@ -242,8 +242,8 @@ def page(decks):
 
 # Attendance QR in the index header; click enlarges it (lecturer decision 2026-12-01).
 # Empty path: the course has no attendance link yet, so no QR is shown.
-ATTENDANCE_QR = ''
-ATTENDANCE_URL = ''
+ATTENDANCE_QR = 'lectures/00-course-introduction/assets/attendance-ba.png'
+ATTENDANCE_URL = 'https://bit.ly/bc-tu-sam'
 
 
 def attendance_qr():
