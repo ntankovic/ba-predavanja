@@ -21,6 +21,9 @@ format:
           background: url("../../assets/shared/fipu-logo.svg") left center / contain no-repeat;
         }
         .reveal .slide-logo { max-height: 55px !important; }
+        /* FIPU logo links back to the lecture index (lecturer decision 2026-12-01). */
+        .reveal .title-logo-home { position: absolute; top: 35px; left: 0; width: 140px; height: 140px; z-index: 5; }
+        .reveal a.logo-home { cursor: pointer; }
         .reveal table { font-size: 0.9em; }
         .reveal table th, .reveal table td { padding: 0.4em 0.65em; vertical-align: top; line-height: 1.3; }
         .reveal table th { font-weight: 700; }
@@ -35,6 +38,26 @@ format:
         .reveal pre.terminal code { color: #e6edf3; background: transparent; }
         .reveal code.cmd span, .reveal pre.terminal code span { color: inherit !important; font-style: normal !important; font-weight: inherit !important; background: none !important; }
         </style>
+    include-after-body:
+      text: |
+        <script>
+        (function () {
+          var href = 'index.html', label = 'Sva predavanja';
+          document.querySelectorAll('.reveal .slide-logo').forEach(function (img) {
+            if (img.closest('a')) return;
+            var a = document.createElement('a');
+            a.href = href; a.title = label; a.className = 'logo-home';
+            img.parentNode.insertBefore(a, img); a.appendChild(img);
+          });
+          var title = document.getElementById('title-slide');
+          if (title) {
+            var a = document.createElement('a');
+            a.href = href; a.title = label; a.className = 'title-logo-home';
+            a.setAttribute('aria-label', label);
+            title.insertBefore(a, title.firstChild);
+          }
+        })();
+        </script>
     slide-number: true
     slide-level: 2
     embed-resources: true
