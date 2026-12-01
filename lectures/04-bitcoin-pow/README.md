@@ -43,5 +43,6 @@ Status `draft` do nastavnikova pregleda. Provjereno: izvori u izvornim tekstovim
 
 ## Promjene
 
+- 2026-12-01 (v1.2): mini QR za evidenciju prisutnosti u kutu slajdova (zajednička postavka decka); deck ponovno izgrađen.
 - 2026-11-30 (v1.1): jezična redaktura svih slajdova, tekstova u dijagramima i simulacijama (cjelovite rečenice, rod i padeži; u simulaciji UTXO ispravljen poredak „tx₁ već troši u₁”); usklađeno poglavlje. Vježba „Koliko je naknada?” premještena iza slajda „Nagrada i naknade”, jer tek ondje studenti saznaju tko naknadu dobiva; dodano pravilo „naknada = ulazi − izlazi” i napomena da transakcija smije trošiti više izlaza (Nakamoto, §9). Dijagram „Napad dvostrukim trošenjem” umjesto pet crvenih traka prikazuje javnu i tajnu granu iz bloka 7 s numeriranim koracima 1–5.
 - 2026-11-27 (v1.0): prvi cjeloviti hrvatski nacrt (poglavlje, 42 slajda, timing.json, 22 dijagrama, četiri simulacije).

@@ -46,6 +46,7 @@ Otvoreno za nastavnika:
 
 ## Promjene
 
+- 2026-12-01 (v1.14): mini QR za evidenciju prisutnosti u kutu slajdova (zajednička postavka decka); deck ponovno izgrađen.
 - 2026-11-27 (v1.13): simulacija dviju grana ispravljena (nastavnik): svaki član odlučuje iz glasova koje je sam vidio; bez kvoruma nitko ne mijenja vrh; u otvorenoj mreži napadač šalje lažne glasove različitim članovima za različite blokove, pa pošteni članovi odluče različito.
 - 2026-11-27 (v1.12): točkice boja pune i manje; crteži „zajednička tajna” i „naivna usporedba” bez preklapanja natpisa i kartica (uže kartice, kraći natpis).
 - 2026-11-27 (v1.11): Merkleov dokaz: „žuto” ispravljeno u „narančasto”; uz riječi boja točkica u boji (`.swatch`).
