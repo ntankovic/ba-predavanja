@@ -4093,9 +4093,21 @@ window.QuartoSupport = function () {
         var cur = window.Reveal && Reveal.getCurrentSlide ? Reveal.getCurrentSlide() : null;
         corner.classList.toggle('qr-hidden', !cur || cur.id === 'title-slide' || cur.id === 'attendance');
       }
+      // Sit just left of the FIPU logo: same height, same vertical centre (follows reveal.js scaling).
+      function place() {
+        var logo = document.querySelector('.reveal .slide-logo');
+        var r = logo ? logo.getBoundingClientRect() : null;
+        if (!r || !r.height) return;
+        var size = Math.round(r.height * 0.9);
+        corner.style.width = corner.style.height = size + 'px';
+        corner.style.left = Math.round(r.left - size - r.height * 0.3) + 'px';
+        corner.style.top = Math.round(r.top + (r.height - size) / 2) + 'px';
+        corner.style.right = corner.style.bottom = 'auto';
+      }
       (function wait() {
         if (!window.Reveal || !Reveal.isReady || !Reveal.isReady()) return setTimeout(wait, 200);
-        Reveal.on('slidechanged', sync); sync();
+        Reveal.on('slidechanged', sync); Reveal.on('resize', place); window.addEventListener('resize', place);
+        sync(); place(); setTimeout(place, 500);
       })();
     })();
     </script>
