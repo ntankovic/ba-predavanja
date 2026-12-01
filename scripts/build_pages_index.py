@@ -240,13 +240,58 @@ def page(decks):
 '''
 
 
+# Attendance QR in the index header; click enlarges it (lecturer decision 2026-12-01).
+# Empty path: the course has no attendance link yet, so no QR is shown.
+ATTENDANCE_QR = ''
+ATTENDANCE_URL = ''
+
+
+def attendance_qr():
+    """Header button with the attendance QR as a data URI, plus its enlarge overlay."""
+    import base64, mimetypes
+    path = Path(__file__).resolve().parent.parent / ATTENDANCE_QR
+    if not ATTENDANCE_QR or not path.is_file():
+        return '', ''
+    mime = mimetypes.guess_type(path.name)[0] or 'image/png'
+    src = f"data:{mime};base64,{base64.b64encode(path.read_bytes()).decode()}"
+    short = ATTENDANCE_URL.split('//', 1)[-1]
+    button = (f'    <button type="button" class="qr-mini" title="Evidencija prisutnosti" '
+              f'aria-label="Evidencija prisutnosti: povećaj QR kod"><img alt="" src="{src}"></button>\n')
+    tail = f'''<div class="qr-overlay" role="dialog"><div class="qr-title">Evidencija prisutnosti</div>
+<img alt="QR kod za evidenciju prisutnosti" src="{src}"><a class="qr-link" href="{ATTENDANCE_URL}">{short}</a></div>
+<style>
+  .qr-mini {{ margin-left: auto; flex: none; width: 76px; height: 76px; padding: 5px; background: #fff; border: 1px solid #c6dbe8; border-radius: 10px; cursor: zoom-in; }}
+  .qr-mini img {{ display: block; width: 100%; height: 100%; }}
+  .qr-overlay {{ position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(255,255,255,.97); cursor: zoom-out; }}
+  .qr-overlay.qr-open {{ display: flex; }}
+  .qr-overlay img {{ width: min(70vh, 80vw); height: min(70vh, 80vw); }}
+  .qr-overlay .qr-title {{ font-size: 32px; font-weight: 700; color: #18344b; }}
+  .qr-overlay .qr-link {{ font-size: 28px; color: #1585b4; text-decoration: none; }}
+  @media (max-width: 640px) {{ .qr-mini {{ margin-left: 0; width: 64px; height: 64px; }} }}
+</style>
+<script>
+  (function () {{
+    var overlay = document.querySelector('.qr-overlay');
+    document.querySelector('.qr-mini').addEventListener('click', function () {{ overlay.classList.add('qr-open'); }});
+    overlay.addEventListener('click', function (e) {{ if (e.target.tagName !== 'A') overlay.classList.remove('qr-open'); }});
+    document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape') overlay.classList.remove('qr-open'); }});
+  }})();
+</script>
+'''
+    return button, tail
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('site', type=Path, help='Directory that receives index.html')
     args = parser.parse_args()
     decks = sorted((deck(p) for p in SLIDES.glob('*.html') if published(p.stem)), key=lambda d: d['number'])
     args.site.mkdir(parents=True, exist_ok=True)
-    (args.site / 'index.html').write_text(page(decks), encoding='utf-8')
+    html = page(decks)
+    button, tail = attendance_qr()
+    if button:
+        html = html.replace('  </div>\n</header>', button + '  </div>\n</header>', 1).replace('</body>', tail + '</body>', 1)
+    (args.site / 'index.html').write_text(html, encoding='utf-8')
     print(f"Wrote {args.site / 'index.html'} with {len(decks)} decks.")
 
 
