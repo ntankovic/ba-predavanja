@@ -11,6 +11,7 @@ on:
       - "lectures/*/lecture.json"
       - "lectures/*/timing.json"
       - "scripts/build_pages_index.py"
+      - "scripts/check_attendance_qr.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -35,6 +36,9 @@ jobs:
           fetch-depth: 0  # full history: index shows each deck's last change time
       - uses: actions/configure-pages@v6
       # Serve each deck under its full name and a short alias, e.g. 01-decentralized-systems.html and 01.html.
+      # Refuse to deploy a published deck that lacks the attendance slide or corner QR.
+      - name: Check attendance QR
+        run: python3 scripts/check_attendance_qr.py
       - name: Stage decks
         run: |
           mkdir _site

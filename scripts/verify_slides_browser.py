@@ -75,6 +75,7 @@ def main():
                     if overflow or missing_images:
                         problems.append({'slide': index+1, 'overflow': overflow, 'missing_images': missing_images})
                     page.screenshot(path=str(output / f'slide-{index+1:02d}.png'))
+                problems += check_corner_qr(page, count)
                 report = {'lecture': name, 'slides': count, 'expected_slides': expected,
                           'viewport': {'width': 1280, 'height': 800},
                           'runtime_errors': errors, 'problems': problems,
@@ -87,6 +88,47 @@ def main():
             browser.close()
     if any(not report['passed'] for report in results):
         raise SystemExit('Browser checks failed; see output/qa/<lecture>/browser-report.json')
+
+
+def check_corner_qr(page, count):
+    """Corner attendance QR (publishing/slides/revealjs.yml): every deck with an
+    #attendance slide shows it on content slides, inside the viewport and clear of
+    the FIPU logo; hidden on the title and attendance slides; click enlarges it."""
+    if not page.evaluate("!!document.querySelector('#attendance img')"):
+        return [{'kind': 'corner-qr', 'error': 'deck has no #attendance slide with a QR image'}]
+    if not page.evaluate("!!document.querySelector('.qr-corner')"):
+        return [{'kind': 'corner-qr', 'error': 'corner QR missing: rebuild the deck with the shared revealjs config'}]
+    state = '''() => {
+      const c = document.querySelector('.qr-corner'), b = c.getBoundingClientRect();
+      const logo = document.querySelector('.reveal .slide-logo');
+      const l = logo ? logo.getBoundingClientRect() : null;
+      const img = c.querySelector('img');
+      return {id: Reveal.getCurrentSlide().id,
+              visible: getComputedStyle(c).display !== 'none' && b.width > 20 && b.height > 20,
+              inside: b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight,
+              clearOfLogo: !l || b.right <= l.left || b.left >= l.right || b.bottom <= l.top || b.top >= l.bottom,
+              loaded: !!img && img.complete && img.naturalWidth > 0};
+    }'''
+    problems = []
+    for index in range(count):
+        page.evaluate('(index) => Reveal.slide(index)', index)
+        page.wait_for_timeout(120)
+        s = page.evaluate(state)
+        expect_hidden = s['id'] in ('title-slide', 'attendance')
+        if expect_hidden and s['visible']:
+            problems.append({'slide': index+1, 'kind': 'corner-qr', 'error': f'shown on #{s["id"]}'})
+        elif not expect_hidden and not (s['visible'] and s['inside'] and s['clearOfLogo'] and s['loaded']):
+            problems.append({'slide': index+1, 'kind': 'corner-qr', 'error': 'not visible/inside/clear/loaded', 'state': s})
+    target = next((i for i in range(count) if page.evaluate('(i) => { Reveal.slide(i); const id = Reveal.getCurrentSlide().id; return id !== "title-slide" && id !== "attendance"; }', i)), None)
+    if target is not None:
+        page.wait_for_timeout(150)
+        page.click('.qr-corner')
+        if not page.evaluate("document.querySelector('.qr-overlay').classList.contains('qr-open')"):
+            problems.append({'kind': 'corner-qr', 'error': 'click does not enlarge the QR'})
+        page.keyboard.press('Escape')
+        if page.evaluate("document.querySelector('.qr-overlay').classList.contains('qr-open')"):
+            problems.append({'kind': 'corner-qr', 'error': 'Escape does not close the enlarged QR'})
+    return problems
 
 
 if __name__ == '__main__':
