@@ -26,8 +26,9 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | valjanost | validity | provisional (02) |
 | okončanje | termination | approved 2026-10-27 (umjesto „završavanje”) |
 | sigurnost | safety | provisional (02) |
-| živost | liveness | provisional (02) |
+| napredovanje, svojstvo napredovanja | liveness | approved: kao u RS-u (nastavnik, 2026-10-20), ne „živost”; usklađeno u 02 2026-12-01 |
 | kvorum | quorum | provisional (02) |
+| ispad s oporavkom / ispad bez oporavka | crash-recovery / crash-stop | kao u RS-u (references/terminology.md kolegija RS); u BA „pad” = ispad bez oporavka; uvedeno u 02, 2026-12-02 |
 | ispravan član | correct process/member | provisional (02) |
 | interaktivna konzistentnost (uvjeti IC1, IC2) | interactive consistency (IC1, IC2) | provisional (02) |
 | dodatna literatura (naslov slajda) | further reading | approved 2026-11-03 (umjesto „literatura za produbljivanje”) |

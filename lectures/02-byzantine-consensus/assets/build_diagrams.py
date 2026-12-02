@@ -202,11 +202,11 @@ def termination_wait():
 def properties():
     # Left-aligned columns and a category pill per row (lecturer, 2026-11-11): centred columns looked ragged.
     left = lambda x, y, v, size, col, w=400: text(x, y, v, size, col, w).replace('text-anchor="middle"', 'text-anchor="start"', 1)
-    tones = {'sigurnost': ('#eef6fa', '#9cc4da', '#105d80'), 'živost': ('#fff6ea', '#ebcf9f', '#8a5a1c')}
+    tones = {'sigurnost': ('#eef6fa', '#9cc4da', '#105d80'), 'napredovanje': ('#fff6ea', '#ebcf9f', '#8a5a1c')}
     s, h, gap = '', 78, 12
     for i, (title, sub, cat) in enumerate([('Dogovor', 'Nijedna dva ispravna člana ne odluče različito.', 'sigurnost'),
                                             ('Valjanost', 'Odluka poštuje prijedloge, nije izmišljena.', 'sigurnost'),
-                                            ('Okončanje', 'Svaki ispravan član na kraju odluči.', 'živost')]):
+                                            ('Okončanje', 'Svaki ispravan član na kraju odluči.', 'napredovanje')]):
         y, c = 15 + i * (h + gap), ROW_COLOURS[i % 4]
         fill, stroke, ink = tones[cat]
         s += f'<rect x="25" y="{y}" width="990" height="{h}" rx="12" fill="#f3f8fb"/><rect x="25" y="{y}" width="7" height="{h}" fill="{c}"/>'
@@ -603,12 +603,12 @@ def counter():
         y, c = 15 + i * 112, ROW_COLOURS[i]
         s += f'<rect x="25" y="{y}" width="990" height="96" rx="12" fill="#f3f8fb"/><rect x="25" y="{y}" width="7" height="96" fill="{c}"/>'
         s += text(195, y + 56, t, 23, c, 600) + text(665, y + 44, sub, 20) + text(665, y + 75, ref, 16, MUTED)
-    return 400, s, 'Popravak: poznato članstvo, kvorum po modelu, istek roka samo za živost'
+    return 400, s, 'Popravak: poznato članstvo, kvorum po modelu, istek roka samo za napredovanje'
 
 
 @fig
 def recap():
-    return 340, rows(['Konsenzus|dogovor + valjanost (sigurnost) i okončanje (živost)',
+    return 340, rows(['Konsenzus|dogovor + valjanost (sigurnost) i okončanje (napredovanje)',
                       'Prag|pad: n ≥ 2f + 1 · bizantski: n ≥ 3f + 1',
                       'Članstvo|f broji neovisne članove, ne identitete']), \
         'Svaki prag vrijedi samo uz izričit model vremena, kvarova i članstva'

@@ -43,7 +43,7 @@
       text: 'Neispravna su dva člana, više od f. Nitko ne vidi tri glasa: sustav staje, ali ne donosi proturječne odluke.' }
   ];
   var SANDBOX = { n: 4, f: 1, roles: {}, tx2: true, title: 'Slobodno istraživanje',
-    text: 'Kliknite člana da mu promijenite stanje (ispravan → pao → laže → šuti). Mijenjajte n i f i pronađite postavku u kojoj se gubi sigurnost ili živost.' };
+    text: 'Kliknite člana da mu promijenite stanje (ispravan → pao → laže → šuti). Mijenjajte n i f i pronađite postavku u kojoj se gubi sigurnost ili napredovanje.' };
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, text) {
@@ -444,6 +444,9 @@
     var c = this.cfg, R = this.R, self = this;
     this.facts.innerHTML = '';
     function row(k, v, cls) { self.facts.appendChild(h('b', '', k)); self.facts.appendChild(h('span', cls || '', v)); }
+    // Why tx1 and tx2 compete, visible in every scene (lecturer, 2026-12-02).
+    row('Stanje S₇', R.props.length > 1 ? 'fond 100; ' + TX.tx1 + ' (' + AMOUNT.tx1 + ') i ' + TX.tx2 + ' (' + AMOUNT.tx2 + ') zajedno 140: S₈ nastaje iz samo jedne'
+                                        : 'fond 100; ' + (R.props.length ? 'jedan prijedlog: ' + TX[R.props[0].id] + ' (' + AMOUNT[R.props[0].id] + ')' : 'nema prijedloga'));
     row('Članova', 'n = ' + c.n + ', pretpostavka f = ' + c.f);
     row('Kvorum', 'n − f = ' + R.q + ' glasa');
     row('Presjek', 'dva kvoruma dijele ≥ ' + Math.max(0, R.overlap) + ' čl.; lažljivaca: ' + R.lying);
@@ -452,7 +455,7 @@
     var safe = R.overlap > R.lying;
     row('Sigurnost', safe ? 'zajamčena (presjek > lažljivci)' : 'nije zajamčena', safe ? 'qa-ok' : 'qa-bad');
     var live = R.honest >= R.q;
-    row('Živost', live ? 'ispravni sami čine kvorum' : 'ispravnih je premalo (' + R.honest + ' < ' + R.q + ')', live ? 'qa-ok' : 'qa-bad');
+    row('Napredovanje', live ? 'ispravni sami čine kvorum' : 'ispravnih je premalo (' + R.honest + ' < ' + R.q + ')', live ? 'qa-ok' : 'qa-bad');
     var by = { tx1: [], tx2: [] }, waiting = [];
     c.roles.forEach(function (r, i) { if (r === 'ok') { if (R.decided[i]) by[R.decided[i]].push(NAMES[i]); else waiting.push(NAMES[i]); } });
     var vals = ['tx1', 'tx2'].filter(function (x) { return by[x].length; }), v = this.verdict;

@@ -78,14 +78,30 @@ Vrijeme: 4–6 min (2 min).
 Najavite 110 minuta s tri kratke vježbe i završnim ponavljanjem. Ne učimo kako su algoritmi iznutra građeni; za svaki alat treba znati reći što jamči, uz koju pretpostavku i što ne jamči.
 :::
 
-## Naivna provjera: usporedi cijelu kopiju {.illustrated-slide}
+## Glas se odnosi na prethodno stanje {.illustrated-slide}
 
-[B]{.node} i [D]{.node} imaju po tisuću zapisa. Jesu li kopije jednake?
+Glas „DA za [tx~1~]{.tx} · [S~7~]{.ver .v7}” tvrdi dvoje: **polazim od stanja [S~7~]{.ver .v7}** i **na njega primjenjujem [tx~1~]{.tx}**. Glasovi se smiju zbrojiti samo ako svi polaze od **istog** [S~7~]{.ver .v7}.
 
-![](assets/naive-compare.hr.svg){width=1000 fig-alt="B i D imaju svaki povijest od 1000 zapisa. Prva mogućnost: pošalji svih 1000 zapisa i usporedi. Druga: pošalji 32 bajta, otisak cijele povijesti. Isti otisak znači istu povijest, ako otisak ne mogu imati dvije različite povijesti"}
+![](assets/vote-state.hr.svg){width=1000 fig-alt="Glas DA za tx1 · v7 je prethodno stanje i prijedlog. Stanje v7, cijela povijest do njega, ima 1 TB; tx1 ima 17 bajtova i u mjerilu je tanka crta. Jedan glas s cijelim stanjem: 1 TB, 2 h 13 min uz 1 Gbit/s. Uz n = 4 i dostavu svatko svima: 12 glasova, 12 TB po odluci"}
+
+Naivno: uz svaki glas poslati cijelo [S~7~]{.ver .v7}, da ga primatelj usporedi sa svojim.
 
 ::: {.notes}
-Vrijeme: 6–8 min (2 min).
+Vrijeme: 6–7 min (1 min).
+
+Most s predavanjem 02 (nastavnik, 2026-12-02): dosad je „· S~7~” u glasu bila samo oznaka. Odluka je par (prethodno stanje, prijedlog): tx~1~ ima smisla samo nad određenim stanjem, jer se nad njim provjerava pokriće. Pošten član glasa najviše za jedan prijedlog po stanju (predavanje 02). Ako B i D imaju različite S~7~, njihovi glasovi „DA za tx~1~” ne govore o istom prijelazu, pa ih ne smijemo zbrojiti u isti kvorum.
+
+Brojevi su ilustracija, ne mjerenje: pretpostavimo da je stanje nakon godina rada naraslo na 1 TB. tx~1~ je stvarni niz „tx1: 80 iz F na X” od 17 bajtova. 1 TB = 8 · 10^12^ bita; uz 1 Gbit/s to je 8000 s ≈ 2 h 13 min po poruci. Uz n = 4 i dostavu svatko svima ide n(n − 1) = 12 glasova po odluci, dakle 12 TB. Pitajte koliko bi odluka u danu sustav mogao donijeti. Odgovor vodi na sljedeći slajd: treba kratak otisak stanja.
+:::
+
+## Naivna provjera: usporedi cijelu kopiju {.illustrated-slide}
+
+[B]{.node} i [D]{.node} imaju svaki svoju kopiju [S~7~]{.ver .v7} od 1 TB. Kako provjeriti jesu li jednake, a ne poslati cijelu?
+
+![](assets/naive-compare.hr.svg){width=1000 fig-alt="B i D imaju svaki stanje v7 od 1 TB. Prva mogućnost: pošalji cijelo stanje, 1 TB. Druga: pošalji 32 bajta, otisak stanja. Isti otisak znači isto stanje, ako dva različita stanja ne mogu imati isti otisak"}
+
+::: {.notes}
+Vrijeme: 7–8 min (1 min).
 
 Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svaku moguću povijest. Povijesti ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći. Ta rečenica priprema svojstva na sljedećim slajdovima.
 :::

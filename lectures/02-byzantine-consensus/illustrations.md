@@ -14,7 +14,7 @@ Vizualna gramatika (nastavnik, 2026-10-27, preuzeto iz 01): kućice su samo čvo
 | agreement-broken.hr | Dogovor | Dva ispravna člana, dvije različite odluke |
 | validity-trivial.hr | Valjanost | „Uvijek odbij sve” ispunjava dogovor, ali je beskoristan |
 | termination-wait.hr | Okončanje | „Čekaj sve” može zauvijek čekati |
-| properties.hr | Sigurnost i živost | Tri svojstva i njihova podjela |
+| properties.hr | Sigurnost i napredovanje | Tri svojstva i njihova podjela |
 | timing-models.hr | Tri modela vremena | Sinkrono, asinkrono, djelomično sinkrono (GST) |
 | flp-dilemma.hr | FLP | B ne može razlikovati spor i zaustavljen čvor |
 | quorum-majority.hr | Kvorum | Dvije većine od tri dijele člana |
@@ -23,7 +23,7 @@ Vizualna gramatika (nastavnik, 2026-10-27, preuzeto iz 01): kućice su samo čvo
 | generals.hr | Bizantski generali | Zapovjednik i dva poručnika |
 | generals-two-views.hr | Tri generala | Poručnik 1 u oba slučaja vidi isto (prema LSP 1982, sl. 1–2) |
 | byz-threshold.hr | n ≥ 3f + 1 | Dva kvoruma od tri među četiri dijele dva člana |
-| four-orgs.hr | Četiri organizacije | Pošten D ne glasa dvaput, tx2 ne skupi kvorum |
+| four-orgs.hr | Četiri organizacije | Pošten D ne glasa dvaput, tx2 ne skupi kvorum (samo u poglavlju; slajd obrisan 2026-12-02) |
 | silent-member.hr | Bizantski član šuti | B, C, D sami čine kvorum |
 | timing-algorithms.hr | Što model vremena mijenja | Sinkroni i djelomično sinkroni algoritam za isto opažanje |
 | bft-phases.hr | BFT protokol | Prijedlog, priprema, potvrda, izvrši; zamjena vođe (shema prema PBFT 1999) |

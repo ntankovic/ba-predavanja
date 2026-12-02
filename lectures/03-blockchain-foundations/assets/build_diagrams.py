@@ -271,11 +271,25 @@ def two_questions():
 
 
 @fig
+def vote_state():
+    # A vote is a pair (previous state, proposal); sending the state with every vote is the naive cost
+    # (lecturer, 2026-12-02). Illustrative 1 TB state; tx1 is the real 17-byte string "tx1: 80 iz F na X".
+    s = text(20, 34, 'glas „DA za tx1 · v7” = prethodno stanje + prijedlog', 23, INK, 700).replace('text-anchor="middle"', 'text-anchor="start"', 1)
+    s += f'<rect x="20" y="56" width="960" height="78" rx="10" fill="#e6f1f8" stroke="{BLUE}" stroke-width="2"/>'
+    s += text(500, 104, 'v7: cijelo prethodno stanje (povijest do njega) · 1 TB', 24, BLUE, 700)
+    s += f'<rect x="984" y="56" width="5" height="78" fill="{AMBER}"/>'
+    s += line(986, 140, 986, 168, AMBER, dash=False) + text(1005, 190, 'tx1 · 17 B', 20, AMBER, 700).replace('text-anchor="middle"', 'text-anchor="end"', 1)
+    s += pill(255, 240, 470, '1 glas ≈ 1 TB: 2 h 13 min uz 1 Gbit/s', 'note', 22, 60)
+    s += pill(770, 240, 520, 'n = 4, svatko svima: 12 glasova = 12 TB', 'bad', 22, 60)
+    return 285, s, ''
+
+
+@fig
 def naive_compare():
-    s = node(10, 20, 220, 120, 'B', '1000 zapisa') + node(810, 20, 220, 120, 'D', '1000 zapisa')
-    s += arrow(240, 60, 800, 60, color=MUTED) + text(520, 44, 'pošalji svih 1000 zapisa i usporedi', 21, MUTED, 600)
-    s += arrow(240, 106, 800, 106, color=GREEN) + text(520, 138, 'pošalji 32 bajta: otisak cijele povijesti', 21, GREEN, 700)
-    s += pill(520, 215, 1000, 'isti otisak → ista povijest, ako dvije povijesti ne mogu imati isti otisak', 'plain', 22, 60)
+    s = node(10, 20, 220, 120, 'B', 'v7 · 1 TB') + node(810, 20, 220, 120, 'D', 'v7 · 1 TB')
+    s += arrow(240, 60, 800, 60, color=MUTED) + text(520, 44, 'pošalji cijelo stanje: 1 TB', 21, MUTED, 600)
+    s += arrow(240, 106, 800, 106, color=GREEN) + text(520, 138, 'pošalji 32 bajta: otisak stanja', 21, GREEN, 700)
+    s += pill(520, 215, 1000, 'isti otisak → isto stanje, ako dva različita stanja ne mogu imati isti otisak', 'plain', 22, 60)
     return 255, s, ''
 
 

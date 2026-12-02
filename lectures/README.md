@@ -1,6 +1,6 @@
 # Lecture registry
 
-Lectures 00 (slides) and 01 (chapter and slides, 116 minutes) are Croatian drafts awaiting review; 02 (chapter and slides, 120 minutes, 59 slides) is Croatian-reviewed and ready (lecturer, 2026-11-26); 03 (chapter and slides, 110 minutes, 43 slides with six simulations) and 04 (chapter and slides, 110 minutes, 42 slides with four simulations) are Croatian drafts awaiting review; lectures 05–12 remain planned scaffolds. Croatian first.
+Lectures 00 (slides) and 01 (chapter and slides, 116 minutes) are Croatian drafts awaiting review; 02 (chapter and slides, 120 minutes, 56 slides) is Croatian-reviewed and ready (lecturer, 2026-11-26); 03 (chapter and slides, 110 minutes, 44 slides with six simulations) and 04 (chapter and slides, 110 minutes, 42 slides with four simulations) are Croatian drafts awaiting review; lectures 05–12 remain planned scaffolds. Croatian first.
 
 | Week | Title | Directory | Owner | Status |
 |---|---|---|---|---|

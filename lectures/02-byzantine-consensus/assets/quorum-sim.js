@@ -10,7 +10,7 @@
  * Each proposer sends a request to every member and waits for the first q replies;
  * those q members form its quorum. The order of replies decides which quorum forms.
  * Simplified two-phase protocol, kept consistent (receipt, acceptance and confirmation are separate steps):
- *   - phase 1: the proposer asks every member what it has already accepted; the first q replies form its quorum;
+ *   - phase 1: the proposer asks every member what it has already accepted (a query, not a vote); the first q replies form its quorum;
  *   - with the rule on, a member reports its accepted value; if any member of the quorum reports one,
  *     the proposer must continue with that value instead of its own;
  *   - phase 2: the proposer asks its quorum to accept the chosen value; it then confirms (final decision).
@@ -41,7 +41,7 @@
     start: 'Kvorum je skup članova od kojih je pristiglo dovoljno odgovora.',
     order: 'Ne znamo unaprijed koji će članovi prvi odgovoriti.',
     two: 'Zato analiziramo bilo koja dva moguća kvoruma.',
-    keep: 'Preklapanje omogućuje očuvanje informacije o prethodnoj odluci.',
+    keep: 'Član pamti prihvaćenu vrijednost i javlja je; preklapanje osigurava da je novi predlagatelj čuje.',
     agree: 'Dogovor znači da ispravni članovi ne smiju donijeti proturječne konačne odluke.',
     norule: 'Zajednički član postoji, ali bez pravila čuvanja prihvaćene vrijednosti ne prenosi ništa.',
     liar: 'Presjek postoji, ali u njemu su samo lažljivci: treba presjek od barem b + 1 člana.'
@@ -71,7 +71,14 @@
     '.qs-verdict{font-weight:700;padding:5px 10px;border-radius:9px;font-size:14.5px}' +
     '.qs-v-good{background:#e8f4ec;color:' + C.both + '}.qs-v-bad{background:#fbeaec;color:' + C.red + '}.qs-v-wait{background:#fbf1e2;color:#a06512}.qs-v-idle{background:#f1f5f8;color:' + C.muted + '}' +
     '.qs-hint{font-style:italic;color:' + C.muted + ';font-size:14px;min-height:36px}' +
-    '.qs-cap{font-size:12.5px;color:' + C.muted + '}';
+    '.qs-cap{font-size:12.5px;color:' + C.muted + '}' +
+    '.qs button:disabled{opacity:.4;cursor:default}' +
+    '.qs-prog{display:flex;align-items:center;gap:8px}' +
+    '.qs-bar{flex:1;display:flex;gap:2px;height:12px}' +
+    '.qs-seg{flex:1;border-radius:3px;background:#e3ebf0;cursor:pointer}' +
+    '.qs-seg.done{background:#9cc4da}.qs-seg.done.bad{background:#e3a3ab}.qs-seg.done.good{background:#9fcdb0}' +
+    '.qs-seg.now{background:' + C.q1 + '}.qs-seg.now.bad{background:' + C.red + '}.qs-seg.now.good{background:' + C.both + '}' +
+    '.qs-step{font-size:13px;color:' + C.muted + ';min-width:74px;text-align:right}';
 
   var SVGNS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, text) {
@@ -106,32 +113,36 @@
     // (that is its quorum); phase 2 asks that quorum to accept the chosen value; then it confirms.
     function run(key, own, order, quorum, gotKey, label) {
       var req = [], i;
-      for (i = 0; i < n; i++) req.push({ from: key, to: i, v: own, kind: 'req', lost: st.down[i] });
-      push(label + (key === 'P2' ? ' (drugi mogući tijek)' : '') + ' šalje zahtjev svim članovima: „predlažem ' + own + '; javi što si već prihvatio”.', req, key === 'P1' ? HINTS.order : HINTS.two);
+      // Phase 1 is a query, not a vote: the message shows "?" in the proposer's colour (lecturer, 2026-12-01).
+      for (i = 0; i < n; i++) req.push({ from: key, to: i, v: '?', kind: 'ask', lost: st.down[i] });
+      push('1. faza (upit): ' + label + (key === 'P2' ? ' (novi krug)' : '') + ' želi predložiti ' + own + ' i pita sve članove: „Što si već prihvatio?”', req, key === 'P1' ? HINTS.order : HINTS.two);
       var rs = order.filter(function (i) { return !st.down[i]; }).slice(0, q), seen = null, seenBy = [];
       rs.forEach(function (i) {
         quorum.push(i); st[gotKey]++;
         var has = cfg.lock && !st.liar[i] ? st.acc[i] : null, lied = st.liar[i] && st.acc[i] !== null;
         if (has !== null) { seen = has; seenBy.push(i); }
-        push(label + ' prima odgovor od ' + NAMES[i] + ': ' + (has !== null ? '„već sam prihvatio ' + has + '”' : '„još ništa nisam prihvatio”' + (lied ? ' (laže: prihvatio je ' + st.acc[i] + ')' : '')) +
+        push(label + ' prima izvještaj od ' + NAMES[i] + ': ' + (has !== null ? '„već sam prihvatio ' + has + '”' : '„još ništa nisam prihvatio”' + (lied ? ' (laže: prihvatio je ' + st.acc[i] + ')' : '')) +
              ' (' + st[gotKey] + '/' + q + ').', [{ from: i, to: key, v: has === null ? '–' : has, kind: has !== null ? 'lock' : 'rep' }],
              has !== null ? HINTS.keep : HINTS.order);
       });
       var slow = order.filter(function (i) { return !st.down[i] && rs.indexOf(i) < 0; });
       if (rs.length === q && slow.length)
-        push(list(slow) + (slow.length > 1 ? ' rade, ali odgovaraju' : ' radi, ali odgovara') + ' kasnije; ' + label + (slow.length > 1 ? ' ih' : ' ga') + ' ne čeka jer već ima ' + q + ' odgovora.', [], HINTS.order);
+        push(list(slow) + (slow.length > 1 ? ' rade, ali odgovaraju' : ' radi, ali odgovara') + ' kasnije; ' + label + (slow.length > 1 ? ' ih' : ' ga') + ' ne čeka jer već ima ' + q + ' izvještaja.', [], HINTS.order);
       if (rs.length < q) {
-        push(label + ' ima samo ' + rs.length + ' od ' + q + ' potrebnih odgovora i čeka. Bez kvoruma nema odluke (živost).', [], HINTS.start, 'bad');
+        push(label + ' ima samo ' + rs.length + ' od ' + q + ' potrebnih odgovora i čeka. Bez kvoruma nema odluke (napredovanje).', [], HINTS.start, 'bad');
         return null;
       }
       var v = seen !== null ? seen : own;
-      if (seen !== null) push('U kvorumu ' + set(quorum) + ' je ' + list(seenBy) + ', koji je već prihvatio ' + seen + '. Pravilo: ' + label + ' mora nastaviti s ' + seen + ', a ne sa svojim ' + own + '.', [], HINTS.keep);
+      // Rule and outcome are stated separately (lecturer, 2026-12-02): "P2 continues with 1" is the outcome, not the rule.
+      var RULE = 'Pravilo: predlagatelj predlaže prijavljenu vrijednost, a svoju samo ako nitko u kvorumu ništa nije prijavio. ';
+      if (seen !== null) push(RULE + 'Ovdje je ' + list(seenBy) + ' prijavio ' + seen + ' (ne zna je li ' + seen + ' već odlučena), pa ' + label + ' predlaže ' + seen + ', a ne svoj ' + own + '.', [], HINTS.keep);
+      else push(RULE + 'Ovdje nitko u kvorumu ' + set(quorum) + ' nije ništa prijavio, pa ' + label + ' predlaže svoj ' + own + '.', [], HINTS.start);
       var acc = [], over = [];
       quorum.forEach(function (i) {
         if (st.acc[i] !== null && st.acc[i] !== v && !st.liar[i]) over.push(i);
         st.acc[i] = v; acc.push({ from: key, to: i, v: v, kind: 'req' });
       });
-      push(label + ' traži od kvoruma ' + set(quorum) + ': „prihvati ' + v + '”. Članovi prihvaćaju ' + v +
+      push('2. faza (prihvaćanje): ' + label + ' traži od kvoruma ' + set(quorum) + ': „prihvati ' + v + '”. Članovi prihvaćaju ' + v +
            (over.length ? '; ' + list(over) + ' pritom prepisuje raniju vrijednost' : '') + '.', acc, over.length ? HINTS.norule : HINTS.start, over.length ? 'bad' : '');
       return v;
     }
@@ -206,15 +217,23 @@
     this.formulas = h('div', 'qs-box'); p.appendChild(this.formulas);
     this.verdict = h('div', 'qs-verdict'); p.appendChild(this.verdict);
     this.hint = h('div', 'qs-hint'); p.appendChild(this.hint);
-    var nav = h('div', 'qs-row');
-    var run = h('button', 'go', '▶ Pokreni simulaciju'), next = h('button', '', 'Sljedeći korak'),
+    // Progress bar: one segment per step, click jumps to it; previous step (lecturer, 2026-12-01).
+    var prog = h('div', 'qs-prog');
+    this.bar = h('div', 'qs-bar'); this.stepLabel = h('span', 'qs-step');
+    prog.appendChild(this.bar); prog.appendChild(this.stepLabel);
+    p.appendChild(prog);
+    var nav = h('div', 'qs-row'), nav2 = h('div', 'qs-row');
+    var prev = this.prevBtn = h('button', '', '◀ Prethodni korak'), run = h('button', 'go', '▶ Pokreni simulaciju'),
+        next = this.nextBtn = h('button', '', 'Sljedeći korak ▶'),
         rnd = h('button', '', 'Nasumični redoslijed odgovora'), reset = h('button', '', 'Resetiraj');
+    prev.onclick = function () { self.stopPlay(); self.go(self.k - 1, false); };
     run.onclick = function () { self.play(); };
     next.onclick = function () { self.stopPlay(); self.go(self.k + 1, true); };
     rnd.onclick = function () { self.shuffle(); };
     reset.onclick = function () { self.stopPlay(); self.go(0, false); };
-    [run, next, rnd, reset].forEach(function (b) { nav.appendChild(b); });
-    p.appendChild(nav);
+    [prev, run, next].forEach(function (b) { nav.appendChild(b); });
+    [rnd, reset].forEach(function (b) { nav2.appendChild(b); });
+    p.appendChild(nav); p.appendChild(nav2);
     this.root.appendChild(p);
     this.renderControls();
   };
@@ -400,10 +419,11 @@
       var a = typeof m.from === 'string' ? P[m.from] : pts[m.from], b = typeof m.to === 'string' ? P[m.to] : pts[m.to];
       var x1 = b.x, y1 = b.y;
       if (m.lost) { x1 = a.x + (b.x - a.x) * 0.7; y1 = a.y + (b.y - a.y) * 0.7; }
-      var col = m.kind === 'lock' ? C.both : m.v === 1 ? C.q1 : m.v === 0 ? C.q2 : C.grey;
+      var col = m.kind === 'ask' ? P[m.from].col : m.kind === 'lock' ? C.both : m.v === 1 ? C.q1 : m.v === 0 ? C.q2 : C.grey;
+      var hollow = m.kind === 'req' || m.kind === 'ask';
       var node = el('g', {});
-      node.appendChild(el('circle', { r: 10, fill: m.kind === 'req' ? '#fff' : col, stroke: col, 'stroke-width': 2.5 }));
-      node.appendChild(el('text', { y: 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: m.kind === 'req' ? col : '#fff' }, String(m.v)));
+      node.appendChild(el('circle', { r: 10, fill: hollow ? '#fff' : col, stroke: col, 'stroke-width': 2.5 }));
+      node.appendChild(el('text', { y: 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: hollow ? col : '#fff' }, String(m.v)));
       self.layer.appendChild(node);
       return { x0: a.x, y0: a.y + (typeof m.from === 'string' ? 26 : 0), x1: x1, y1: y1 + (typeof m.to === 'string' ? 26 : 0), node: node, lost: m.lost };
     });
@@ -436,6 +456,7 @@
     var ev = this.events[k];
     this.k = k;
     this.showLog();
+    this.showProgress();
     this.hint.textContent = ev.hint || '';
     function finish() { self.draw(ev.s); self.showVerdict(ev.s, k === self.events.length - 1); if (self.after) { var a = self.after; self.after = null; a(); } }
     if (animate && k > 0 && ev.msgs.length) {
@@ -456,6 +477,20 @@
     })();
   };
   Sim.prototype.stopPlay = function () { this.playing = false; this.after = null; clearTimeout(this.timer); };
+
+  Sim.prototype.showProgress = function () {
+    var self = this, last = this.events.length - 1;
+    this.bar.innerHTML = '';
+    this.events.forEach(function (ev, i) {
+      var seg = h('div', 'qs-seg' + (i < self.k ? ' done' : i === self.k ? ' now' : '') + (ev.cls ? ' ' + ev.cls : ''));
+      seg.title = 'Korak ' + i + ': ' + ev.text;
+      seg.onclick = function () { self.stopPlay(); self.go(i, false); };
+      self.bar.appendChild(seg);
+    });
+    this.stepLabel.textContent = 'korak ' + this.k + ' / ' + last;
+    this.prevBtn.disabled = this.k <= 0;
+    this.nextBtn.disabled = this.k >= last;
+  };
 
   Sim.prototype.showLog = function () {
     var self = this;
@@ -480,7 +515,7 @@
       v.textContent = 'Dogovor očuvan: potvrđeno je samo ' + s.dec1 + '.' + pair +
         (guaranteed ? (this.crashOnly ? ' Uz presjek ≥ 1 i pravilo vrijedi za bilo koja dva kvoruma.' : ' Uz presjek ≥ b + 1 i pravilo vrijedi za bilo koja dva kvoruma.') : ' Za ovaj redoslijed; nije zajamčeno za svaki.');
     } else {
-      v.className = 'qs-verdict qs-v-idle'; v.textContent = 'Korak ' + this.k + ' / ' + (this.events.length - 1) + '.' + pair;
+      v.className = 'qs-verdict qs-v-idle'; v.textContent = pair.trim() || 'Ishod se prikazuje na kraju simulacije.';
     }
   };
 

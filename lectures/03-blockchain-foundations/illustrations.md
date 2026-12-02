@@ -1,6 +1,6 @@
 # Ilustracije predavanja 03
 
-32 od 40 slajdova ima originalnu objašnjavajuću ilustraciju; bez slike su naslov, evidencija, ishodi, tri vježbe, ponavljanje i literatura.
+33 od 41 slajda ima originalnu objašnjavajuću ilustraciju; bez slike su naslov, evidencija, ishodi, tri vježbe, ponavljanje i literatura.
 
 Izmjenjivi izvor: `assets/build_diagrams.py` (jedna funkcija po slici), uz zajednički stil `scripts/diagram_style.py` i pomoćne funkcije preuzete iz predavanja 02. Ponovno generiranje: `python3 lectures/03-blockchain-foundations/assets/build_diagrams.py` (zahtijeva `rsvg-convert` i Pillow). Stanja (v7, v8) i transakcije (tx1 …) crtaju se kao čipovi preko `assets/version_chips.py`; ključevi, potpisi i sažeci (skD, pkD, σD, h7, r8) dobivaju indeks preko funkcije `subscripts`.
 
@@ -10,6 +10,7 @@ Vizualna gramatika kao u 01 i 02: kućice su samo čvorovi (organizacije, klijen
 |---|---|
 | recap-votes.hr | Gdje smo stali |
 | two-questions.hr | Dva pitanja predavanja |
+| vote-state.hr | Glas se odnosi na prethodno stanje |
 | naive-compare.hr | Naivna provjera |
 | hash-function.hr | Kriptografski sažetak |
 | avalanche.hr | Mala promjena, potpuno drugi sažetak |

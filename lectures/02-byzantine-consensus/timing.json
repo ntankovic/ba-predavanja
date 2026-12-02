@@ -85,7 +85,7 @@
   },
   {
     "slide": 13,
-    "title": "Sigurnost i živost",
+    "title": "Sigurnost i napredovanje",
     "start": 22,
     "end": 24,
     "minutes": 2
@@ -190,66 +190,66 @@
   },
   {
     "slide": 28,
-    "title": "Simulacija: zašto se kvorumi moraju preklapati",
+    "title": "Drugi krug: novi predlagatelj mora pitati",
     "start": 51,
     "end": 53,
     "minutes": 2
   },
   {
     "slide": 29,
-    "title": "Vježba: koliko padova podnosimo?",
+    "title": "Simulacija: zašto se kvorumi moraju preklapati",
     "start": 53,
     "end": 55,
     "minutes": 2
   },
   {
     "slide": 30,
-    "title": "Problem bizantskih generala",
+    "title": "Vježba: koliko padova podnosimo?",
     "start": 55,
-    "end": 58,
-    "minutes": 3
+    "end": 57,
+    "minutes": 2
   },
   {
     "slide": 31,
-    "title": "Tri generala, jedan izdajica",
-    "start": 58,
-    "end": 62,
-    "minutes": 4
+    "title": "Problem bizantskih generala",
+    "start": 57,
+    "end": 60,
+    "minutes": 3
   },
   {
     "slide": 32,
-    "title": "Uz bizantske članove: [n ≥ 3f + 1]{.expr}",
-    "start": 62,
-    "end": 66,
+    "title": "Tri generala, jedan izdajica",
+    "start": 60,
+    "end": 64,
     "minutes": 4
   },
   {
     "slide": 33,
-    "title": "Primjer 3: lažljivci, [n = 3, f = 0]{.expr}",
-    "start": 66,
-    "end": 67,
-    "minutes": 1
+    "title": "Uz bizantske članove: [n ≥ 3f + 1]{.expr}",
+    "start": 64,
+    "end": 68,
+    "minutes": 4
   },
   {
     "slide": 34,
-    "title": "Primjer 4: lažljivci, [n = 3, f = 1]{.expr}",
-    "start": 67,
+    "title": "Primjer 3: lažljivci, [n = 3, f = 0]{.expr}",
+    "start": 68,
     "end": 69,
-    "minutes": 2
-  },
-  {
-    "slide": 35,
-    "title": "Simulacija s lažljivcima",
-    "start": 69,
-    "end": 70,
     "minutes": 1
   },
   {
+    "slide": 35,
+    "title": "Primjer 4: lažljivci, [n = 3, f = 1]{.expr}",
+    "start": 69,
+    "end": 71,
+    "minutes": 2
+  },
+  {
     "slide": 36,
-    "title": "Naš budžet s četiri organizacije",
-    "start": 70,
+    "title": "Simulacija s lažljivcima",
+    "start": 71,
     "end": 74,
-    "minutes": 4
+    "minutes": 3
   },
   {
     "slide": 37,
@@ -260,153 +260,132 @@
   },
   {
     "slide": 38,
-    "title": "Kvorumi korak po korak (1/6): uz padove",
+    "title": "Kvorumi korak po korak (1/3): lažljivac uz n = 3",
     "start": 76,
-    "end": 77,
-    "minutes": 1
+    "end": 78,
+    "minutes": 2
   },
   {
     "slide": 39,
-    "title": "Kvorumi korak po korak (2/6): pošten član u presjeku",
-    "start": 77,
-    "end": 78,
-    "minutes": 1
+    "title": "Kvorumi korak po korak (2/3): n = 3f + 1",
+    "start": 78,
+    "end": 80,
+    "minutes": 2
   },
   {
     "slide": 40,
-    "title": "Kvorumi korak po korak (3/6): lažljivac uz n = 3",
-    "start": 78,
-    "end": 79,
-    "minutes": 1
+    "title": "Kvorumi korak po korak (3/3): f je prekoračen",
+    "start": 80,
+    "end": 82,
+    "minutes": 2
   },
   {
     "slide": 41,
-    "title": "Kvorumi korak po korak (4/6): n = 3f + 1",
-    "start": 79,
-    "end": 80,
-    "minutes": 1
-  },
-  {
-    "slide": 42,
-    "title": "Kvorumi korak po korak (5/6): bizantski član šuti",
-    "start": 80,
-    "end": 81,
-    "minutes": 1
-  },
-  {
-    "slide": 43,
-    "title": "Kvorumi korak po korak (6/6): f je prekoračen",
-    "start": 81,
-    "end": 82,
-    "minutes": 1
-  },
-  {
-    "slide": 44,
     "title": "Kvorumi: slobodno istraživanje",
     "start": 82,
     "end": 83,
     "minutes": 1
   },
   {
-    "slide": 45,
+    "slide": 42,
     "title": "Prag ovisi o modelu",
     "start": 83,
     "end": 85,
     "minutes": 2
   },
   {
-    "slide": 46,
+    "slide": 43,
     "title": "Što model vremena mijenja u algoritmu",
     "start": 85,
     "end": 88,
     "minutes": 3
   },
   {
-    "slide": 47,
+    "slide": 44,
     "title": "Kako izgleda BFT protokol",
     "start": 88,
     "end": 91,
     "minutes": 3
   },
   {
-    "slide": 48,
+    "slide": 45,
     "title": "Cijena BFT-a",
     "start": 91,
     "end": 93,
     "minutes": 2
   },
   {
-    "slide": 49,
+    "slide": 46,
     "title": "Prešutna pretpostavka: znamo tko su članovi",
     "start": 93,
     "end": 95,
     "minutes": 2
   },
   {
-    "slide": 50,
+    "slide": 47,
     "title": "Otvorena mreža",
     "start": 95,
     "end": 97,
     "minutes": 2
   },
   {
-    "slide": 51,
+    "slide": 48,
     "title": "Sybil napad",
     "start": 97,
     "end": 101,
     "minutes": 4
   },
   {
-    "slide": 52,
+    "slide": 49,
     "title": "Brojimo identitete, a trebamo neovisne strane",
     "start": 101,
     "end": 103,
     "minutes": 2
   },
   {
-    "slide": 53,
+    "slide": 50,
     "title": "Kako ograničiti identitete?",
     "start": 103,
     "end": 106,
     "minutes": 3
   },
   {
-    "slide": 54,
+    "slide": 51,
     "title": "Klasični BFT nasuprot otvorenoj mreži",
     "start": 106,
     "end": 108,
     "minutes": 2
   },
   {
-    "slide": 55,
+    "slide": 52,
     "title": "Ponavljanje: što ne štima u ovom prijedlogu protokola?",
     "start": 108,
     "end": 112,
     "minutes": 4
   },
   {
-    "slide": 56,
+    "slide": 53,
     "title": "Tri zaključka, tri protuprimjera",
     "start": 112,
     "end": 115,
     "minutes": 3
   },
   {
-    "slide": 57,
+    "slide": 54,
     "title": "Sažetak",
     "start": 115,
     "end": 117,
     "minutes": 2
   },
   {
-    "slide": 58,
+    "slide": 55,
     "title": "Otvoreno pitanje za predavanje 03",
     "start": 117,
     "end": 119,
     "minutes": 2
   },
   {
-    "slide": 59,
+    "slide": 56,
     "title": "Dodatna literatura",
     "start": 119,
     "end": 120,

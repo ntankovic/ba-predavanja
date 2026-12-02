@@ -41,13 +41,23 @@ Ne učimo kako su algoritmi iznutra građeni. Cilj je da za svaki alat znate re�
 
 **Nastavni rad (4–6 min):** Najavite 110 minuta s tri kratke vježbe i završnim ponavljanjem.
 
+## Glas se odnosi na prethodno stanje
+
+U predavanju 02 glas je glasio „DA za $\mathrm{tx}_{1}$ · $S_{7}$”, a oznaku stanja dosad nismo koristili. Ona je ipak dio odluke. Glas tvrdi dvoje: polazim od stanja $S_{7}$ i na njega primjenjujem $\mathrm{tx}_{1}$. Odluka je par (prethodno stanje, prijedlog), jer se prijedlog provjerava nad stanjem: ima li fond pokriće, ovisi o tome iz kojeg stanja polazimo. Glasovi se zato smiju zbrojiti u isti kvorum samo ako svi polaze od istog $S_{7}$.
+
+Kako D zna da je B-ov $S_{7}$ jednak njegovom? Naivno bi B uz svaki glas poslao cijelo stanje. Pretpostavimo da je stanje, odnosno povijest koja do njega vodi, nakon godina rada naraslo na 1 TB, dok je $\mathrm{tx}_{1}$, niz „tx1: 80 iz F na X”, dug 17 bajtova. Jedan glas tada nosi 1 TB, a to je uz vezu od 1 Gbit/s 8000 sekundi, oko 2 sata i 13 minuta. Uz četiri člana i dostavu svatko svima jedna odluka traži n(n − 1) = 12 glasova, dakle 12 TB. Brojevi su ilustracija, ali pokazuju bit: veličina glasa raste s poviješću, a odluka bi trebala trajati sekunde.
+
+![Glas je prethodno stanje i prijedlog; slanje cijelog stanja uz svaki glas je neizvedivo](assets/vote-state.hr.pdf){width=90% fig-alt="Glas DA za tx1 · v7 je prethodno stanje i prijedlog. Stanje v7, cijela povijest do njega, ima 1 TB; tx1 ima 17 bajtova i u mjerilu je tanka crta. Jedan glas s cijelim stanjem: 1 TB, 2 h 13 min uz 1 Gbit/s. Uz n = 4 i dostavu svatko svima: 12 glasova, 12 TB po odluci"}
+
+**Nastavni rad (6–7 min):** Pitajte koliko bi odluka u danu sustav mogao donijeti kad bi svaki glas nosio cijelo stanje.
+
 ## Naivna provjera: usporedi cijelu kopiju
 
-Neka B i D svaki čuvaju svoju kopiju povijesti s tisuću zapisa i žele provjeriti jesu li kopije jednake. Najjednostavnije je da B pošalje svih tisuću zapisa, a D ih usporedi jedan po jedan. To je skupo, a provjera se ponavlja kod svake usporedbe i sa svakim članom. Trebao bi nam kratak otisak cijele povijesti: niz od nekoliko desetaka bajtova koji se mijenja čim se promijeni bilo koji zapis. Usporedba otisaka zamjenjuje usporedbu kopija samo ako dvije različite povijesti ne mogu imati isti otisak, ili barem ako takve dvije povijesti nitko ne može pronaći.
+Neka B i D svaki čuvaju svoju kopiju stanja $S_{7}$ od 1 TB i žele provjeriti jesu li kopije jednake. Najjednostavnije je da B pošalje cijelo stanje, a D ga usporedi sa svojim. To je skupo, a provjera se ponavlja uz svaki glas i sa svakim članom. Trebao bi nam kratak otisak cijele povijesti: niz od nekoliko desetaka bajtova koji se mijenja čim se promijeni bilo koji zapis. Usporedba otisaka zamjenjuje usporedbu kopija samo ako dvije različite povijesti ne mogu imati isti otisak, ili barem ako takve dvije povijesti nitko ne može pronaći.
 
-![Usporedba cijele kopije skupa je; treba kratak otisak](assets/naive-compare.hr.pdf){width=90% fig-alt="B i D imaju svaki povijest od 1000 zapisa. Prva mogućnost: pošalji svih 1000 zapisa i usporedi. Druga: pošalji 32 bajta, otisak cijele povijesti. Isti otisak znači istu povijest, ako otisak ne mogu imati dvije različite povijesti"}
+![Usporedba cijele kopije skupa je; treba kratak otisak](assets/naive-compare.hr.pdf){width=90% fig-alt="B i D imaju svaki stanje v7 od 1 TB. Prva mogućnost: pošalji cijelo stanje, 1 TB. Druga: pošalji 32 bajta, otisak stanja. Isti otisak znači isto stanje, ako dva različita stanja ne mogu imati isti otisak"}
 
-**Nastavni rad (6–8 min):** Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svaku moguću povijest. Povijesti ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći.
+**Nastavni rad (7–8 min):** Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svaku moguću povijest. Povijesti ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći.
 
 ## Kriptografski sažetak
 
