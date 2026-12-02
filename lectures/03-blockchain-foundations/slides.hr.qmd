@@ -348,7 +348,7 @@ Prelazimo na prvo pitanje predavanja. Sažetak ne kaže tko je poruku poslao, je
 ## Javni i privatni ključ {.illustrated-slide}
 
 ::: {.definition number="3.4"}
-**Digitalni potpis** (*digital signature*): par ključeva [sk]{.expr} (privatni) i [pk]{.expr} (javni); [potpiši(sk, m) → σ]{.expr}, [provjeri(pk, m, σ) → da/ne]{.expr}.
+**Digitalni potpis** (*digital signature*): par ključeva [sk]{.expr} (privatni, *secret key*) i [pk]{.expr} (javni, *public key*); [potpiši(sk, m) → σ]{.expr}, [provjeri(pk, m, σ) → da/ne]{.expr}.
 :::
 
 ![](assets/keys.hr.svg){width=1000 fig-alt="D čuva privatni ključ skD. Popis članova: A: pkA, B: pkB, C: pkC, D: pkD. 1. potpiši(skD, poruka) daje potpis; to može samo D. 2. provjeri(pkD, poruka, potpis) daje da ili ne; to može bilo tko s popisom. Privatni ključ potpisuje, javni ključ provjerava"}
@@ -421,7 +421,7 @@ Takav napad zove se ponavljanje (*replay attack*). Potpis ne kaže kada ni za ko
 ::: {.notes}
 Vrijeme: 69–73 min (4 min).
 
-Ključevi se generiraju u pregledniku (Ed25519 preko WebCrypto; gdje ga nema, ECDSA P-256), a potpisi su stvarni. B uvijek provjerava ključem s popisa članova. Redoslijed: „D potpiše” (prihvaćeno); „zamijeni tx1 s tx2” (potpis ne odgovara: cjelovitost); „A potpiše svojim ključem” (potpis ne odgovara pk~D~: izvor); „ponovi staru poruku u krugu 5” (odbačeno zbog kruga; isključite provjeru kruga i ponovite: ista se poruka broji dvaput); „D potpiše i tx2” (dvoličnost: potpis je ne sprječava, ali dva potpisa je dokazuju). Neka studenti prije svakog klika kažu ishod.
+Ključevi se generiraju u pregledniku (Ed25519 preko WebCrypto; gdje ga nema, ECDSA P-256), a potpisi su stvarni. B uvijek provjerava ključem s popisa članova. Redoslijed: „D potpiše” (prihvaćeno); „zamijeni tx1 s tx2” (potpis ne odgovara: cjelovitost); „A potpiše svojim ključem” (potpis ne odgovara pk~D~: izvor); „ponovi staru poruku u krugu 5” (prikazuje oba ishoda: B koji ne provjerava krug istu poruku broji dvaput, a B koji provjerava da glas navodi trenutni krug odbacuje je); „D potpiše i tx2” (dvoličnost: potpis je ne sprječava, ali dva potpisa je dokazuju). Neka studenti prije svakog klika kažu ishod.
 :::
 
 ## Vježba: smije li [B]{.node} prihvatiti glas?

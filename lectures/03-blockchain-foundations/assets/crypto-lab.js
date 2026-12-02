@@ -430,7 +430,6 @@
       '<button class="atk" data-a="forge">A potpiše svojim ključem „od D”</button>' +
       '<button class="atk" data-a="replay">Napadač ponovi staru poruku u krugu 5</button>' +
       '<button class="atk" data-a="equiv">D potpiše i „DA za tx2” u istom krugu</button>' +
-      '<label><input type="checkbox" checked data-round> B provjerava krug u poruci</label>' +
       '<button data-a="clear">Isprazni</button></div></div>' +
       '<div><div class="row" style="margin-bottom:6px"><b>B prima glasove</b><span class="muted" data-cur></span><span class="muted" style="margin-left:auto" data-alg></span></div>' +
       '<div class="inbox" data-inbox><div class="verdict v-idle">Počnite s „D potpiše”.</div></div></div></div>';
@@ -455,7 +454,8 @@
     function deliver(m) {
       // B always verifies with the key from the membership list, never with a key the sender attaches.
       return subtle.verify(alg.use, keys[m.from].publicKey, m.sig, enc.encode(m.text)).then(function (ok) {
-        var r = +m.text.match(/krug (\d+)/)[1], checkRound = root.querySelector('[data-round]').checked;
+        // No toggle (lecturer, 2026-12-02): the replay button shows both outcomes, so m.check is false only there.
+        var r = +m.text.match(/krug (\d+)/)[1], checkRound = m.check !== false;
         var rOk = r === round, lines = [], cls = 'acc', verdict;
         lines.push('potpis provjeren s pk<sub>' + m.from + '</sub> s popisa: ' + (ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'));
         lines.push('krug ' + r + (checkRound ? (rOk ? ' = trenutni <span class="ok">✓</span>' : ' ≠ trenutni ' + round + ' <span class="bad">✗</span>') : ' <span class="muted">(ne provjerava se)</span>'));
@@ -480,7 +480,11 @@
       alter: function () { if (!first) return acts.sign(); return deliver({ from: 'D', text: T2, sig: first.sig, note: 'tekst izmijenjen nakon potpisivanja' }); },
       forge: function () { return sign('A', T2).then(function (s) { return deliver({ from: 'D', text: T2, sig: s, note: 'A nema sk_D, pa potpisuje s sk_A i tvrdi da je poruka od D' }); }); },
       replay: function () {
-        var go = function () { round = 5; curr(); return deliver({ from: 'D', text: first.text, sig: first.sig, note: 'ista poruka i isti potpis iz kruga 3, poslani ponovno' }); };
+        var go = function () {
+          round = 5; curr();
+          return deliver({ from: 'D', text: first.text, sig: first.sig, check: false, note: 'ista poruka i isti potpis iz kruga 3, poslani ponovno; B ne provjerava krug' })
+            .then(function () { return deliver({ from: 'D', text: first.text, sig: first.sig, note: 'ista poruka; B provjerava da glas navodi trenutni krug' }); });
+        };
         return first ? go() : acts.sign().then(go);
       },
       equiv: function () {

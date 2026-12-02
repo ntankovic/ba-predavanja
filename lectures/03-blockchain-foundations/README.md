@@ -46,6 +46,8 @@ Otvoreno za nastavnika:
 
 ## Promjene
 
+- 2026-12-02 (v1.17): simulacija potpisa: uklonjena nejasna kvačica „B provjerava krug u poruci” (nastavnik); „Napadač ponovi staru poruku u krugu 5” sada prikazuje oba ishoda jedan ispod drugog (bez provjere kruga: ista poruka broji se dvaput; s provjerom: odbačeno).
+- 2026-12-02 (v1.16): definicija digitalnog potpisa: uz sk i pk navedeni engleski nazivi (*secret key*, *public key*), kao u poglavlju (nastavnik).
 - 2026-12-02 (v1.15): novi slajd „Glas se odnosi na prethodno stanje” ispred „Naivne provjere” (nastavnik: prijelaz je bio nagao): glas je par (prethodno stanje, prijedlog); slanje cijelog stanja uz glas prikazano brojevima (ilustrativno stanje 1 TB, tx₁ 17 B, 1 TB ≈ 2 h 13 min uz 1 Gbit/s, 12 glasova = 12 TB po odluci). „Naivna provjera” prešla s 1000 zapisa na stanje S₇ od 1 TB. Obje po 1 min (6–7, 7–8); ukupno i dalje 110 min, 44 slajda. Poglavlje usklađeno.
 - 2026-12-01 (v1.14): mini QR za evidenciju prisutnosti u kutu slajdova (zajednička postavka decka); deck ponovno izgrađen.
 - 2026-11-27 (v1.13): simulacija dviju grana ispravljena (nastavnik): svaki član odlučuje iz glasova koje je sam vidio; bez kvoruma nitko ne mijenja vrh; u otvorenoj mreži napadač šalje lažne glasove različitim članovima za različite blokove, pa pošteni članovi odluče različito.
