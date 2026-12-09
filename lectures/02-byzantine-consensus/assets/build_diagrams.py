@@ -543,6 +543,30 @@ def bft_phases():
 
 
 @fig
+def bft_commit():
+    """Why the commit phase: after a view change the new leader asks any 2f + 1 members (lecturer, 2026-12-08).
+    n = 4, f = 1; A is the lying leader (red), knowers green; B is the next leader and hears A, B, C while D is late."""
+    rows_ = [('Samo priprema', 'D izvrši čim sam zna', {'D'}, 'nitko od A, B, C ne zna za tx1', 'B smije predložiti tx2 ✗', False),
+             ('Priprema + potvrda', 'D izvrši tek kad 3 jave „znam”', {'C', 'D'}, 'C zna i javi tx1', 'B mora nastaviti s tx1 ✓', True)]
+    s = ''
+    for k, (title, sub, knows, line1, line2, ok) in enumerate(rows_):
+        y0, col = 5 + k * 160, GREEN if ok else RED
+        x = lambda i: 350 + i * 110
+        s += text(150, y0 + 70, title, 22, INK, 700) + text(150, y0 + 100, sub, 17, MUTED, 600)
+        for i, m in enumerate('ABCD'):
+            if m == 'A':
+                s += dot(x(i), y0 + 76, m, 'bad', 30) + text(x(i), y0 + 130, 'vođa, laže', 17, RED, 600)
+            elif m in knows:
+                s += f'<circle cx="{x(i)}" cy="{y0 + 76}" r="30" fill="#e8f4ec" stroke="{GREEN}" stroke-width="3"/>' + text(x(i), y0 + 84, m, 22, GREEN, 700)
+                s += text(x(i), y0 + 130, 'zna', 17, GREEN, 600)
+            else:
+                s += dot(x(i), y0 + 76, m, '', 30) + text(x(i), y0 + 130, 'ne zna', 17, MUTED, 600)
+        s += bracket(x(0) - 34, x(2) + 34, y0 + 154, 'novi vođa B pita A, B, C' if k == 0 else '', BLUE, False)
+        s += text(870, y0 + 70, line1, 19, col, 600) + text(870, y0 + 100, line2, 19, col, 700)
+    return 325, s, ''
+
+
+@fig
 def bft_cost():
     import math
     s = ''

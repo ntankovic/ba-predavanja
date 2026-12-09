@@ -435,6 +435,10 @@ Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za napredovanje traži
 
 ![Shema BFT protokola, npr. PBFT (Castro i Liskov, 1999)](assets/bft-phases.hr.pdf){width=95% fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: nakon isteka roka vođa postaje sljedeći član po redu. Shema BFT protokola, npr. PBFT"}
 
+Zašto nije dovoljna priprema? Uzmimo n = 4, f = 1: vođa A predlaže $\mathrm{tx}_{1}$, a nakon pripreme D zna da su tri člana prihvatila $\mathrm{tx}_{1}$. To zna samo D; poruke prema ostalima mogle su kasniti. Ako D odmah izvrši $\mathrm{tx}_{1}$ i zatim zakasni, a vođa bude zamijenjen, novi vođa B skupi izvještaje od A, B i C. Nitko od njih ne zna da je $\mathrm{tx}_{1}$ skupio kvorum, pa B smije predložiti $\mathrm{tx}_{2}$ i dogovor je prekršen. Potvrda (*commit*) to sprječava: član koji zna da su tri člana prihvatila prijedlog javi to svima, a izvrši tek kad primi tri takve poruke. Od tih tri najviše je jedan lažljivac, pa barem dva poštena člana znaju za $\mathrm{tx}_{1}$. Novi vođa pita bilo koja tri člana, dakle izostavi samo jednoga, pa naiđe na barem jednog od njih i mora nastaviti s $\mathrm{tx}_{1}$. Isti argument presjeka vidjeli smo kod drugog kruga. U PBFT-u izvještaj novom vođi nosi dokaz o 2f + 1 poruka pripreme, pa lažljivac ne može izmisliti pripremljen zahtjev; Castro i Liskov pokazuju da je zahtjev izvršen kod ispravne replike pripremljen kod barem f + 1 ispravnih replika. [Castro i Liskov, 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf).
+
+![Potvrda čuva znanje o mogućoj odluci kroz zamjenu vođe](assets/bft-commit.hr.pdf){width=95% fig-alt="n = 4, f = 1, A je vođa i laže. Samo priprema: zna samo D, D izvrši tx1; novi vođa B pita A, B, C, nitko ne zna za tx1, pa B smije predložiti tx2. Priprema i potvrda: znaju C i D, D izvrši tek kad 3 jave „znam”; novi vođa B pita A, B, C, C zna i javi tx1, pa B mora nastaviti s tx1"}
+
 **Nastavni rad (88–91 min):** Pitajte gdje se u ovim fazama koristi istek roka. Samo za zamjenu vođe.
 
 ## Cijena BFT-a

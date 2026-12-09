@@ -304,88 +304,95 @@
     "slide": 44,
     "title": "Kako izgleda BFT protokol",
     "start": 88,
-    "end": 91,
-    "minutes": 3
+    "end": 90,
+    "minutes": 2
   },
   {
     "slide": 45,
-    "title": "Cijena BFT-a",
-    "start": 91,
-    "end": 93,
+    "title": "Potvrda: zna li to još netko?",
+    "start": 90,
+    "end": 92,
     "minutes": 2
   },
   {
     "slide": 46,
-    "title": "Prešutna pretpostavka: znamo tko su članovi",
-    "start": 93,
-    "end": 95,
+    "title": "Cijena BFT-a",
+    "start": 92,
+    "end": 94,
     "minutes": 2
   },
   {
     "slide": 47,
-    "title": "Otvorena mreža",
-    "start": 95,
-    "end": 97,
+    "title": "Prešutna pretpostavka: znamo tko su članovi",
+    "start": 94,
+    "end": 96,
     "minutes": 2
   },
   {
     "slide": 48,
-    "title": "Sybil napad",
-    "start": 97,
-    "end": 101,
-    "minutes": 4
+    "title": "Otvorena mreža",
+    "start": 96,
+    "end": 98,
+    "minutes": 2
   },
   {
     "slide": 49,
+    "title": "Sybil napad",
+    "start": 98,
+    "end": 101,
+    "minutes": 3
+  },
+  {
+    "slide": 50,
     "title": "Brojimo identitete, a trebamo neovisne strane",
     "start": 101,
     "end": 103,
     "minutes": 2
   },
   {
-    "slide": 50,
+    "slide": 51,
     "title": "Kako ograničiti identitete?",
     "start": 103,
     "end": 106,
     "minutes": 3
   },
   {
-    "slide": 51,
+    "slide": 52,
     "title": "Klasični BFT nasuprot otvorenoj mreži",
     "start": 106,
     "end": 108,
     "minutes": 2
   },
   {
-    "slide": 52,
+    "slide": 53,
     "title": "Ponavljanje: što ne štima u ovom prijedlogu protokola?",
     "start": 108,
     "end": 112,
     "minutes": 4
   },
   {
-    "slide": 53,
+    "slide": 54,
     "title": "Tri zaključka, tri protuprimjera",
     "start": 112,
     "end": 115,
     "minutes": 3
   },
   {
-    "slide": 54,
+    "slide": 55,
     "title": "Sažetak",
     "start": 115,
     "end": 117,
     "minutes": 2
   },
   {
-    "slide": 55,
+    "slide": 56,
     "title": "Otvoreno pitanje za predavanje 03",
     "start": 117,
     "end": 119,
     "minutes": 2
   },
   {
-    "slide": 56,
+    "slide": 57,
     "title": "Dodatna literatura",
     "start": 119,
     "end": 120,

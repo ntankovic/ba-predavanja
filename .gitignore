@@ -14,5 +14,5 @@ output/**
 output/qa/
 output/hr/qa/
 
-# Local copy of the GitHub Pages site (just pages-preview)
-_site/
+# Local copy of the GitHub Pages site (just pages-stage, pages-preview)
+output/site/

@@ -74,31 +74,31 @@ download-image url destination:
 browser-install:
     PLAYWRIGHT_BROWSERS_PATH="{{justfile_directory()}}/.tools/playwright-browsers" {{quote(env("COURSE_QA_PYTHON", ".tools/qa-venv/bin/python"))}} -m playwright install chromium --only-shell
 
-# Stage the GitHub Pages site into _site/ as the Pages workflow does and open its index.
+# Stage the GitHub Pages site into output/site/ as the Pages workflow does and open its index.
 pages-preview: pages-stage
-    open "$PWD/_site/index.html"
+    open "$PWD/output/site/index.html"
 
-# Refresh _site/ after a build, but only if it already exists; a failed check warns, never fails the build.
+# Refresh output/site/ after a build, but only if it already exists; a failed check warns, never fails the build.
 # Builds call this so the local site copy cannot go stale (lecturer, 2026-12-02).
 pages-sync:
     #!/usr/bin/env bash
-    if [ -d _site ]; then
-        {{quote(just_executable())}} pages-stage > /dev/null && echo "_site/ osvježen." || echo "Upozorenje: _site/ nije osvježen (vidi: just pages-stage)." >&2
+    if [ -d output/site ]; then
+        {{quote(just_executable())}} pages-stage > /dev/null && echo "output/site/ osvježen." || echo "Upozorenje: output/site/ nije osvježen (vidi: just pages-stage)." >&2
     fi
 
-# Stage the GitHub Pages site into _site/ as the Pages workflow does, without opening it.
+# Stage the GitHub Pages site into output/site/ as the Pages workflow does, without opening it.
 pages-stage:
     #!/usr/bin/env bash
     set -eu
     python3 scripts/check_attendance_qr.py
-    rm -rf _site
-    mkdir -p _site/pdf
+    rm -rf output/site
+    mkdir -p output/site/pdf
     for f in output/hr/slides/*.html; do
         name=$(basename "$f" .html)
         jq -e '.status != "planned"' "lectures/$name/lecture.json" > /dev/null || continue
-        cp "$f" "_site/$name.html"
-        cp "$f" "_site/${name%%-*}.html"
-        if [ -f "output/hr/lectures/$name.pdf" ]; then cp "output/hr/lectures/$name.pdf" _site/pdf/; fi
+        cp "$f" "output/site/$name.html"
+        cp "$f" "output/site/${name%%-*}.html"
+        if [ -f "output/hr/lectures/$name.pdf" ]; then cp "output/hr/lectures/$name.pdf" output/site/pdf/; fi
     done
-    cp assets/shared/fipu-logo.svg _site/
-    python3 scripts/build_pages_index.py _site
+    cp assets/shared/fipu-logo.svg output/site/
+    python3 scripts/build_pages_index.py output/site

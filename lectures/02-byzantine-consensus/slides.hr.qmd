@@ -768,11 +768,32 @@ Algoritam GST ne vidi i ne obrađuje; GST postoji samo u analizi. Razlika je u k
 ![](assets/bft-phases.hr.svg){width=900 fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: nakon isteka roka vođa postaje sljedeći član po redu. Shema BFT protokola, npr. PBFT"}
 
 ::: {.notes}
-Vrijeme: 88–91 min (3 min).
+Vrijeme: 88–90 min (2 min).
 
 Pitajte gdje se u ovim fazama koristi istek roka. Samo za zamjenu vođe.
 
 Faze normalnog rada su *pre-prepare*, *prepare* i *commit*; priprema i potvrda čekaju kvorum. Vođa (*primary*) pogleda (*view*) v je član v mod n; pogledi se numeriraju redom, pa je redoslijed vođa svima poznat i nitko ne glasa o tome tko je vođa. Ako vođa šuti ili šalje proturječne prijedloge, zahtjev se ne izvrši; kad članovima istekne rok, prelaze u pogled v + 1, a vođa postaje sljedeći član (*view change*) ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za napredovanje traži da kašnjenje ne raste neograničeno (§3). To je podjela iz prvog dijela predavanja. Detalje faza ne učimo napamet.
+:::
+
+## Potvrda: zna li to još netko? {.illustrated-slide}
+
+[n = 4, f = 1]{.expr}: nakon pripreme D zna da su **3 člana prihvatila** [tx~1~]{.tx}. Zna li to još itko?
+
+- **Potvrda** (*commit*): tko to zna, javi svima „znam”. Član izvrši tek uz 3 poruke „znam”; najviše je jedna lažna, pa **barem 2 poštena znaju**.
+- Novi vođa pita bilo koja 3 od 4 člana („Drugi krug”) i naiđe na jednog od njih.
+
+![](assets/bft-commit.hr.svg){width=900 fig-alt="n = 4, f = 1, A je vođa i laže. Samo priprema: zna samo D, D izvrši tx1; novi vođa B pita A, B, C, nitko ne zna za tx1, pa B smije predložiti tx2. Priprema i potvrda: znaju C i D, D izvrši tek kad 3 jave „znam”; novi vođa B pita A, B, C, C zna i javi tx1, pa B mora nastaviti s tx1"}
+
+::: {.notes}
+Vrijeme: 90–92 min (2 min).
+
+Slajd uveden na pitanje nastavnika (2026-12-08): „Što je potvrda?” Prethodni slajd fazu imenuje, ovaj je razlaže.
+
+Ključna razlika: priprema daje znanje jednom članu („3 su prihvatila”), potvrda osigurava da to znanje ima dovoljno poštenih članova da preživi zamjenu vođe. Bez potvrde D izvrši [tx~1~]{.tx}, ali D kasni (djelomično sinkrona mreža), a novi vođa B skupi izvještaje A, B, C. Nitko od njih nema dokaz da je [tx~1~]{.tx} skupio kvorum, pa B smije predložiti [tx~2~]{.tx}: D je izvršio [tx~1~]{.tx}, ostali [tx~2~]{.tx}, dogovor je prekršen. Uz potvrdu D čeka 3 poruke „znam”; najviše jedna je od lažljivca, pa barem f + 1 = 2 poštena člana znaju. Svaki kvorum od 2f + 1 = 3 izvještaja izostavlja najviše f = 1 člana, pa uključuje barem jednog od njih. Isti argument presjeka kao na slajdu „Drugi krug”.
+
+PBFT terminologija ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)): replika je *prepared* kad ima prijedlog vođe i 2f podudarnih poruka *prepare*; tada šalje *commit*, a zahtjev izvrši (*committed-local*) kad ima 2f + 1 poruka *commit*. Invarijanta iz §4.2: ako je zahtjev *committed-local* kod ispravne replike, onda je *prepared* kod barem f + 1 ispravnih replika. Pri zamjeni vođe novi vođa skuplja 2f + 1 poruka *view-change* s dokazima o pripremljenim zahtjevima i mora ih ponovno predložiti.
+
+Pojednostavljenje: na slajdu izvještaj glasi „znam”. U PBFT-u izvještaj nosi dokaz (2f + 1 poruka pripreme), pa lažljivac ne može izmisliti pripremljen zahtjev, a puko „prihvatio sam” ne vrijedi. Ako netko pita zašto C ne bi javio samo da je prihvatio [tx~1~]{.tx}: lažljivac A može jednako javiti da je prihvatio [tx~2~]{.tx}, pa novi vođa ne bi znao što je možda odlučeno. Dokaze (potpise, MAC) studenti još ne znaju; to je predavanje 03.
 :::
 
 ## Cijena BFT-a {.illustrated-slide}
@@ -782,7 +803,7 @@ U pripremi i potvrdi svaki član šalje poruku svakom drugom: **[n(n − 1)]{.ex
 ![](assets/bft-cost.hr.svg){width=900 fig-alt="Potpun graf s 4 člana: 12 poruka po koraku; potpun graf s 8 članova: 56 poruka po koraku. Svaki član šalje svakome: broj poruka raste s n²"}
 
 ::: {.notes}
-Vrijeme: 91–93 min (2 min).
+Vrijeme: 92–94 min (2 min).
 
 Izračunajte zajedno broj poruka za n = 10 (90) i n = 100 (9.900).
 
@@ -798,7 +819,7 @@ Dosad smo [n]{.expr} i [f]{.expr} brojili po **organizacijama** s unaprijed dogo
 ![](assets/known-membership.hr.svg){width=1040 fig-alt="A, B, C i D, svi na popisu; popis članova dogovoren je unaprijed. Sve dosad: n i f brojimo po poznatim organizacijama"}
 
 ::: {.notes}
-Vrijeme: 93–95 min (2 min).
+Vrijeme: 94–96 min (2 min).
 
 Povežite sa slajdom „Tko uopće ima pravo glasa?” iz predavanja 01.
 
@@ -812,7 +833,7 @@ Pridružiti se može bilo tko, bez popisa (*permissionless*). Mreža vidi samo *
 ![](assets/open-identities.hr.svg){width=1040 fig-alt="Četiri čvora s oznakama 3f9a, 71c2, b04e i e5d8; za svaki: tko je iza? Pridružiti se može bilo tko, bez popisa. Otvorena mreža vidi identitete, ne osobe ni organizacije"}
 
 ::: {.notes}
-Vrijeme: 95–97 min (2 min).
+Vrijeme: 96–98 min (2 min).
 
 Pitajte kako bi B mogao znati da su dva identiteta zapravo ista strana. U općem slučaju ne može.
 
@@ -826,7 +847,7 @@ Iza četiri identiteta mogu biti četiri organizacije ili jedna osoba s četiri 
 ![](assets/sybil.hr.svg){width=1000 fig-alt="Četiri organizacije A, B, C, D i jedna strana M s tri identiteta M1, M2, M3; 7 identiteta, mreža misli f = 2, ali M drži 3 glasa od 7. Douceur (2002): Sybil napad"}
 
 ::: {.notes}
-Vrijeme: 97–101 min (4 min).
+Vrijeme: 98–101 min (3 min).
 
 Neka studenti izračunaju koliko identiteta M mora stvoriti da sruši prag uz četiri poštene organizacije. Već dva: uz šest identiteta prag 3f + 1 dopušta samo f = 1, a M drži dva glasa.
 
