@@ -2,12 +2,19 @@
 title: "Dokaz uloga i moderni Ethereum"
 subtitle: "Blockchain aplikacije · 06"
 lang: hr
+author: "izv. prof. dr. sc. Nikola Tanković"
+institute: "Fakultet informatike, Sveučilište Jurja Dobrile u Puli"
+title-slide-attributes:
+  data-notes: |
+    Vrijeme: 0–0.5 min (0.5 min). Predstavite pitanje: tko predlaže blokove i kada odluku smatramo konačnom?
 format:
   revealjs:
     css: assets/lecture.css
     width: 1120
     height: 700
     center: false
+    transition: none
+    lightbox: true
 ---
 
 ## Evidencija prisutnosti {#attendance .attendance-slide}
@@ -19,78 +26,483 @@ format:
 :::
 
 ::: {.notes}
+Vrijeme: 0.5–1 min (0.5 min).
 Ostavite pola minute za evidenciju putem QR koda ili poveznice. Isti QR kod kao u predavanju 00 (https://bit.ly/bc-tu-sam).
 :::
 
-## Ishodi učenja
+## Gdje smo stali {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Ishod isplata [tx~1~]{.tx} i [tx~2~]{.tx} ovisio je o redoslijedu u bloku. Izvršavanje je determinističko, ali redoslijed ne bira izvršavanje, nego **konsenzus**.
 
-- Razlikovati predlaganje i potvrđivanje
-- Objasniti finalnost i kažnjavanje
-- Razdvojiti izvršni i konsenzusni sloj
+![](assets/recap-execution.hr.svg){width=1000 fig-alt="Konsenzus: tko bira redoslijed, otvoreno pitanje iz predavanja 05. Izvršavanje: EVM, svjetsko stanje, gas; tx1 uspijeva, tx2 se poništava"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 1–3 min (2 min).
+
+Pitajte tko bi u Bitcoinu odredio redoslijed tx~1~ i tx~2~. Rudar koji pronađe blok; odluka je probabilistička i jača s brojem potvrda.
 :::
 
-## Problem i predznanje
+## Pitanje predavanja
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Tko predlaže blokove i kada odluku smatramo konačnom?**
 
-Tko predlaže blokove i kada odluku smatramo konačnom?
+Odgovor dokaza uloga u tri dijela:
+
+1. pravo glasa daje **zaključani ether** (ulog), a ne računalna snaga;
+2. u svakom utoru od 12 s jedan validator **predlaže** blok, a odbori validatora o njemu **glasaju**;
+3. odluka je **finalizirana** kad je podrže glasovi barem 2/3 uloga; poništiti je može samo onaj tko izgubi barem 1/3 uloga.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 3–4 min (1 min).
+
+Napišite pitanje na ploču; na kraju predavanja studenti odgovaraju u tri rečenice. Predavanje spaja dvije ranije ideje: glas mora koštati (04) i kvorum od dvije trećine (02).
 :::
 
-## Pojmovi i pretpostavke
+## Ishodi i predznanje {.outcomes-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Nakon predavanja moći ćete:
 
-Validators; staking; proposer/attester model; finality; slashing; PoS vs PoW; consensus vs execution; L1 scalability; introduction to L2/rollups
+1. **razlikovati** predlaganje bloka i glasovanje validatora [Razumijevanje]{.bloom .b2}
+2. **primijeniti** pravilo LMD-GHOST na stablo blokova [Primjena]{.bloom .b3}
+3. **objasniti** kako 2/3 uloga vode opravdanju i finalizaciji [Razumijevanje]{.bloom .b2}
+4. **analizirati** zašto poništenje finalnosti stoji barem 1/3 uloga [Analiza]{.bloom .b4}
+5. **usporediti** dokaz rada i dokaz uloga te objasniti svrhu rollupa [Analiza]{.bloom .b4}
+
+::: {.prereq}
+[Predznanje]{.prereq-label} Predavanje 02: kvorum, [n ≥ 3f + 1]{.expr}, sigurnost i napredovanje. Predavanje 04: dokaz rada, potvrde. Predavanje 05: izvršavanje, blok.
+:::
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 4–6 min (2 min).
+
+Najavite 110 minuta, tri simulacije i dvije vježbe.
 :::
 
-## Primjer i tijek stanja
+## Što je dokaz rada osiguravao i po kojoj cijeni {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
-
-Pratiti prijedlog bloka, glasove validatora i finalnost; usporediti s PoW modelom.
+![](assets/pow-cost.hr.svg){width=1000 fig-alt="Glas po radu: Sybil napad ne pomaže. Cijena: energija se troši namjerno, stalno i izvan sustava. Konačnost: probabilistička. Kazna: napadač ne gubi uređaje"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 6–9 min (3 min).
+
+Prvi redak ponavlja predavanje 04. Pitajte koja bi od triju cijena najviše smetala aplikaciji Budžet. Probabilistička konačnost: organizacije žele znati kada je isplata sigurno izvršena.
 :::
 
-## Ispad i poboljšani dizajn
+## Glas po ulogu {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+::: {.definition number="6.1"}
+**Dokaz uloga** (*proof of stake*): težina glasa razmjerna je etheru koji je sudionik zaključao (**ulog**, *stake*); ulog se može oduzeti ako sudionik dokazivo prekrši pravila.
+:::
 
-
+![](assets/stake-vote.hr.svg){width=1000 fig-alt="Dokaz rada: glas je udio računalne snage, trošak su energija i sklopovlje, izvan blockchaina. Dokaz uloga: glas je udio zaključanog ETH, trošak je kapital koji se može oduzeti, zapisan u stanju"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 9–12 min (3 min).
+
+Vratite se na pitanje iz 04 „što bi glas trebao imati da ga napadač ne može umnožiti besplatno”. Novac je tada odbačen jer traži nekoga tko vodi evidenciju; sada evidenciju vodi sam blockchain. Ključna razlika: protokol ne može oduzeti računalnu snagu, a ulog može.
 :::
 
-## Rasprava i provjera razumijevanja
+## Validator {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+::: {.definition number="6.2"}
+**Validator**: sudionik koji je u ugovor za polog uplatio najmanje 32 ETH i time stekao pravo i obvezu predlagati blokove i glasati.
+:::
 
-
+![](assets/validator-life.hr.svg){width=1000 fig-alt="1 polog najmanje 32 ETH, 2 red čekanja, 3 aktivan: predlaže i glasa, 4 izlaz. Prekršaj vodi u kaznu i prisilni izlaz. Efektivni ulog najmanje 32, od 2025. najviše 2048 ETH"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 12–15 min (3 min).
+
+[ethereum.org, Proof-of-stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/); najviše 2048 ETH od Pectre, 7. 5. 2025. ([EIP-7251](https://eips.ethereum.org/EIPS/eip-7251)). Validator se ne natječe snagom; dovoljno je obično računalo koje stalno radi. Pitajte što se mijenja ako jedna osoba vodi 100 validatora: ništa bitno, stostruki ulog daje stostruki glas.
 :::
 
-## Sažetak i literatura
+## Spajanje (The Merge) {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+![](assets/merge.hr.svg){width=1000 fig-alt="Prije: izvršavanje i konsenzus dokazom rada. Poslije: isto izvršavanje i konsenzus dokazom uloga. Stanje i ugovori ostali su isti; potrošnja energije pala je za oko 99,95 %"}
 
-
+Dana 15. rujna 2022. Ethereum je zamijenio konsenzus; izvršni dio iz predavanja 05 ostao je isti.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 15–18 min (3 min).
+
+[ethereum.org, The Merge](https://ethereum.org/roadmap/merge/): „The Merge was executed on September 15, 2022”, „reducing energy consumption by ~99.95%”. Usporedba: zamjena motora u vozilu koje se kreće. Pitajte zašto korisnici nisu morali ništa mijenjati: stanje, adrese i ugovori ostali su isti.
 :::
 
+## Utori i epohe {.illustrated-slide}
+
+::: {.definition number="6.3"}
+**Utor** (*slot*) traje 12 sekundi; **epoha** (*epoch*) ima 32 utora, odnosno 6,4 minute.
+:::
+
+![](assets/slots.hr.svg){width=1000 fig-alt="Epoha = 32 utora × 12 s = 6,4 min. Prvi utor nosi kontrolnu točku. Neki utori su prazni jer je predlagatelj izvan mreže. Svaki utor ima jednog predlagatelja i jedan odbor"}
+
+::: {.notes}
+Vrijeme: 18–21 min (3 min).
+
+[ethereum.org, Block proposal](https://ethereum.org/developers/docs/consensus-mechanisms/pos/block-proposal/). Za razliku od dokaza rada vrijeme bloka nije slučajno. Pitajte što ovo pretpostavlja o mreži: približno usklađene satove i poruke koje stižu u razumnom vremenu, dakle djelomično sinkroni model iz predavanja 02.
+:::
+
+## Predlagatelj i odbor {.illustrated-slide}
+
+U svakom utoru jedan je validator pseudoslučajno odabran za **predlagatelja bloka** (*block proposer*). Ostali su raspoređeni u **odbore** (*committees*); svaki validator glasa jednom po epohi.
+
+![](assets/proposer-committee.hr.svg){width=1000 fig-alt="Predlagatelj utora 8, odabran slučajno, objavljuje blok s tx1 i tx2. Odbor utora 8 (V3, V7, V12, V20) glasa"}
+
+::: {.notes}
+Vrijeme: 21–24 min (3 min).
+
+Izvor slučajnosti je RANDAO ([ethereum.org, Block proposal](https://ethereum.org/developers/docs/consensus-mechanisms/pos/block-proposal/)). Odgovor na pitanje iz 05: redoslijed tx~1~ i tx~2~ odredio je predlagatelj utora; pravila ga ne obvezuju na redoslijed, pa je redoslijed vrijedan (MEV, predavanje 08). Pitajte zašto predlagatelj mora biti unaprijed nepoznat dugo vremena: inače bi ga se moglo ciljano onesposobiti ili podmititi.
+:::
+
+## Glas validatora {.illustrated-slide}
+
+::: {.definition number="6.4"}
+**Glas validatora** (*attestation*): potpisana poruka koja navodi blok koji validator smatra vrhom i dvije kontrolne točke, **izvor** (*source*) i **cilj** (*target*).
+:::
+
+![](assets/attestation.hr.svg){width=1000 fig-alt="Glas validatora V7, utor 8: glas za vrh (blok utora 8), izvor (kontrolna točka e1), cilj (kontrolna točka e2). Glas za vrh služi pravilu LMD-GHOST, izvor i cilj služe Casper FFG i finalnosti"}
+
+::: {.notes}
+Vrijeme: 24–27 min (3 min).
+
+Dva mehanizma zajedno zovu se Gasper ([Buterin et al., 2020](https://arxiv.org/abs/2003.03052)). Dva pitanja: „na koji blok sada nadograđujem?” (LMD-GHOST) i „što se više ne smije promijeniti?” (Casper FFG). Povežite s predavanjem 02: predlagatelj predlaže, validatori glasaju, a odluka (finalizacija) nastaje tek kad se skupi dovoljno glasova.
+:::
+
+## Izbor grane: LMD-GHOST {.illustrated-slide}
+
+::: {.definition number="6.5"}
+**LMD-GHOST**: od korijena se na svakom grananju bira podstablo s najvećom težinom glasova; od svakog validatora broji se samo **najnoviji** glas, a težina glasa je njegov ulog.
+:::
+
+![](assets/ghost.hr.svg){width=1000 fig-alt="Stablo: blok 0 i 1 s 10 glasova; grana 2a–3a–4a s 3 glasa je najdulja; grana 2b sa 7 glasova grana se na 3b (3) i 3c (2). Vrh po LMD-GHOST je 3b"}
+
+::: {.notes}
+Vrijeme: 27–30 min (3 min).
+
+[ethereum.org, Gasper, „Fork choice”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/). Na ploči: podstablo 2a ima 3 glasa, 2b ima 7 (3 + 2 + 2 izravno na 2b). Kao najveći kumulativni rad u 04: ne broje se blokovi, nego ono što stoji iza njih. Pitajte zašto samo najnoviji glas: inače bi validator glasao za svaku granu.
+:::
+
+## Simulacija: LMD-GHOST {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="ghost"></div>
+<script src="assets/pos-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 30–36 min (6 min).
+
+Deset validatora jednakog uloga. Početno: najdulja grana završava blokom 4a, a LMD-GHOST bira 3b. Premjestite V9 na 4a: 2a ima 4, 2b 6, vrh ostaje 3b. Premjestite i V10 i V7 na 4a: 2a ima 6, vrh postaje 4a i pravila se slažu. Zaključak: vrh se može mijenjati sa svakim novim glasom, pa sam po sebi nije konačan.
+:::
+
+## Zašto glas za vrh nije dovoljan
+
+- vrh po LMD-GHOST mijenja se s novim glasovima, slično reorganizaciji u predavanju 04;
+- za isplatu od 80 želimo trenutak nakon kojega se blok **ne može** poništiti bez golemog gubitka;
+- taj trenutak određuju **izvor** i **cilj** u glasovima: kontrolne točke i finalnost.
+
+::: {.notes}
+Vrijeme: 36–38 min (2 min).
+
+Pitajte što je u ovom trenutku jače jamstvo za blok utora 8: „većina glasova za vrh” ili „šest potvrda” u Bitcoinu. Oba su probabilistička; razliku donosi finalnost.
+:::
+
+## Kontrolne točke i finalnost {.illustrated-slide}
+
+::: {.definition number="6.6"}
+**Kontrolna točka** (*checkpoint*) je prvi blok epohe. Točka je **opravdana** kad je kao cilj navedu glasovi barem 2/3 uloga, a **finalizirana** kad je opravdana i sljedeća točka.
+:::
+
+![](assets/finality.hr.svg){width=1000 fig-alt="Točke e1 i e2 finalizirane, e3 opravdana, e4 predložena. Glasovi s izvorom e1 i ciljem e2 (barem 2/3 uloga) i glasovi s izvorom e2 i ciljem e3 (barem 2/3)"}
+
+::: {.notes}
+Vrijeme: 38–42 min (4 min).
+
+[ethereum.org, Gasper, „What is finality?”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/): „each checkpoint is finalized about two epochs after it is proposed”, dakle oko 12,8 minuta. Blokovi između točaka finaliziraju se zajedno s točkom iza njih, jer točka obvezuje cijelu povijest (predavanje 03).
+:::
+
+## Zašto baš 2/3 {.illustrated-slide}
+
+Kao kvorum [2f + 1]{.expr} od [3f + 1]{.expr} u predavanju 02: dva skupa od kojih svaki ima barem 2/3 uloga preklapaju se u barem 1/3 uloga.
+
+![](assets/overlap.hr.svg){width=1000 fig-alt="Ukupni ulog; glasovi za točku L: 2/3; glasovi za točku D: 2/3; preklapanje barem 1/3: ti su validatori glasali dvaput i to se može dokazati"}
+
+::: {.notes}
+Vrijeme: 42–46 min (4 min).
+
+„if two-thirds of the total stake has voted in favor of both forks, then one-third must have voted on both” ([ethereum.org, Gasper](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/)). Pitajte zašto prag nije 1/2: dva skupa od po 1/2 ne moraju se preklapati.
+:::
+
+## Simulacija: finalnost i curenje neaktivnosti {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="final"></div>
+<script src="assets/pos-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 46–52 min (6 min).
+
+80 % na mreži, pet epoha: finalizacija svake epohe. Zatim 60 %: blokovi se stvaraju, ali nema opravdanja; nakon četiri epohe počinje curenje dok aktivni ne dosegnu 2/3. Pojednostavljeno: ulog izvan mreže smanjuje se 10 % po epohi, a stvarna kazna raste s vremenom. Pitajte koje se svojstvo iz 02 privremeno gubi (napredovanje finalnosti), a koje se čuva (sigurnost).
+:::
+
+## Vježba: finalnost
+
+1. Koliko traje epoha? [32 × 12 s = 384 s = 6,4 min]{.fragment}
+2. Na mreži je 70 % uloga. Opravdavaju li se točke? [da: 70 % ≥ 66,7 %]{.fragment}
+3. Mreža se podijeli na dva jednaka dijela. Što se finalizira? [ništa; nakon četiri epohe počinje curenje neaktivnosti]{.fragment}
+4. Koliko najmanje uloga gubi napadač koji želi dvije nespojive finalizirane točke? [barem 1/3 ukupnog uloga]{.fragment}
+
+::: {.notes}
+Vrijeme: 52–55 min (3 min).
+
+Tri minute u parovima. Četvrto pitanje priprema sljedeći dio o kažnjavanju.
+:::
+
+## Kažnjavanje {.illustrated-slide}
+
+::: {.definition number="6.7"}
+**Kažnjavanje** (*slashing*): oduzimanje dijela uloga i prisilni izlaz validatora koji je potpisao poruke koje si dokazivo proturječe.
+:::
+
+![](assets/offences.hr.svg){width=1000 fig-alt="Dvostruki prijedlog: dva različita bloka za isti utor. Dvostruki glas: dva različita cilja u istoj epohi. Okružujući glas: glas koji obuhvaća vlastiti raniji glas"}
+
+::: {.notes}
+Vrijeme: 55–58 min (3 min).
+
+[ethereum.org, Rewards and penalties, „Slashing”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/). Prekršaj se ne utvrđuje mišljenjem većine, nego dvjema potpisanim porukama koje svatko može provjeriti. Pošten validator koji je samo izvan mreže ne čini prekršaj. Povežite s dvoličnošću iz predavanja 03: potpis ondje otkriva dvoličnog člana, ovdje ga i kažnjava.
+:::
+
+## Odgovorna sigurnost
+
+Ako se ikad finaliziraju dvije nespojive kontrolne točke:
+
+1. svaku je podržalo barem 2/3 uloga;
+2. ta se dva skupa preklapaju u barem 1/3 uloga;
+3. preklapanje je glasalo dvaput: to su **potpisani dokazi** prekršaja;
+4. taj se ulog oduzima.
+
+Sigurnost nije samo „vrijedi dok je nepoštenih manje od 1/3”, nego i „ako se prekrši, zna se tko je kriv i koliko gubi”: **odgovorna sigurnost** (*accountable safety*).
+
+::: {.notes}
+Vrijeme: 58–61 min (3 min).
+
+ethereum.org: napadač bi „commit to losing at least one-third of the total supply of staked ETH” ([Proof-of-stake, „Finality”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)). Usporedite s napadom 51 % iz 04: ondje napadač nakon neuspjeha zadržava uređaje, ovdje gubi ulog i nakon uspjeha.
+:::
+
+## Simulacija: dvije finalizacije {.lab-slide}
+
+```{=html}
+<div class="cl" data-w="slash"></div>
+<script src="assets/pos-lab.js"></script>
+```
+
+::: {.notes}
+Vrijeme: 61–66 min (5 min).
+
+Nepošteni glasaju za obje grane. Nepošteni 20 %, pošteni 50:50: nijedna grana nema 2/3. Pošteni 100:0: finalizira se samo L. Nepošteni 34 %, pošteni 50:50: obje grane imaju 67 % i finaliziraju se, ali 34 % uloga glasalo je dvaput. Algebra: (h~L~ + b) + (h~D~ + b) = 1 + b ≥ 4/3, pa b ≥ 1/3.
+:::
+
+## Visina kazne {.illustrated-slide}
+
+![](assets/slashing-timeline.hr.svg){width=1000 fig-alt="Dan 1: početna kazna 1/4096 efektivnog uloga. Oko dana 18: korelacijska kazna raste s ukupnim kažnjenim ulogom. Dan 36: prisilni izlaz. Kazna je najveća kad prekrši mnogo validatora istodobno: do cijelog uloga"}
+
+Pojedinačna pogreška stoji malo, a usklađeni napad trećine uloga stoji sve.
+
+::: {.notes}
+Vrijeme: 66–69 min (3 min).
+
+[ethereum.org, Gasper, „Incentives and Slashing”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/) (1/4096, dan 18) i [Proof-of-stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/) (izbacivanje 36. dan). Prije Pectre početna kazna bila je 1/32 (EIP-7251). Pitajte zašto je pošteno kazniti više kada prekrši mnogo validatora: tek tada je sigurnost stvarno ugrožena.
+:::
+
+## Curenje neaktivnosti {.illustrated-slide}
+
+Ako lanac ne finalizira **više od četiri epohe**, ulog validatora koji ne glasaju postupno se smanjuje dok aktivni ne dosegnu 2/3.
+
+![](assets/leak.hr.svg){width=1000 fig-alt="Epohe 5, 8, 11 i 14: aktivni ulog ostaje, neaktivni se smanjuje; udio aktivnih raste s 60 na 67, 73 i 80 posto"}
+
+::: {.notes}
+Vrijeme: 69–72 min (3 min).
+
+[ethereum.org, Gasper, „Inactivity Leak”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/). Brojevi u dijagramu su ilustrativni. U particiji svaka strana „ocuri” drugu i može finalizirati svoju granu; finalizaciju tijekom duge particije treba tumačiti oprezno. Povežite s FLP i djelomično sinkronim modelom iz 02: protokol ne može u svim uvjetima jamčiti i sigurnost i napredovanje; curenje je izbor koji vraća napredovanje.
+:::
+
+## Nagrade i male kazne
+
+- nagrade za pravovremene glasove (izvor, cilj, vrh), predložene blokove i odbor za sinkronizaciju;
+- za propušteni glas za izvor ili cilj gubi se koliko bi se dobilo; za propušteni glas za vrh nema kazne;
+- to su mali iznosi, nespojivi s kažnjavanjem: kratak kvar nije prekršaj.
+
+::: {.notes}
+Vrijeme: 72–74 min (2 min).
+
+[ethereum.org, Rewards and penalties](https://ethereum.org/developers/docs/consensus-mechanisms/pos/rewards-and-penalties/): „There is no penalty for missing the head vote”. Pitajte zašto su kazne za neaktivnost male: inače bi obični kvarovi tjerali sudionike iz mreže.
+:::
+
+## Napad dugog dosega
+
+Validator koji je izašao i povukao ulog više nema što izgubiti. Starim ključevima mogao bi potpisati **alternativnu povijest** od davnog bloka (*long-range attack*).
+
+Zato se čvor koji se prvi put povezuje oslanja na **nedavnu provjerenu kontrolnu točku** (*weak subjectivity checkpoint*).
+
+::: {.notes}
+Vrijeme: 74–77 min (3 min).
+
+„New nodes joining the network do so by finding a trusted recent state hash” ([ethereum.org, Attack and defense](https://ethereum.org/developers/docs/consensus-mechanisms/pos/attack-and-defense/)). U dokazu rada novi čvor bira najveći kumulativni rad bez dodatne informacije; ovo je cijena dokaza uloga. Pitajte je li ustupak velik: većina korisnika ionako preuzima softver od nekoga kome vjeruje.
+:::
+
+## Dokaz rada i dokaz uloga
+
+| | Dokaz rada (04) | Dokaz uloga (06) |
+|---|---|---|
+| glas | udio računalne snage | udio zaključanog ETH |
+| tko dodaje blok | tko prvi nađe dokaz rada | predlagatelj utora |
+| konačnost | probabilistička | finalnost nakon oko dvije epohe |
+| kazna za napad | nema izravne | oduzimanje uloga, barem 1/3 za sukob finalnosti |
+| novi čvor | najveći kumulativni rad | treba nedavnu provjerenu točku |
+
+::: {.notes}
+Vrijeme: 77–80 min (3 min).
+
+Pitajte koji je model bliži kvorumu iz 02. Dokaz uloga: prag 2/3 poznatog skupa validatora, ali skup je otvoren svakome tko uplati ulog.
+:::
+
+## Dva klijenta {.illustrated-slide}
+
+![](assets/two-clients.hr.svg){width=1000 fig-alt="Klijent konsenzusa (beacon chain): validatori, utori, glasovi, finalnost; beacon blok sadrži izvršni payload. Engine API: izvrši payload; valjano, korijen stanja. Izvršni klijent: EVM, svjetsko stanje, transakcije na čekanju"}
+
+Ovo je odvajanje izvršavanja i konsenzusa najavljeno u predavanju 05.
+
+::: {.notes}
+Vrijeme: 80–83 min (3 min).
+
+„These two clients work together using a new Engine API” ([ethereum.org, The Merge](https://ethereum.org/roadmap/merge/)); „The execution_payload … gets nested inside a beacon block” ([Block proposal](https://ethereum.org/developers/docs/consensus-mechanisms/pos/block-proposal/)). Više neovisnih implementacija smanjuje rizik da jedna programska greška zahvati cijelu mrežu.
+:::
+
+## Put transakcije do finalnosti {.illustrated-slide}
+
+![](assets/tx-journey.hr.svg){width=1000 fig-alt="A potpiše tx1 (0 s), na čekanju (sekunde), u bloku utora 8 (do 12 s), opravdana (oko 1 epoha), finalizirana (oko 2 epohe, oko 13 min). Nakon finalizacije poništenje traži spaljivanje najmanje 1/3 uloga"}
+
+::: {.notes}
+Vrijeme: 83–86 min (3 min).
+
+Pitajte kada bi organizacija X trebala smatrati isplatu od 80 izvršenom: za male iznose dovoljno je uključenje u blok, za važne odluke čekati finalizaciju.
+:::
+
+## Granica sloja 1 {.illustrated-slide}
+
+![](assets/l1-limit.hr.svg){width=1000 fig-alt="Čvorovi 1, 2, 3 i dalje izvršavaju svaku transakciju. Propusnost određuje najsporiji čvor; ograničenje gasa bloka čuva decentralizaciju, ali ograničava broj transakcija"}
+
+::: {.notes}
+Vrijeme: 86–88 min (2 min).
+
+Pitajte što bi se dogodilo da se ograničenje gasa poveća deset puta: manje sudionika moglo bi voditi čvor, a odlučivanje bi se koncentriralo.
+:::
+
+## Rollupi {.illustrated-slide}
+
+::: {.definition number="6.8"}
+**Rollup**: sustav sloja 2 koji izvršava transakcije izvan sloja 1, a podatke o njima i novi korijen stanja objavljuje na sloju 1.
+:::
+
+![](assets/rollup.hr.svg){width=1000 fig-alt="Rollup (sloj 2) izvršava tisuće transakcija i sažme ih u paket. Ethereum (sloj 1) prima podatke paketa (blobove) i novi korijen stanja s dokazom"}
+
+::: {.notes}
+Vrijeme: 88–91 min (3 min).
+
+„Rollups perform transaction execution outside layer 1 and then the data is posted to layer 1” ([ethereum.org, Scaling](https://ethereum.org/developers/docs/scaling/)). Pitajte zašto je objava podataka važna: bez njih korisnik ne može dokazati svoje stanje niti izaći ako operater prestane raditi.
+:::
+
+## Optimistični i ZK rollupi {.illustrated-slide}
+
+![](assets/rollup-kinds.hr.svg){width=1000 fig-alt="Optimistični rollup pretpostavlja da je paket ispravan, svatko može podnijeti dokaz prijevare, povlačenje na L1 traje oko 7 dana. ZK rollup šalje dokaz valjanosti, L1 ga provjerava odmah, nema razdoblja osporavanja"}
+
+::: {.notes}
+Vrijeme: 91–94 min (3 min).
+
+[ethereum.org, Optimistic rollups](https://ethereum.org/developers/docs/scaling/optimistic-rollups/) („lasting roughly seven days”) i [ZK-rollups](https://ethereum.org/developers/docs/scaling/zk-rollups/). Detaljna usporedba (mostovi, redoslijednici, trošak dokaza) tema je predavanja 12. Pitajte koja vrsta traži barem jednog poštenog promatrača na mreži: optimistična.
+:::
+
+## Blobovi
+
+Nadogradnja Dencun (13. 3. 2024., EIP-4844) uvela je **blobove**: podatkovne blokove od 128 KiB koje mreža čuva oko 18 dana i koje EVM ne može čitati.
+
+- rollupi u blobove objavljuju podatke paketa jeftinije nego u podatke poziva;
+- 18 dana dovoljno je da svatko preuzme i provjeri podatke, uključujući razdoblje osporavanja od 7 dana;
+- broj blobova po bloku raste nadogradnjama (Pectra: cilj 6, najviše 9).
+
+::: {.notes}
+Vrijeme: 94–96 min (2 min).
+
+[EIP-4844](https://eips.ethereum.org/EIPS/eip-4844): 4096 × 32 B = 128 KiB; MIN_EPOCHS_FOR_BLOB_SIDECARS_REQUESTS 4096 (oko 18 dana). Brojevi blobova mijenjaju se nadogradnjama; provjeriti prije izvedbe.
+:::
+
+## Vježba: koliko čekati? {.exercise-compact}
+
+| Situacija | Odgovor |
+|---|---|
+| Kava od 3 eura, [tx~1~]{.tx} uključena u blok | [dovoljno: rizik je malen u odnosu na iznos]{.fragment} |
+| Automobil plaćen na sloju 1 | [čekati finalizaciju, oko dvije epohe (13 min)]{.fragment} |
+| Mreža ne finalizira već 10 epoha | [ne oslanjati se na finalnost; čekati]{.fragment} |
+| Povlačenje s optimističnog rollupa na sloj 1 | [oko sedam dana razdoblja osporavanja]{.fragment} |
+
+::: {.notes}
+Vrijeme: 96–99 min (3 min).
+
+Tri minute u parovima. Usporedite s vježbom „smije li trgovac isporučiti?” iz predavanja 04.
+:::
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+> „Validator s 51 % uloga **može ukrasti tuđi ETH**. Finalizirani blok **nikad se ne može promijeniti**. Rollup je **odvojen lanac** bez veze s Ethereumom.”
+
+Za svaku podebljanu tvrdnju pronađite protuprimjer.
+
+::: {.notes}
+Vrijeme: 99–101 min (2 min).
+
+Dvije minute u skupinama od troje. Ne otkrivajte odgovore prije sljedećeg slajda.
+:::
+
+## Tri tvrdnje, tri protuprimjera {.illustrated-slide}
+
+![](assets/counter.hr.svg){width=1000 fig-alt="51 % uloga krade tuđi ETH: nema tuđe ključeve; pravila izvršavanja vrijede. Finalizirano je nepromjenjivo: poništenje traži spaljivanje barem 1/3 uloga. Rollup je odvojen lanac: podaci i dokazi objavljuju se na L1"}
+
+::: {.notes}
+Vrijeme: 101–103 min (2 min).
+
+Za svaki protuprimjer pitajte koji ga je slajd pokazao: „Napad 51 %” iz 04 i pravila izvršavanja iz 05, „Odgovorna sigurnost”, „Rollupi”.
+:::
+
+## Sažetak {.illustrated-slide}
+
+![](assets/recap.hr.svg){width=1000 fig-alt="Ulog: glas je zaključan ETH koji se može oduzeti. Uloge: predlagatelj po utoru, odbori glasaju svake epohe. Finalnost: 2/3 uloga u dvije epohe; poništenje stoji barem 1/3 uloga. Slojevi: konsenzus bira, izvršavanje računa; L2 rasterećuje L1"}
+
+::: {.notes}
+Vrijeme: 103–106 min (3 min).
+
+Neka studenti odgovore na pitanje predavanja u tri rečenice.
+:::
+
+## Otvoreno pitanje za predavanje 07 {.illustrated-slide}
+
+![](assets/next-question.hr.svg){width=1000 fig-alt="Kako poslovna radnja postaje provjerljiva promjena stanja ugovora? Ugovor Budžet iz predavanja 05, napisan u stvarnom jeziku. Predavanje 07: Pametni ugovori u Solidityju"}
+
+::: {.notes}
+Vrijeme: 106–108 min (2 min).
+
+Dosad smo Budžet pisali u pseudokodu i instrukcijama EVM-a. Najavite Solidity, lokalni razvojni lanac i alate.
+:::
+
+## Dodatna literatura {.references-slide}
+
+- [ethereum.org: Proof-of-stake](https://ethereum.org/developers/docs/consensus-mechanisms/pos/), Gasper, Rewards and penalties, Attack and defense, Block proposal.
+- [Buterin et al.: Combining GHOST and Casper (Gasper)](https://arxiv.org/abs/2003.03052), 2020.
+- [Buterin, Griffith: Casper the Friendly Finality Gadget](https://arxiv.org/abs/1710.09437), 2017.
+- [ethereum.org: Scaling](https://ethereum.org/developers/docs/scaling/); [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844); [EIP-7251](https://eips.ethereum.org/EIPS/eip-7251).
+
+::: {.notes}
+Vrijeme: 108–110 min (2 min).
+
+Za predavanje 07 preporučite službeni uvod u Solidity.
+:::

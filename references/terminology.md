@@ -59,6 +59,30 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | reorganizacija | reorganization (reorg) | provisional (04) |
 | pravilo najvećeg kumulativnog rada | most-cumulative-work (heaviest chain) rule | provisional (04); ne „najdulji lanac” |
 | napušteni blok | stale block | provisional (04) |
+| funkcija prijelaza stanja; stroj stanja | state transition function; state machine | provisional (05) |
+| svjetsko stanje | world state | provisional (05) |
+| vanjski račun; ugovorni račun | externally owned account (EOA); contract account | provisional (05) |
+| pohrana (ugovora); memorija; stog | storage; memory; stack | provisional (05) |
+| Ethereumov virtualni stroj (EVM) | Ethereum Virtual Machine | provisional (05) |
+| gas; ograničenje gasa | gas; gas limit | provisional (05) |
+| osnovna naknada; naknada za prioritet; spaljivanje | base fee; priority fee; burn | provisional (05) |
+| poništavanje izvršavanja; nestanak gasa | revert; out of gas | provisional (05) |
+| događaj; zapis; tema | event; log; topic | provisional (05) |
+| izvješće o izvršavanju | (transaction) receipt | provisional (05); ne „potvrda”, da se ne miješa s *confirmations* iz 04 |
+| ulog; polog; validator | stake; deposit; validator | provisional (06) |
+| utor; epoha | slot; epoch | provisional (06) |
+| predlagatelj bloka; odbor | block proposer; committee | provisional (06) |
+| glas validatora; izvor; cilj | attestation; source; target | provisional (06) |
+| kontrolna točka; opravdana; finalizirana | checkpoint; justified; finalized | provisional (06) |
+| kažnjavanje; odgovorna sigurnost | slashing; accountable safety | provisional (06) |
+| curenje neaktivnosti | inactivity leak | provisional (06) |
+| napad dugog dosega; slaba subjektivnost | long-range attack; weak subjectivity | provisional (06) |
+| Spajanje | The Merge | provisional (06) |
+| klijent konsenzusa; izvršni klijent | consensus client; execution client | provisional (06) |
+| sloj 1; sloj 2; rollup | layer 1; layer 2; rollup | provisional (06) |
+| optimistični rollup; dokaz prijevare; dokaz valjanosti; razdoblje osporavanja | optimistic rollup; fraud proof; validity proof; challenge period | provisional (06) |
+| blob | blob | provisional (06) |
+| predlagatelj bloka | block proposer | provisional (05), definira se u 06 |
 
 Record lecturer-approved decisions here. Pri prvom uvođenju pojma na slajdu i u skripti uz hrvatski naziv u zagradi navesti engleski u kurzivu, npr. čvor (*node*) (nastavnik, 2026-10-27). Preserve protocol/API identifiers. Explain concepts before shorthand.
 

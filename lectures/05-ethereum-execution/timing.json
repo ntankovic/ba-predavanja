@@ -1,0 +1,289 @@
+[
+  {
+    "slide": 1,
+    "title": "Ethereum i programabilni blockchain",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1,
+    "end": 3,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3,
+    "end": 4,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4,
+    "end": 6,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Što Bitcoinova skripta ne može",
+    "start": 6,
+    "end": 9,
+    "minutes": 3
+  },
+  {
+    "slide": 7,
+    "title": "Pravilo budžeta kao program",
+    "start": 9,
+    "end": 12,
+    "minutes": 3
+  },
+  {
+    "slide": 8,
+    "title": "Blockchain kao stroj stanja",
+    "start": 12,
+    "end": 15,
+    "minutes": 3
+  },
+  {
+    "slide": 9,
+    "title": "Dvije vrste računa",
+    "start": 15,
+    "end": 18,
+    "minutes": 3
+  },
+  {
+    "slide": 10,
+    "title": "Svjetsko stanje",
+    "start": 18,
+    "end": 21,
+    "minutes": 3
+  },
+  {
+    "slide": 11,
+    "title": "Računi i UTXO",
+    "start": 21,
+    "end": 24,
+    "minutes": 3
+  },
+  {
+    "slide": 12,
+    "title": "Nonce: zašto brojač",
+    "start": 24,
+    "end": 26,
+    "minutes": 2
+  },
+  {
+    "slide": 13,
+    "title": "Simulacija: svjetsko stanje i nonce",
+    "start": 26,
+    "end": 31,
+    "minutes": 5
+  },
+  {
+    "slide": 14,
+    "title": "Transakcija",
+    "start": 31,
+    "end": 34,
+    "minutes": 3
+  },
+  {
+    "slide": 15,
+    "title": "Tri vrste transakcija",
+    "start": 34,
+    "end": 36,
+    "minutes": 2
+  },
+  {
+    "slide": 16,
+    "title": "Ethereumov virtualni stroj",
+    "start": 36,
+    "end": 39,
+    "minutes": 3
+  },
+  {
+    "slide": 17,
+    "title": "Isti ulaz, isto stanje",
+    "start": 39,
+    "end": 41,
+    "minutes": 2
+  },
+  {
+    "slide": 18,
+    "title": "Funkcija isplati u instrukcijama",
+    "start": 41,
+    "end": 44,
+    "minutes": 3
+  },
+  {
+    "slide": 19,
+    "title": "Simulacija: EVM korak po korak",
+    "start": 44,
+    "end": 50,
+    "minutes": 6
+  },
+  {
+    "slide": 20,
+    "title": "Program koji ne staje",
+    "start": 50,
+    "end": 52,
+    "minutes": 2
+  },
+  {
+    "slide": 21,
+    "title": "Gas",
+    "start": 52,
+    "end": 55,
+    "minutes": 3
+  },
+  {
+    "slide": 22,
+    "title": "Cijene operacija",
+    "start": 55,
+    "end": 58,
+    "minutes": 3
+  },
+  {
+    "slide": 23,
+    "title": "Naknada: osnovna i za prioritet",
+    "start": 58,
+    "end": 61,
+    "minutes": 3
+  },
+  {
+    "slide": 24,
+    "title": "Simulacija: osnovna naknada",
+    "start": 61,
+    "end": 65,
+    "minutes": 4
+  },
+  {
+    "slide": 25,
+    "title": "Vježba: gas i naknada",
+    "start": 65,
+    "end": 68,
+    "minutes": 3
+  },
+  {
+    "slide": 26,
+    "title": "Dvije isplate u istom bloku",
+    "start": 68,
+    "end": 70,
+    "minutes": 2
+  },
+  {
+    "slide": 27,
+    "title": "Uspjeh: tx1",
+    "start": 70,
+    "end": 73,
+    "minutes": 3
+  },
+  {
+    "slide": 28,
+    "title": "Prekid: tx2",
+    "start": 73,
+    "end": 76,
+    "minutes": 3
+  },
+  {
+    "slide": 29,
+    "title": "Nestanak gasa",
+    "start": 76,
+    "end": 78,
+    "minutes": 2
+  },
+  {
+    "slide": 30,
+    "title": "Simulacija: blok s dvije isplate",
+    "start": 78,
+    "end": 83,
+    "minutes": 5
+  },
+  {
+    "slide": 31,
+    "title": "Usporedba s Bitcoinom",
+    "start": 83,
+    "end": 85,
+    "minutes": 2
+  },
+  {
+    "slide": 32,
+    "title": "Događaji",
+    "start": 85,
+    "end": 88,
+    "minutes": 3
+  },
+  {
+    "slide": 33,
+    "title": "Izvješće o izvršavanju",
+    "start": 88,
+    "end": 90,
+    "minutes": 2
+  },
+  {
+    "slide": 34,
+    "title": "Blok u Ethereumu",
+    "start": 90,
+    "end": 93,
+    "minutes": 3
+  },
+  {
+    "slide": 35,
+    "title": "Izvršavanje i konsenzus",
+    "start": 93,
+    "end": 95,
+    "minutes": 2
+  },
+  {
+    "slide": 36,
+    "title": "Vježba: predvidite ishod",
+    "start": 95,
+    "end": 98,
+    "minutes": 3
+  },
+  {
+    "slide": 37,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 98,
+    "end": 101,
+    "minutes": 3
+  },
+  {
+    "slide": 38,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 101,
+    "end": 103,
+    "minutes": 2
+  },
+  {
+    "slide": 39,
+    "title": "Sažetak",
+    "start": 103,
+    "end": 106,
+    "minutes": 3
+  },
+  {
+    "slide": 40,
+    "title": "Otvoreno pitanje za predavanje 06",
+    "start": 106,
+    "end": 108,
+    "minutes": 2
+  },
+  {
+    "slide": 41,
+    "title": "Dodatna literatura",
+    "start": 108,
+    "end": 110,
+    "minutes": 2
+  }
+]

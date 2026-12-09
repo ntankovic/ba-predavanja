@@ -1,0 +1,275 @@
+[
+  {
+    "slide": 1,
+    "title": "Dokaz uloga i moderni Ethereum",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1,
+    "end": 3,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3,
+    "end": 4,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4,
+    "end": 6,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Što je dokaz rada osiguravao i po kojoj cijeni",
+    "start": 6,
+    "end": 9,
+    "minutes": 3
+  },
+  {
+    "slide": 7,
+    "title": "Glas po ulogu",
+    "start": 9,
+    "end": 12,
+    "minutes": 3
+  },
+  {
+    "slide": 8,
+    "title": "Validator",
+    "start": 12,
+    "end": 15,
+    "minutes": 3
+  },
+  {
+    "slide": 9,
+    "title": "Spajanje (The Merge)",
+    "start": 15,
+    "end": 18,
+    "minutes": 3
+  },
+  {
+    "slide": 10,
+    "title": "Utori i epohe",
+    "start": 18,
+    "end": 21,
+    "minutes": 3
+  },
+  {
+    "slide": 11,
+    "title": "Predlagatelj i odbor",
+    "start": 21,
+    "end": 24,
+    "minutes": 3
+  },
+  {
+    "slide": 12,
+    "title": "Glas validatora",
+    "start": 24,
+    "end": 27,
+    "minutes": 3
+  },
+  {
+    "slide": 13,
+    "title": "Izbor grane: LMD-GHOST",
+    "start": 27,
+    "end": 30,
+    "minutes": 3
+  },
+  {
+    "slide": 14,
+    "title": "Simulacija: LMD-GHOST",
+    "start": 30,
+    "end": 36,
+    "minutes": 6
+  },
+  {
+    "slide": 15,
+    "title": "Zašto glas za vrh nije dovoljan",
+    "start": 36,
+    "end": 38,
+    "minutes": 2
+  },
+  {
+    "slide": 16,
+    "title": "Kontrolne točke i finalnost",
+    "start": 38,
+    "end": 42,
+    "minutes": 4
+  },
+  {
+    "slide": 17,
+    "title": "Zašto baš 2/3",
+    "start": 42,
+    "end": 46,
+    "minutes": 4
+  },
+  {
+    "slide": 18,
+    "title": "Simulacija: finalnost i curenje neaktivnosti",
+    "start": 46,
+    "end": 52,
+    "minutes": 6
+  },
+  {
+    "slide": 19,
+    "title": "Vježba: finalnost",
+    "start": 52,
+    "end": 55,
+    "minutes": 3
+  },
+  {
+    "slide": 20,
+    "title": "Kažnjavanje",
+    "start": 55,
+    "end": 58,
+    "minutes": 3
+  },
+  {
+    "slide": 21,
+    "title": "Odgovorna sigurnost",
+    "start": 58,
+    "end": 61,
+    "minutes": 3
+  },
+  {
+    "slide": 22,
+    "title": "Simulacija: dvije finalizacije",
+    "start": 61,
+    "end": 66,
+    "minutes": 5
+  },
+  {
+    "slide": 23,
+    "title": "Visina kazne",
+    "start": 66,
+    "end": 69,
+    "minutes": 3
+  },
+  {
+    "slide": 24,
+    "title": "Curenje neaktivnosti",
+    "start": 69,
+    "end": 72,
+    "minutes": 3
+  },
+  {
+    "slide": 25,
+    "title": "Nagrade i male kazne",
+    "start": 72,
+    "end": 74,
+    "minutes": 2
+  },
+  {
+    "slide": 26,
+    "title": "Napad dugog dosega",
+    "start": 74,
+    "end": 77,
+    "minutes": 3
+  },
+  {
+    "slide": 27,
+    "title": "Dokaz rada i dokaz uloga",
+    "start": 77,
+    "end": 80,
+    "minutes": 3
+  },
+  {
+    "slide": 28,
+    "title": "Dva klijenta",
+    "start": 80,
+    "end": 83,
+    "minutes": 3
+  },
+  {
+    "slide": 29,
+    "title": "Put transakcije do finalnosti",
+    "start": 83,
+    "end": 86,
+    "minutes": 3
+  },
+  {
+    "slide": 30,
+    "title": "Granica sloja 1",
+    "start": 86,
+    "end": 88,
+    "minutes": 2
+  },
+  {
+    "slide": 31,
+    "title": "Rollupi",
+    "start": 88,
+    "end": 91,
+    "minutes": 3
+  },
+  {
+    "slide": 32,
+    "title": "Optimistični i ZK rollupi",
+    "start": 91,
+    "end": 94,
+    "minutes": 3
+  },
+  {
+    "slide": 33,
+    "title": "Blobovi",
+    "start": 94,
+    "end": 96,
+    "minutes": 2
+  },
+  {
+    "slide": 34,
+    "title": "Vježba: koliko čekati?",
+    "start": 96,
+    "end": 99,
+    "minutes": 3
+  },
+  {
+    "slide": 35,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 99,
+    "end": 101,
+    "minutes": 2
+  },
+  {
+    "slide": 36,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 101,
+    "end": 103,
+    "minutes": 2
+  },
+  {
+    "slide": 37,
+    "title": "Sažetak",
+    "start": 103,
+    "end": 106,
+    "minutes": 3
+  },
+  {
+    "slide": 38,
+    "title": "Otvoreno pitanje za predavanje 07",
+    "start": 106,
+    "end": 108,
+    "minutes": 2
+  },
+  {
+    "slide": 39,
+    "title": "Dodatna literatura",
+    "start": 108,
+    "end": 110,
+    "minutes": 2
+  }
+]

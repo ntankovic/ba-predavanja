@@ -1,40 +1,29 @@
 # 06 — Proof of Stake and Modern Ethereum
 
-- Status: planned scaffold; owner: unassigned
-- Croatian title (provisional): Dokaz uloga i moderni Ethereum
-- Croatian content review: not started; English translation review: not started
-- Duration target: 105 minutes (90–120 when developed)
-- Target: 30–40 substantive slides; current files are outlines only
-- Incoming state: concepts and handoff from Week 5
+- Status: Croatian **draft** awaiting lecturer review; owner: coordinating agent
+- Croatian title: Dokaz uloga i moderni Ethereum
+- Duration: 110 minutes (39 slides incl. title, attendance, references; three simulations, two exercises)
 - Main question: Tko predlaže blokove i kada odluku smatramo konačnom?
-- Scope: Validators; staking; proposer/attester model; finality; slashing; PoS vs PoW; consensus vs execution; L1 scalability; introduction to L2/rollups
-- Scenario: Pratiti prijedlog bloka, glasove validatora i finalnost; usporediti s PoW modelom.
-- Handoff: Uvod u ograničenja L1 i L2; dubina rollupa u tjednu 12.
+- Running example: isplate tx1/tx2 iz ugovora *Budžet* (05); redoslijed ih bira predlagatelj utora 8, a konačne postaju finalizacijom.
+- Handoff: predavanje 07 piše *Budžet* u Solidityju; MEV u 08; rollupi detaljno u 12.
 
-## Planned outcomes
+## Files
 
-- Razlikovati predlaganje i potvrđivanje
-- Objasniti finalnost i kažnjavanje
-- Razdvojiti izvršni i konsenzusni sloj
+- `chapter.hr.qmd` — complete Croatian script with per-section timing („Nastavni rad”)
+- `slides.hr.qmd` — derived deck; `timing.json` generated from the „Vrijeme:” lines
+- `assets/build_diagrams.py` — 22 original diagrams (SVG for slides, PDF for chapter)
+- `assets/pos-lab.js` — simulations `ghost`, `final`, `slash`
+- `sources.md`, `illustrations.md`
 
-## Provisional 105-minute allocation
+## Unresolved (for lecturer)
 
-| Segment | Minutes |
-|---|---:|
-| Recall and problem | 10 |
-| Concepts and assumptions | 25 |
-| Worked scenario and state trace | 25 |
-| Failure and correction | 20 |
-| Discussion and activity | 15 |
-| Recap and next question | 10 |
+- Consensus-specs constants were not read from the spec repository (pages returned 404); values come from ethereum.org and EIPs.
+- ethereum.org's *Block proposal* page still states a 32 ETH maximum effective balance; EIP-7251 (Pectra, 2025-05-07) raised it to 2048 ETH. Slides use EIP-7251.
+- Blob target/maximum (6/9 since Pectra, EIP-7691) changes with upgrades; re-check before teaching.
+- Slashing timeline (1/4096, ~day 18, day 36) taken from ethereum.org; inactivity-leak rate in the simulation is a labelled simplification.
+- Terms marked provisional in `references/terminology.md` need approval.
+- English files untouched until Croatian review.
 
-These are planning allocations, not evidence of a completed lecture. Add slide-level timing only when authored.
+## Changelog
 
-## Next authoring tasks
-
-- [ ] Research and verify primary sources; record access/version and supported claims.
-- [ ] Develop the complete Croatian script and original explanatory diagrams.
-- [ ] Derive 30–40 substantive slides with notes and timing.
-- [ ] Review assumptions, guarantees, failure cases and continuity.
-- [ ] Build HTML/PDF and inspect both; headless browser only.
-- [ ] Lecturer reviews Croatian; translate and review English afterward.
+- 2026-12-09 (v1.0): prvi cjeloviti hrvatski nacrt (poglavlje, 39 slajdova, timing.json, 22 dijagrama, tri simulacije).

@@ -3,49 +3,409 @@ title: "Ethereum i programabilni blockchain"
 lang: hr
 ---
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Nacrt za nastavnikov pregled.** Predavanje traje 110 minuta s raspravom, zadacima, četiri simulacije i ponavljanjem. Engleski prijevod slijedi nakon pregleda hrvatske verzije.
 
-## Ishodi učenja
+## Vodič kroz predavanje
 
-- Usporediti račune i UTXO
-- Pratiti promjenu stanja kroz izvršavanje
-- Objasniti svrhu gasa i događaja
+Predavanje 04 pokazalo je kako otvorena mreža bira jednu povijest transakcija: stanje su neiskorišteni izlazi, blok dodaje onaj tko pronađe dokaz rada, a čvorovi prihvaćaju granu s najvećim kumulativnim radom. Transakcija u Bitcoinu premješta vrijednost između izlaza; uvjet trošenja izlaza zapisan je u kratkoj skripti, najčešće „potpis vlasnika”. Ovo predavanje polazi od pitanja kojim je 04 završilo: što se mijenja kada transakcija ne premješta samo vrijednost, nego izvršava program?
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Primjer ostaje isti kao od predavanja 01: budžet od 100 jedinica i dvije isplate, 80 na X i 60 na Y. Pravilo „isplata ne smije premašiti saldo” sada više ne provjerava organizacija ni rudar, nego program koji je dio zajedničkog stanja. Pratimo redom: kako Ethereum bilježi stanje (računi umjesto izlaza), kako transakcija pokreće program u Ethereumovu virtualnom stroju (EVM), zašto se svaki korak izvršavanja plaća gasom, i što se događa kada izvršavanje uspije, a što kada se prekine. Na kraju razdvajamo izvršavanje od konsenzusa: tko bira redoslijed transakcija tema je predavanja 06.
 
-## Problem i predznanje
+## Gdje smo stali
 
-Što se mijenja kada transakcija izvršava program?
+Bitcoin rješava dvostruko trošenje tako da stanje prikaže kao skup neiskorištenih izlaza (UTXO), a sukob dviju transakcija kao pokušaj trošenja istog izlaza. Blok dodaje onaj tko pronađe dokaz rada, a čvorovi prihvaćaju granu s najviše uloženog rada. Svaki izlaz zaključan je skriptom: izlaz troši onaj tko ispuni uvjet skripte, u pravilu potpisom vlasnika.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+![Četiri zaključka predavanja 04](assets/recap-bitcoin.hr.pdf){width=90% fig-alt="UTXO: stanje su neiskorišteni izlazi. Dokaz rada: blok dodaje onaj tko pronađe sažetak ispod cilja. Najveći rad: čvorovi prihvaćaju granu s najviše rada. Skripta: izlaz troši onaj tko ispuni uvjet, npr. potpis vlasnika"}
 
-## Pojmovi i pretpostavke
+**Nastavni rad (1–3 min):** Pitajte studente koje je pravilo budžeta iz predavanja 01 Bitcoin provodio, a koje nije. Provodio je „izlaz se troši samo jednom”; nije provodio „isplata zahtijeva odobrenje” ni „ukupno isplaćeno ne smije premašiti godišnji plan”.
 
-From Bitcoin to Ethereum; account model vs UTXO; EVM; world state; transactions; gas; smart contracts; blocks; events; Ethereum execution model
+## Pitanje predavanja
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Što se mijenja kada transakcija izvršava program? Odgovor Ethereuma ima tri dijela. Prvo, stanje se više ne opisuje izlazima nego računima, a račun može sadržavati kod i trajnu pohranu. Drugo, transakcija koja poziva ugovor pokreće njegov kod, a svaki čvor izvršava isti kod nad istim stanjem i mora dobiti isti rezultat. Treće, izvršavanje se mjeri i plaća gasom, pa ga se može ograničiti i prekinuti; prekinuto izvršavanje poništava promjene stanja, ali naknada se ipak plaća.
 
-## Primjer i tijek stanja
+**Nastavni rad (3–4 min):** Napišite pitanje na ploču; na kraju predavanja studenti odgovaraju u tri rečenice.
 
-Poziv jednostavnog ugovora mijenja stanje; usporediti uspjeh i prekinuto izvršavanje.
+## Ishodi i predznanje
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Nakon predavanja moći ćete:
 
-## Ispad i poboljšani dizajn
+1. **usporediti** model računa i UTXO model na istoj isplati (analiza);
+2. **pratiti** promjenu svjetskog stanja kroz izvršavanje transakcije (primjena);
+3. **izračunati** utrošeni gas i naknadu transakcije (primjena);
+4. **objasniti** razliku između uspješnog i prekinutog izvršavanja (razumijevanje);
+5. **razlikovati** izvršavanje od konsenzusa i objasniti ulogu događaja (razumijevanje).
 
+Predznanje: predavanje 03 (sažetak, potpis, Merkleovo stablo, napad ponavljanjem) i predavanje 04 (UTXO, transakcija, blok, naknada, dvostruko trošenje).
 
+**Nastavni rad (4–6 min):** Najavite 110 minuta, četiri simulacije i dvije vježbe. Solidity se ne uči danas: program ugovora pišemo u pseudokodu i u instrukcijama EVM-a, a sintaksa jezika tema je predavanja 07.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Što Bitcoinova skripta ne može
 
-## Rasprava i provjera razumijevanja
+Skripta Bitcoina namjerno je ograničen jezik. Ethereumov bijeli papir navodi četiri ograničenja ([Buterin, 2014, „Scripting”](https://ethereum.org/whitepaper/)):
 
+1. **nema petlji** (*lack of Turing-completeness*): skripta ne može ponavljati korake;
+2. **slijepa je za iznos** (*value-blindness*): ne može propisati koliki se dio izlaza smije podići;
+3. **nema stanja** (*lack of state*): izlaz je potrošen ili nepotrošen, pa nema višekoračnih dogovora;
+4. **slijepa je za blockchain** (*blockchain-blindness*): ne vidi podatke bloka kao što su vrijeme, nonce ili sažetak prethodnog bloka.
 
+![Četiri ograničenja Bitcoinove skripte](assets/script-limits.hr.pdf){width=90% fig-alt="Bez petlji: skripta ne može ponavljati korake. Slijepa za iznos: ne može propisati koliko se smije podići. Bez stanja: izlaz je potrošen ili nije. Slijepa za blok: ne vidi vrijeme, nonce ni prethodni sažetak"}
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Ograničenja nisu propust: jezik bez petlji uvijek završava, pa je provjera transakcije uvijek kratka. Bijeli papir to kaže izravno: petlje su izostavljene da bi se izbjegle beskonačne petlje pri provjeri transakcija. Ethereum odabire drukčiji kompromis: dopušta proizvoljan program, a trajanje izvršavanja ograničava gasom.
 
-## Sažetak i literatura
+**Nastavni rad (6–9 min):** Pitajte koje od četiriju ograničenja onemogućuje pravilo „ukupno isplaćeno ne smije premašiti 100”. Ponajprije „nema stanja”: pravilo mora pamtiti koliko je već isplaćeno.
 
+## Pravilo budžeta kao program
 
+Pravilo iz predavanja 01 zapisujemo kao program ugovora. Ugovor *Budžet* pamti saldo i iznose koje je primio svaki primatelj, a funkcija `isplati` provjerava pravilo prije svake promjene:
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+```text
+ugovor Budžet
+  pohrana: saldo = 100, primljeno[adresa] = 0
 
+  funkcija isplati(primatelj, iznos):
+    zahtijevaj iznos <= saldo         -- inače poništi cijelo izvršavanje
+    saldo = saldo − iznos
+    primljeno[primatelj] = primljeno[primatelj] + iznos
+    emitiraj događaj Isplata(primatelj, iznos)
+```
+
+Pravilo više ne provodi nijedna organizacija ni upravitelj: provodi ga svaki čvor koji izvršava transakciju. To je smisao izraza **zajednička pravila bez upravitelja**. Tko smije pozvati `isplati` ovdje namjerno nije ograničeno; kontrolu pristupa uvodimo u predavanju 08.
+
+**Nastavni rad (9–12 min):** Pitajte što se mora pamtiti između dvaju poziva. Saldo i iznosi po primatelju; to je pohrana ugovora.
+
+## Blockchain kao stroj stanja
+
+Bijeli papir opisuje i Bitcoin i Ethereum kao stroj stanja: postoji stanje $S$ i funkcija prijelaza stanja koja iz stanja i transakcije daje novo stanje ili grešku ([Buterin, 2014](https://ethereum.org/whitepaper/)):
+
+$$\mathrm{APPLY}(S, \mathrm{tx}) \rightarrow S' \text{ ili GREŠKA}$$
+
+U Bitcoinu je $S$ skup neiskorištenih izlaza, a APPLY provjerava potpise i troši izlaze. U Ethereumu je $S$ svjetsko stanje, a APPLY uključuje i izvršavanje koda ugovora. Blok je niz transakcija; novo stanje nakon bloka dobiva se primjenom APPLY redom na svaku transakciju.
+
+**Definicija 5.1 — Funkcija prijelaza stanja** (*state transition function*): pravilo koje svaki čvor primjenjuje na stanje i transakciju; daje novo stanje ili odbacuje transakciju kao nevaljanu.
+
+![Prijelaz stanja: iz $S_{7}$ transakcijom $\mathrm{tx}_{1}$ u $S_{8}$](assets/state-machine.hr.pdf){width=90% fig-alt="S7 (saldo 100) – APPLY(S, tx) s transakcijom tx1 – S8 (saldo 20, primljeno X 80). Nevaljana transakcija daje grešku i stanje ostaje S7"}
+
+**Nastavni rad (12–15 min):** Povežite s predavanjem 01: replike koje primijene iste transakcije istim redom dolaze u isto stanje. Pitajte koji je od dva dijela teži u otvorenoj mreži, isti redoslijed ili ista funkcija. Redoslijed; funkciju propisuje protokol, a redoslijed bira konsenzus.
+
+## Dvije vrste računa
+
+**Definicija 5.2 — Račun** (*account*): zapis u svjetskom stanju s četiri polja: nonce, saldo (u etheru, ETH), sažetak koda i korijen pohrane ([ethereum.org, Accounts](https://ethereum.org/developers/docs/accounts/)).
+
+Ethereum ima dvije vrste računa:
+
+- **vanjski račun** (*externally owned account*, EOA) upravlja se privatnim ključem; nema koda, a nonce broji poslane transakcije;
+- **ugovorni račun** (*contract account*) upravlja se svojim kodom; ima pohranu, a nonce broji ugovore koje je stvorio (počinje od 1, EIP-161).
+
+Samo vanjski račun može započeti transakciju. Ugovor ne djeluje sam od sebe: izvršava se samo kada ga pozove transakcija ili drugi ugovor.
+
+![Vanjski račun i ugovorni račun](assets/accounts.hr.pdf){width=90% fig-alt="Vanjski račun A: nonce 3, saldo 1,2 ETH, nema koda ni pohrane, upravlja njime privatni ključ. Ugovorni račun Budžet: nonce 1, saldo 0, sažetak koda, pohrana saldo 100, upravlja njime njegov kod"}
+
+**Nastavni rad (15–18 min):** Od 2025. (EIP-7702) vanjski račun može delegirati izvršavanje kodu ugovora; to ne mijenja osnovnu podjelu i ovdje se ne obrađuje. Pitajte može li ugovor *Budžet* sam isplatiti iznos u ponoć. Ne: netko mora poslati transakciju.
+
+## Svjetsko stanje
+
+**Definicija 5.3 — Svjetsko stanje** (*world state*): preslikavanje adresa (160 bita) u stanja računa ([Wood, Yellow Paper, §4.1](https://ethereum.github.io/yellowpaper/paper.pdf)).
+
+Svjetsko stanje pohranjeno je u izmijenjenom Merkle Patricia stablu. Korijen tog stabla (*stateRoot*) zapisan je u zaglavlju svakog bloka. Kao u predavanju 03, korijen obvezuje cijelo stanje: promjena jednog salda mijenja korijen, a dokaz pripadnosti pokazuje vrijednost jednog računa bez preuzimanja cijelog stanja.
+
+![Svjetsko stanje: adrese, računi i korijen stanja](assets/world-state.hr.pdf){width=90% fig-alt="Adrese 0xA1… (A), 0xB7… (B) i 0x5F… (Budžet) preslikavaju se u stanja računa. Korijen stanja zapisan je u zaglavlju bloka"}
+
+**Nastavni rad (18–21 min):** Pitajte zašto korijen stanja mora biti u zaglavlju. Čvor koji izvrši blok uspoređuje svoj korijen s onim u zaglavlju; razlika znači da blok nije valjan ili da čvor izvršava pogrešno.
+
+## Računi i UTXO
+
+Ista isplata u dvama modelima: F plaća 80 na X.
+
+![Ista isplata u UTXO modelu i u modelu računa](assets/utxo-vs-accounts.hr.pdf){width=90% fig-alt="Bitcoin: u1 (100, F) troši se, nastaju u2 (80, X) i u3 (19, F). Ethereum: saldo F 100 → 20, X 0 → 80, nonce F 0 → 1"}
+
+| | UTXO (Bitcoin) | Računi (Ethereum) |
+|---|---|---|
+| stanje | skup izlaza | saldo, nonce, kod i pohrana po adresi |
+| saldo | zbroj izlaza vlasnika (računa ga novčanik) | polje računa |
+| transakcija | troši cijele izlaze, stvara nove (kusur) | mijenja polja računa na mjestu |
+| neovisne transakcije | troše različite izlaze, pa se lako provjeravaju usporedno | dijele stanje računa ili ugovora, pa se izvršavaju redom |
+
+Model računa jednostavniji je za programe: ugovor ima jedno mjesto na kojem pamti saldo. Cijena je ta što se sukobi ne vide iz samih transakcija, nego tek iz redoslijeda kojim se izvršavaju.
+
+**Nastavni rad (21–24 min):** Pitajte kako bi se u modelu računa izvelo dvostruko trošenje istog salda. Dvije transakcije s istog računa, svaka valjana sama za sebe; drugu sprječava saldo nakon prve, ali i nonce.
+
+## Nonce: zašto brojač
+
+U predavanju 03 vidjeli smo napad ponavljanjem: potpisana poruka ostaje valjana i kad je netko pošalje ponovno. U UTXO modelu ponavljanje nije moguće jer se izlaz troši samo jednom. U modelu računa saldo bi nakon prve transakcije mogao biti dovoljan za još jednu istu, pa ista potpisana transakcija ne smije proći dvaput.
+
+Zato vanjski račun ima **nonce**: transakcija je valjana samo ako je njezin nonce jednak trenutnom nonceu pošiljatelja, a izvršavanje počinje nepovratnim povećanjem nonce za jedan ([Yellow Paper, §6](https://ethereum.github.io/yellowpaper/paper.pdf)). Nonce ujedno određuje redoslijed transakcija istog pošiljatelja.
+
+![Nonce sprječava ponavljanje iste transakcije](assets/nonce-replay.hr.pdf){width=90% fig-alt="1: A potpiše tx1 s nonceom 0; izvršena, nonce A 0 → 1. 2: netko ponovno pošalje istu tx1; odbijena, nonce 0 ≠ 1. 3: A potpiše novu s nonceom 1; izvršena, nonce 1 → 2"}
+
+**Nastavni rad (24–26 min):** Pitajte što se dogodi s transakcijom s nonceom 5 ako račun ima nonce 3. Ne može ući u blok dok se ne izvrše transakcije s nonceom 3 i 4.
+
+## Simulacija: svjetsko stanje i nonce
+
+Simulacija (samo HTML slajdovi) prikazuje tri računa: vanjske račune A i B te ugovor *Budžet*. Student bira pošiljatelja, primatelja, vrijednost i nonce. Simulacija primjenjuje pravila APPLY: nonce mora odgovarati stanju, a saldo mora pokriti vrijednost i naknadu od 21 000 gasa po 10 gwei. Nakon svake promjene prikazuje se sažetak cijelog stanja; u simulaciji je to SHA-256, a Ethereum koristi Merkle Patricia stablo i Keccak-256.
+
+**Nastavni rad (26–31 min):** Redoslijed: A šalje 0,1 ETH računu B (nonce 0) i sažetak stanja se mijenja. „Ponovi zadnju”: transakcija je odbijena jer nonce 0 više ne odgovara. Zatim nonce 3: odbijena, jer prethodne nisu izvršene. Na kraju 2 ETH: odbijena zbog salda. Pitajte koja se pravila provjeravaju prije izvršavanja, a koja tijekom njega.
+
+## Transakcija
+
+**Definicija 5.4 — Transakcija** (*transaction*): potpisana poruka vanjskog računa koja mijenja svjetsko stanje. Transakcija tipa 2 (EIP-1559) sadrži: nonce, primatelja (`to`), vrijednost u etheru (`value`), podatke (`data`), ograničenje gasa, najvišu naknadu po jedinici gasa, naknadu za prioritet i potpis ([ethereum.org, Transactions](https://ethereum.org/developers/docs/transactions/)).
+
+Pošiljatelj nije zasebno polje: izvodi se iz potpisa, oporavkom javnog ključa ([Yellow Paper, Dodatak F](https://ethereum.github.io/yellowpaper/paper.pdf)). Nitko zato ne može poslati transakciju u tuđe ime bez privatnog ključa.
+
+![Polja transakcije $\mathrm{tx}_{1}$](assets/tx-anatomy.hr.pdf){width=90% fig-alt="Transakcija tx1: nonce 0, to Budžet, value 0 ETH, data isplati(X, 80), ograničenje gasa 60 000, najviša naknada 20 gwei po gasu, prioritet 1 gwei. Potpis privatnim ključem A; pošiljatelj A izvodi se iz potpisa"}
+
+Jedinice: 1 ETH = $10^{9}$ gwei = $10^{18}$ wei. Naknade se obično izražavaju u gwei po jedinici gasa.
+
+**Nastavni rad (31–34 min):** Pitajte zašto je `value` 0 u pozivu `isplati`. Budžet vodi jedinice u svojoj pohrani; ether se ne prenosi, transakcija samo traži izvršavanje funkcije.
+
+## Tri vrste transakcija
+
+![Prijenos, poziv ugovora i stvaranje ugovora](assets/tx-kinds.hr.pdf){width=90% fig-alt="Prijenos: to je račun, data prazno. Poziv ugovora: to je ugovor, data su funkcija i argumenti. Stvaranje ugovora: to je prazno, data je kod ugovora"}
+
+- **prijenos**: `to` je račun, a `data` je prazno; mijenjaju se salda i nonce;
+- **poziv ugovora**: `to` je ugovor, a `data` navodi funkciju i argumente; izvršava se kod ugovora;
+- **stvaranje ugovora**: `to` je prazno, a `data` sadrži kod; nakon izvršavanja konstruktora konačni kod ugovora pohranjuje se na novoj adresi ([Solidity, Creating Contracts](https://docs.soliditylang.org/en/latest/contracts.html)).
+
+**Nastavni rad (34–36 min):** Ugovor *Budžet* nastao je transakcijom treće vrste. Pitajte može li se kod ugovora poslije promijeniti. Kod na adresi se ne mijenja; obrasci nadogradnje tema su predavanja 08.
+
+## Ethereumov virtualni stroj
+
+**Definicija 5.5 — Ethereumov virtualni stroj** (*Ethereum Virtual Machine*, EVM): stogovni stroj koji izvršava kod ugovora. Radi s riječima od 256 bita, stog ima najviše 1024 riječi, memorija se briše nakon poziva, a pohrana je trajna i zasebna za svaki ugovor ([ethereum.org, EVM](https://ethereum.org/developers/docs/evm/); [Yellow Paper, §9](https://ethereum.github.io/yellowpaper/paper.pdf)).
+
+![EVM: ulazi, stog, memorija, pohrana i izlazi](assets/evm.hr.pdf){width=90% fig-alt="Ulazi: kod ugovora, podaci poziva, pozivatelj i vrijednost. EVM: stog (do 1024 riječi od 256 bita), memorija (privremena), pohrana (trajna), brojač gasa. Izlazi: nova pohrana, događaji, status 1 ili 0"}
+
+Instrukcije uzimaju operande s vrha stoga i vraćaju rezultat na stog. Za pohranu postoje dvije instrukcije: `SLOAD` čita, a `SSTORE` piše jednu riječ pohrane.
+
+**Nastavni rad (36–39 min):** Postoji i privremena pohrana koja traje do kraja transakcije (TSTORE/TLOAD); ovdje je ne koristimo. Pitajte zašto memorija ne bi mogla zamijeniti pohranu u ugovoru *Budžet*. Briše se nakon poziva, a saldo mora preživjeti do sljedeće transakcije.
+
+## Isti ulaz, isto stanje
+
+Svaki čvor izvršava transakcije bloka i provjerava da novo stanje odgovara korijenu u zaglavlju ([ethereum.org, Blocks](https://ethereum.org/developers/docs/blocks/)). Da bi se čvorovi složili, EVM mora biti **deterministički**: isto stanje i isti niz transakcija uvijek daju isti rezultat.
+
+![Tri čvora iz istog stanja i istog bloka dobivaju isti korijen](assets/determinism.hr.pdf){width=90% fig-alt="Stanje S7 i blok [tx1, tx2]; čvorovi 1, 2 i 3 izvršavaju EVM i dobivaju isti korijen stanja"}
+
+Zato EVM nema pristup mreži, satu računala ni pravom generatoru slučajnih brojeva. Ugovor koji treba tečaj valute ili rezultat utakmice ne može ga sam dohvatiti; podatak mora unijeti transakcija, a pitanje kome vjerovati da je podatak točan tema je predavanja 08 (vanjski izvori podataka, *oracles*).
+
+**Nastavni rad (39–41 min):** Pitajte što bi se dogodilo kad bi ugovor smio pročitati sat računala. Čvorovi bi izvršili isti kod u različitim trenucima i dobili različita stanja.
+
+## Funkcija `isplati` u instrukcijama
+
+Pseudokod funkcije `isplati` preveden je u 36 instrukcija EVM-a. Pojednostavljujemo dvije stvari: izostavljen je odabir funkcije, a ključ zapisa `primljeno[primatelj]` je sama adresa (Solidity bi ga izračunao sažetkom). Cijene instrukcija su stvarne.
+
+```text
+PUSH1 0x24, CALLDATALOAD     iznos iz podataka poziva
+PUSH1 0x00, SLOAD            saldo iz pohrane (hladni pristup: 2100)
+DUP1, DUP3, GT               iznos > saldo?
+PUSH1 odbij, JUMPI           ako da: skok na odbij
+SUB, PUSH1 0x00, SSTORE      saldo = saldo − iznos (2900)
+… primljeno[primatelj] += iznos (SLOAD 2100, SSTORE 20 000)
+… MSTORE, LOG2               događaj Isplata (1381)
+STOP
+odbij: JUMPDEST, PUSH1 0, PUSH1 0, REVERT
+```
+
+**Nastavni rad (41–44 min):** Pokažite da provjera dolazi prije svakog zapisa. Pitajte što bi bilo kad bi zapis salda bio prije provjere. Izvršavanje se svejedno poništava, pa bi rezultat bio isti, ali bi se platio skupi zapis.
+
+## Simulacija: EVM korak po korak
+
+Simulacija izvršava gornji program instrukciju po instrukciju i prikazuje stog, pohranu ugovora, memoriju, događaje i potrošnju gasa. Student bira saldo prije poziva (100 ili 20), argumente poziva i ograničenje gasa (60 000, 40 000 ili 30 000).
+
+Izračunate vrijednosti: osnovni trošak je 21 000 + 572 za 68 bajtova podataka poziva (16 gasa po bajtu različitom od nule, 4 po nultom bajtu) = 21 572. Uspješan poziv `isplati(X, 80)` uz saldo 100 troši 50 141 gas. Isti poziv uz saldo 20 izvršava REVERT i troši 23 710. Uz ograničenje 40 000 izvršavanje stane kod drugog `SSTORE`, kojemu treba 20 000, a preostalo je 11 270.
+
+**Nastavni rad (44–50 min):** Redoslijed: saldo 100, `isplati(X, 80)`, deset koraka „Korak” do `JUMPI` (pokažite stog), zatim „Izvrši do kraja”. Promijenite saldo na 20: skok na `odbij`, REVERT. Vratite saldo 100 i ograničenje 40 000: nestanak gasa. Pitajte zašto drugi `SLOAD` košta 2100, a ne 100. Prvi pristup ključu u transakciji je hladni pristup (EIP-2929).
+
+## Program koji ne staje
+
+Program s petljom može se izvršavati beskonačno. U zajedničkom sustavu to nije samo greška jednog programa: svaki čvor izvršava istu transakciju, pa bi jedna beskonačna petlja zaustavila sve čvorove. Unaprijed se ne može općenito odrediti hoće li proizvoljan program stati (problem zaustavljanja), pa se ograničava sam rad: svaka instrukcija troši gas, a izvršavanje staje kada gas nestane. Bijeli papir to navodi kao razlog uvođenja gasa: sprječavanje slučajnih ili zlonamjernih beskonačnih petlji i drugog rasipanja računanja ([Buterin, 2014, „Messages and Transactions”](https://ethereum.org/whitepaper/)).
+
+![Bez ograničenja i s gasom](assets/gas-loop.hr.pdf){width=90% fig-alt="Bez ograničenja: dok (istina) – svaki čvor izvršava isti beskonačni program. S gasom: 60 000, 41 200, 12 900, 0; svaka instrukcija troši gas, kad ga nestane izvršavanje staje"}
+
+**Nastavni rad (50–52 min):** Povežite s predavanjem 04: tamo je skup bio dokaz rada pri stvaranju bloka, a ovdje je skupo izvršavanje u bloku. Pitajte tko određuje koliko gasa transakcija smije potrošiti. Pošiljatelj, ograničenjem gasa u transakciji.
+
+## Gas
+
+**Definicija 5.6 — Gas**: jedinica računskog rada u EVM-u. Svaka instrukcija ima propisanu cijenu u gasu. Pošiljatelj navodi **ograničenje gasa** (*gas limit*) i cijenu jedinice gasa; naknada transakcije je utrošeni gas pomnožen cijenom jedinice.
+
+Gas nije valuta: plaća se u etheru. Odvojena jedinica postoji da bi cijena instrukcije ostala stalna, a cijena jedinice gasa mijenjala se s potražnjom za prostorom u bloku. Neiskorišteni gas se ne plaća.
+
+**Nastavni rad (52–55 min):** Pitajte zašto bi pošiljatelj postavio ograničenje veće od očekivane potrošnje. Potrošnja ovisi o stanju u trenutku izvršavanja, koje pošiljatelj ne zna unaprijed; preniska granica znači nestanak gasa.
+
+## Cijene operacija
+
+Cijene prema važećim pravilima (EIP-2929 za hladni i topli pristup, EIP-2200 za `SSTORE`; *execution-specs*, `vm/gas.py`):
+
+![Cijene odabranih operacija u gasu](assets/gas-costs.hr.pdf){width=90% fig-alt="ADD 3, JUMPI 10, SLOAD topli 100, LOG2 s 32 B 1381, SLOAD hladni 2100, SSTORE promjena 2900, SSTORE novi zapis 20 000, osnovni trošak transakcije 21 000"}
+
+Zapis u pohranu najskuplja je operacija jer ga svaki čvor mora trajno čuvati. Aritmetika je jeftina jer se izvrši i zaboravi. Utrošak transakcije $\mathrm{tx}_{1}$:
+
+![Sastav 50 141 gasa transakcije $\mathrm{tx}_{1}$](assets/gas-breakdown.hr.pdf){width=90% fig-alt="Osnovni trošak 21 000, podaci poziva 572, dva čitanja 4200, promjena salda 2900, novi zapis primljeno[X] 20 000, događaj 1381, ostale instrukcije 88; ukupno 50 141"}
+
+Cijene se mijenjaju nadogradnjama protokola; vrijednosti ovdje vrijede za pravila od nadogradnje Berlin (2021). Specifikacija sljedećih nadogradnji u razvoju predlaže drukčije cijene osnovnog troška i pristupa računima.
+
+**Nastavni rad (55–58 min):** Pitajte koji je dio $\mathrm{tx}_{1}$ najskuplji osim osnovnog troška. Novi zapis `primljeno[X]`: prva isplata nekom primatelju stvara novu riječ u pohrani svakog čvora.
+
+## Naknada: osnovna i za prioritet
+
+Od 2021. (EIP-1559) cijena jedinice gasa ima dva dijela ([EIP-1559](https://eips.ethereum.org/EIPS/eip-1559)):
+
+- **osnovna naknada** (*base fee*) jednaka je za sve transakcije u bloku i **spaljuje se**, odnosno nitko je ne dobiva;
+- **naknada za prioritet** (*priority fee*) ide predlagatelju bloka i potiče ga da uključi transakciju.
+
+Pošiljatelj navodi najvišu ukupnu naknadu i najvišu naknadu za prioritet; plaća osnovnu naknadu i prioritet, ali ne više od najviše ukupne. Za $\mathrm{tx}_{1}$: $50\,141 \times (10 + 1)$ gwei $= 551\,551$ gwei $\approx 0{,}00055$ ETH.
+
+![Kamo ide naknada transakcije $\mathrm{tx}_{1}$](assets/fee-split.hr.pdf){width=90% fig-alt="tx1 plaća 50 141 gasa × 11 gwei = 551 551 gwei. Osnovna naknada 10 gwei: 501 410 gwei se spaljuje. Prioritet 1 gwei: 50 141 gwei predlagatelju bloka. Neiskorišteni gas se ne plaća"}
+
+Osnovna naknada mijenja se od bloka do bloka. Cilj je polovica ograničenja gasa bloka: ako je prethodni blok bio iznad cilja, osnovna naknada raste, a ako je bio ispod, pada, najviše za 12,5 % po bloku.
+
+**Nastavni rad (58–61 min):** Ograničenje gasa bloka validatori postupno mijenjaju; ne navodimo današnju vrijednost. Tko je predlagatelj bloka, objašnjava predavanje 06. Pitajte zašto se osnovna naknada spaljuje umjesto da je dobije predlagatelj. Predlagatelj bi inače mogao puniti vlastite blokove lažnim transakcijama da podigne naknadu, a ništa ne bi platio.
+
+## Simulacija: osnovna naknada
+
+Simulacija prikazuje osnovnu naknadu kroz uzastopne blokove. Student zadaje iskorištenost bloka; simulacija računa novu osnovnu naknadu kao $b' = b \cdot (1 + \tfrac{1}{8} \cdot \tfrac{\text{iskorišteno} - \text{cilj}}{\text{cilj}})$ i zbraja spaljeni iznos.
+
+**Nastavni rad (61–65 min):** Pokrenite 10 blokova uz 100 % iskorištenosti: naknada raste oko 12,5 % po bloku (nakon 10 blokova više od tri puta). Zatim 0 %: pada istom brzinom. Pitajte što se događa uz stalnih 50 %: ništa. Pitajte zašto je promjena ograničena po bloku: novčanici mogu predvidjeti naknadu za sljedećih nekoliko blokova.
+
+## Vježba: gas i naknada
+
+1. Prijenos troši 21 000 gasa uz osnovnu naknadu 10 gwei i prioritet 2 gwei. Kolika je naknada? $21\,000 \times 12 = 252\,000$ gwei $= 0{,}000252$ ETH; spaljuje se 210 000 gwei.
+2. $\mathrm{tx}_{2}$ s ograničenjem 60 000 izvrši REVERT nakon 23 710 gasa, uz 11 gwei. Koliko se plaća? $23\,710 \times 11 = 260\,810$ gwei; 36 290 gasa se ne plaća.
+3. $\mathrm{tx}_{1}$ s ograničenjem 40 000 ostane bez gasa. Koliko se plaća i što se mijenja? $40\,000 \times 11 = 440\,000$ gwei; stanje ugovora ostaje nepromijenjeno.
+4. Osnovna naknada je 10 gwei, a blok je potpuno pun. Kolika je u sljedećem bloku? 11,25 gwei.
+
+**Nastavni rad (65–68 min):** Tri minute u parovima.
+
+## Dvije isplate u istom bloku
+
+Sada se vraća sukob iz predavanja 01. Organizacija A poziva `isplati(X, 80)` transakcijom $\mathrm{tx}_{1}$, a organizacija B poziva `isplati(Y, 60)` transakcijom $\mathrm{tx}_{2}$. Obje su valjane transakcije: svaka ima ispravan potpis i nonce svog pošiljatelja. Za razliku od Bitcoina, ne troše isti izlaz; sukob postoji tek u pohrani ugovora. Koja će isplata uspjeti, ovisi o redoslijedu u bloku, a redoslijed bira predlagatelj bloka.
+
+![Dvije transakcije na čekanju i njihov redoslijed u bloku 8](assets/two-payouts.hr.pdf){width=90% fig-alt="Na čekanju: tx1 (A, isplati X 80) i tx2 (B, isplati Y 60). U bloku 8 prvo tx1, zatim tx2; redoslijed bira predlagatelj bloka"}
+
+**Nastavni rad (68–70 min):** Pitajte studente da prije sljedećih slajdova predvide stanje nakon bloka.
+
+## Uspjeh: $\mathrm{tx}_{1}$
+
+Transakcija $\mathrm{tx}_{1}$ izvršava se nad saldom 100. Provjera $80 \leq 100$ prolazi, saldo postaje 20, `primljeno[X]` postaje 80, a ugovor emitira događaj `Isplata(X, 80)`. Izvješće ima status 1; utrošeno je 50 141 gasa, a nonce računa A raste s 0 na 1.
+
+![Izvršavanje $\mathrm{tx}_{1}$](assets/trace-success.hr.pdf){width=90% fig-alt="Pohrana prije: saldo 100, primljeno X 0, Y 0. tx1 isplati(X, 80): 80 ≤ 100, provjera prolazi. Poslije: saldo 20, primljeno X 80. Status 1, 50 141 gasa, nonce A 0 → 1; događaj Isplata(X, 80)"}
+
+**Nastavni rad (70–73 min):** Pitajte što bi se promijenilo da je u ugovor poslan i ether. Saldo ugovornog računa; pohrana je odvojena od salda u etheru.
+
+## Prekid: $\mathrm{tx}_{2}$
+
+Transakcija $\mathrm{tx}_{2}$ izvršava se nad saldom 20. Provjera $60 \leq 20$ ne prolazi i program izvršava `REVERT`. REVERT (EIP-140, od nadogradnje Byzantium 2017.) zaustavlja izvršavanje i poništava sve promjene stanja koje je transakcija napravila, ali ne troši sav preostali gas ([EIP-140](https://eips.ethereum.org/EIPS/eip-140)).
+
+![Izvršavanje $\mathrm{tx}_{2}$](assets/trace-revert.hr.pdf){width=90% fig-alt="Pohrana prije: saldo 20, primljeno X 80, Y 0. tx2 isplati(Y, 60): 60 > 20, REVERT. Poslije: nepromijenjeno. Status 0, 23 710 gasa, nonce B 0 → 1; nema događaja"}
+
+Važno je što ostaje: $\mathrm{tx}_{2}$ je uključena u blok, izvješće ima status 0 ([EIP-658](https://eips.ethereum.org/EIPS/eip-658)), nonce računa B je povećan, a B plaća 23 710 gasa. Povećanje nonce i plaćanje početnog troška nepovratni su koraci koji prethode izvršavanju ([Yellow Paper, §6](https://ethereum.github.io/yellowpaper/paper.pdf)); naknada se plaća bez obzira na uspjeh ([ethereum.org, Gas](https://ethereum.org/developers/docs/gas/)).
+
+**Definicija 5.7 — Poništavanje izvršavanja** (*revert*): prekid izvršavanja nakon kojega svjetsko stanje izgleda kao da kod nije ni pokrenut, osim povećanog nonce pošiljatelja i plaćene naknade za utrošeni gas.
+
+**Nastavni rad (73–76 min):** Pitajte zašto se naknada plaća i kad je sve poništeno. Čvorovi su izvršili rad; da je neuspjeh besplatan, napadač bi mogao slati transakcije koje namjerno propadaju i besplatno opterećivati mrežu.
+
+## Nestanak gasa
+
+Ako A pošalje $\mathrm{tx}_{1}$ s ograničenjem od samo 40 000 gasa, izvršavanje teče normalno do drugog `SSTORE`. Tada je utrošeno 28 730, preostalo 11 270, a novi zapis traži 20 000. Izvršavanje se prekida iznimkom: promjene se poništavaju kao kod REVERT, ali se troši **sav** gas do ograničenja (EIP-140 tu razliku navodi kao razlog uvođenja REVERT).
+
+![$\mathrm{tx}_{1}$ s ograničenjem 40 000 gasa](assets/trace-oog.hr.pdf){width=90% fig-alt="Traka do 40 000: osnovni trošak do 21 572, provjera i zapis salda, čitanje do 28 730; ostaje 11 270, SSTORE traži 20 000. Pohrana se vraća (saldo opet 100); plaća se svih 40 000 gasa"}
+
+**Nastavni rad (76–78 min):** Pitajte je li zapis salda 20, napravljen prije nestanka gasa, ostao. Nije: atomarnost vrijedi za cijelu transakciju.
+
+## Simulacija: blok s dvije isplate
+
+Simulacija izvršava blok s $\mathrm{tx}_{1}$ i $\mathrm{tx}_{2}$ istim EVM programom kao simulacija korak po korak. Student bira redoslijed i ograničenje gasa za $\mathrm{tx}_{1}$; za svaku transakciju prikazuje se izvješće (status, utrošeni i kumulativni gas, naknada, događaj, nonce) te stanje nakon bloka, spaljeni iznos i iznos za predlagatelja.
+
+**Nastavni rad (78–83 min):** Redoslijed $\mathrm{tx}_{1}, \mathrm{tx}_{2}$: uspijeva $\mathrm{tx}_{1}$, saldo 20. Zamijenite redoslijed: uspijeva $\mathrm{tx}_{2}$, saldo 40, a $\mathrm{tx}_{1}$ propada. Zatim ograničenje 40 000 za $\mathrm{tx}_{1}$ uz prvi redoslijed: $\mathrm{tx}_{1}$ ostaje bez gasa, pa $\mathrm{tx}_{2}$ uspijeva iako je druga. Pitajte tko je odlučio koja isplata vrijedi. Pravilo je provjerio kod, a ishod je odredio redoslijed.
+
+## Usporedba s Bitcoinom
+
+| | Bitcoin (04) | Ethereum (05) |
+|---|---|---|
+| stanje | skup neiskorištenih izlaza | računi: nonce, saldo, kod, pohrana |
+| pravila trošenja | skripta zaključava izlaz | proizvoljan kod ugovora, ograničen gasom |
+| zaštita od ponavljanja | izlaz se troši samo jednom | nonce pošiljatelja |
+| sukob dviju isplata | obje troše isti izlaz; druga je nevaljana i ne ulazi u blok | redoslijed u bloku; druga se izvrši, propadne (status 0) i plati gas |
+
+**Nastavni rad (83–85 min):** Pitajte koji je model bolji za pravilo budžeta. Model računa: pravilo se izražava izravno. Koji je bolji za usporednu provjeru? UTXO: neovisne transakcije ne dijele stanje.
+
+## Događaji
+
+Program ugovora ne može ništa poslati izvan *blockchaina*: nema mreže. Kako aplikacija sazna da je isplata izvršena? Ugovor emitira **događaj**.
+
+**Definicija 5.8 — Događaj** (*event*), zapis (*log*): podatak koji ugovor zapisuje u izvješće o izvršavanju transakcije. Zapis sadrži adresu ugovora, do četiri teme (*topics*) po kojima se pretražuje i proizvoljne podatke ([Yellow Paper, §4.4.1](https://ethereum.github.io/yellowpaper/paper.pdf)).
+
+Zapisi nisu dio svjetskog stanja: ugovori ih ne mogu čitati ([Solidity, Events](https://docs.soliditylang.org/en/latest/contracts.html#events)). Zato su jeftiniji od pohrane (`LOG2` s 32 bajta: 1381 gas, novi zapis u pohrani: 20 000). Služe aplikacijama izvan *blockchaina*: korisničko sučelje u predavanju 09 pratit će događaje `Isplata`.
+
+**Nastavni rad (85–88 min):** Pitajte smije li ugovor *Budžet* odluku o sljedećoj isplati temeljiti na prošlim događajima. Ne: mora čitati vlastitu pohranu. Događaji su za vanjske čitatelje.
+
+## Izvješće o izvršavanju
+
+Svaka transakcija u bloku ima **izvješće o izvršavanju** (*transaction receipt*) s pet stavki: vrsta transakcije, status, kumulativni utrošeni gas u bloku do te transakcije, zapisi i Bloomov filtar zapisa od 256 bajtova ([Yellow Paper, §4.4.1](https://ethereum.github.io/yellowpaper/paper.pdf)). Bloomov filtar omogućuje brzu provjeru sadrži li blok zapis neke teme bez čitanja svih zapisa.
+
+![Izvješće za $\mathrm{tx}_{1}$ i njegov zapis](assets/receipt.hr.pdf){width=90% fig-alt="Izvješće za tx1: status 1, kumulativno utrošeno 50 141, jedan zapis, Bloomov filtar 256 B. Zapis: adresa Budžet, tema 1 vrsta Isplata, tema 2 primatelj X, podaci iznos 80. Aplikacije prate zapise; ugovori ih ne mogu čitati"}
+
+**Nastavni rad (88–90 min):** Naziv „izvješće” biramo da bismo izbjegli zabunu s „potvrdama” (*confirmations*) iz predavanja 04.
+
+## Blok u Ethereumu
+
+Zaglavlje bloka obvezuje tri stabla: stanje nakon bloka (*stateRoot*), transakcije (*transactionsRoot*) i izvješća (*receiptsRoot*). Uz njih su Bloomov filtar svih zapisa, ograničenje i utrošak gasa te osnovna naknada ([Yellow Paper, §4.4](https://ethereum.github.io/yellowpaper/paper.pdf)).
+
+![Odabrana polja zaglavlja i tri stabla koja obvezuju](assets/block-header.hr.pdf){width=90% fig-alt="Zaglavlje bloka 8: parentHash, stateRoot, transactionsRoot, receiptsRoot, logsBloom, gasLimit i gasUsed, baseFeePerGas 10 gwei. Korijeni pokazuju na stablo stanja, stablo transakcija i stablo izvješća"}
+
+Polja povezana s dokazom rada (težina, nonce) nakon prelaska na dokaz uloga 2022. postavljena su na stalne vrijednosti; Yellow Paper ih navodi kao zastarjela.
+
+**Nastavni rad (90–93 min):** Pitajte kako lagani klijent može provjeriti da je isplata $\mathrm{tx}_{1}$ uspjela bez izvršavanja bloka. Dokazom pripadnosti izvješća u stablu izvješća, uz korijen iz zaglavlja (predavanje 03).
+
+## Izvršavanje i konsenzus
+
+Sve do sada opisano pripada **izvršavanju** (*execution*): kako se iz stanja i niza transakcija dobiva novo stanje. Izvršavanje ne odgovara na pitanje tko bira niz transakcija i kada je blok konačan. To je **konsenzus**. U današnjem Ethereumu to su odvojeni dijelovi programa: izvršni klijent izvršava transakcije, a klijent konsenzusa bira blokove ([ethereum.org, Blocks](https://ethereum.org/developers/docs/blocks/)).
+
+![Konsenzus bira redoslijed, izvršavanje računa stanje](assets/exec-vs-consensus.hr.pdf){width=90% fig-alt="Konsenzus (predavanje 06): tko predlaže blok, redoslijed transakcija, konačnost. Izvršavanje (ovo predavanje): EVM, svjetsko stanje, gas, izvješća i događaji. Konsenzus predaje blok s redoslijedom; izvršavanje vraća korijen stanja i izvješća"}
+
+**Nastavni rad (93–95 min):** Povežite s predavanjem 04: tamo je dokaz rada birao redoslijed. Ethereum je do 2022. također koristio dokaz rada; izvršni dio pritom je ostao isti.
+
+## Vježba: predvidite ishod
+
+| Situacija | Ishod |
+|---|---|
+| A šalje transakciju s nonceom 5, a račun A ima nonce 3 | ne može ući u blok dok se ne izvrše transakcije s nonceom 3 i 4 |
+| B poziva `isplati(Y, 20)` kad je saldo 20 | uspjeh: saldo 0, status 1 |
+| A poziva `isplati(X, 30)` s ograničenjem 21 000 gasa | nevaljana: ograničenje je manje od osnovnog troška (21 572); ne ulazi u blok i ništa ne plaća |
+| ugovor treba trenutni tečaj eura | ne može ga sam dohvatiti; podatak mora unijeti transakcija |
+
+**Nastavni rad (95–98 min):** Tri minute u parovima. Treći redak razlikuje nevaljanu transakciju (odbačena prije izvršavanja) od prekinutog izvršavanja (u bloku, status 0).
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+„Transakcija koja ne uspije **ništa ne košta**. Ugovor može sam **dohvatiti tečaj** s burze. **Gas je kriptovaluta** Ethereuma.”
+
+**Nastavni rad (98–101 min):** Tri minute u skupinama od troje: za svaku tvrdnju pronađite protuprimjer.
+
+## Tri tvrdnje, tri protuprimjera
+
+![Protuprimjeri](assets/counter.hr.pdf){width=90% fig-alt="„Neuspjela ne košta”: REVERT, plaća se utrošeni gas. „Ugovor dohvaća tečaj”: EVM nema mreže; izvršavanje je determinističko. „Gas je kriptovaluta”: gas je mjera rada; plaća se u ETH"}
+
+**Nastavni rad (101–103 min):** Za svaki protuprimjer pitajte koji ga je dio predavanja pokazao: prekid $\mathrm{tx}_{2}$, determinizam, definicija gasa.
+
+## Sažetak
+
+![Sažetak](assets/recap.hr.pdf){width=90% fig-alt="Računi: stanje je preslikavanje adresa u račune. EVM: svaki čvor deterministički izvršava isti kod. Gas: ograničava i naplaćuje izvršavanje. Prekid: REVERT poništava promjene, ali ne i naknadu"}
+
+Odgovor na pitanje predavanja: kada transakcija izvršava program, stanje mora pamtiti i kod i podatke programa (računi i pohrana); svi čvorovi moraju izvršiti isti kod i dobiti isti rezultat (deterministički EVM); izvršavanje mora biti ograničeno i plaćeno (gas), a neuspjeh poništava promjene, ali ne i naknadu.
+
+**Nastavni rad (103–106 min):** Neka studenti odgovore na pitanje predavanja u tri rečenice.
+
+## Otvoreno pitanje za predavanje 06
+
+U ovom predavanju redoslijed transakcija bio je zadan: „redoslijed bira predlagatelj bloka”. Tko je predlagatelj i kada se njegova odluka više ne može promijeniti? Ethereum je 2022. dokaz rada zamijenio dokazom uloga; predavanje 06 objašnjava validatore, finalnost i kažnjavanje.
+
+![Otvoreno pitanje](assets/next-question.hr.pdf){width=90% fig-alt="Tko predlaže blok i kada je odluka konačna? Ethereum je 2022. dokaz rada zamijenio dokazom uloga. Predavanje 06: Dokaz uloga i moderni Ethereum"}
+
+**Nastavni rad (106–108 min):** Ostavite pitanje otvorenim.
+
+## Dodatna literatura
+
+- V. Buterin: [Ethereum Whitepaper](https://ethereum.org/whitepaper/), 2014; odjeljci „Scripting”, „Ethereum Accounts”, „Messages and Transactions”, „Ethereum State Transition Function”. Tekst iz 2014. ne opisuje današnji Ethereum u svemu.
+- G. Wood: [Ethereum: A Secure Decentralised Generalised Transaction Ledger](https://ethereum.github.io/yellowpaper/paper.pdf) (Yellow Paper), inačica Shanghai efc5f9a, 2025-02-04; §4, §6, §9.
+- [ethereum.org, dokumentacija za razvojne programere](https://ethereum.org/developers/docs/): Accounts, Transactions, EVM, Gas, Blocks.
+- EIP-ovi: [EIP-1559](https://eips.ethereum.org/EIPS/eip-1559), [EIP-2929](https://eips.ethereum.org/EIPS/eip-2929), [EIP-2200](https://eips.ethereum.org/EIPS/eip-2200), [EIP-140](https://eips.ethereum.org/EIPS/eip-140), [EIP-658](https://eips.ethereum.org/EIPS/eip-658).
+
+**Nastavni rad (108–110 min):** Za predavanje 06 preporučite stranicu ethereum.org o dokazu uloga.
