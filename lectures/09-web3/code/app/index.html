@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>Zajednički registar radova</title>
+</head>
+<body>
+  <h1>Zajednički registar radova</h1>
+  <p><button id="povezi">Poveži novčanik</button> Račun: <code id="racun">—</code></p>
+  <p>
+    <input id="datoteka" type="file">
+    <input id="naziv" placeholder="Naziv rada">
+    <button id="registriraj">Registriraj</button>
+  </p>
+  <p id="status">Novčanik nije povezan.</p>
+  <table>
+    <thead><tr><th>id</th><th>naziv</th><th>vlasnik</th><th>sažetak</th></tr></thead>
+    <tbody id="radovi"></tbody>
+  </table>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

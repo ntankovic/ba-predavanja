@@ -441,7 +441,7 @@ Ta neizvjesnost nastaje na granici sustava. Waldo et al. u odjeljku 4.3 opisuju 
 
 ## Ponovljeni pokušaj treba isti identitet {.illustrated-slide}
 
-Klijent ne zna je li isplata prošla pa ponavlja zahtjev. Bez zaštite bi ista isplata prošla dvaput.
+Klijent ne zna je li isplata prošla pa ponavlja zahtjev. Isplata od 80 tada se odbija jer je u F ostalo 20, pa klijent pogrešno zaključi da nije prošla. Isplata od 30 bez zaštite prošla bi dvaput: 100 → 70 → 40.
 
 `zahtjev_id = Z42` ostaje isti pri ponavljanju.
 
@@ -452,7 +452,7 @@ Koordinator pamti ishod za `Z42` i vraća ga ponovno: zahtjev je **idempotentan*
 ::: {.notes}
 Vrijeme: 46–49 min (3 min).
 
-Pitajte što ako klijent za ponovni pokušaj stvori novi ID. Razlikujte ponovni pokušaj od nove korisničke namjere.
+Pitajte što ako klijent za ponovni pokušaj stvori novi ID. Razlikujte ponovni pokušaj od nove korisničke namjere. Primjer s 30 pretpostavlja da koordinator ne provjerava očekivano stanje; uz provjeru `očekivana_verzija` ponovljeni bi zahtjev bio odbijen kao zastario, ali klijent i dalje ne bi znao da je prvi uspio.
 
 Zahtjevu dodajemo identifikator Z42. Koordinator uz prihvaćenu isplatu bilježi rezultat vezan uz klijenta i taj identifikator. Ako isti klijent ponovi isti zahtjev, može dobiti raniji rezultat umjesto još jedne promjene. ID pritom ne smije biti ponovno iskorišten za drukčiji sadržaj: takav slučaj treba odbiti ili posebno obraditi.
 
@@ -884,7 +884,7 @@ Ako studenti zapnu, pitajte: tko upravlja poslužiteljima? Što ako dva posluži
 
 [Ponavljanje]{.step-tag .recap-tag}
 
-![](assets/figure-37.hr.svg){width=1040 fig-alt="„decentraliziran”: Sva tri poslužitelja vodi isti administrator.; „prihvaćena”: Poslužitelj 1 potvrdi tx1, poslužitelj 2 potvrdi tx2: 140 od 100.; „nije prošla”: tx1 je prošao, izgubila se potvrda; novi zahtjev plati opet. Popravak: pravilo prihvaćanja, isti ID pokušaja i izričito tko upravlja."}
+![](assets/figure-37.hr.svg){width=1040 fig-alt="„decentraliziran”: Sva tri poslužitelja vodi isti administrator.; „prihvaćena”: Poslužitelj 1 potvrdi tx1, poslužitelj 2 potvrdi tx2: 140 od 100.; „nije prošla”: tx1 je prošao, izgubila se potvrda; novi zahtjev odbijen je jer je F:20. Popravak: pravilo prihvaćanja, isti ID pokušaja i izričito tko upravlja."}
 
 ::: {.notes}
 Vrijeme: 108–110 min (2 min).
@@ -893,7 +893,7 @@ Rasprava. Za svaki redak neka par iznese svoj scenarij, pa pokažite redak.
 
 - „decentraliziran”: broj kopija ne govori tko upravlja. Tri poslužitelja pod jednim administratorskim računom i dalje su jedan centar kontrole (slajd „Sto poslužitelja, jedan administrator”).
 - „prihvaćena”: tx~1~ i tx~2~ polaze od S~7~ i svaka zasebno ima pokriće. Ako poslužitelj 1 prvi potvrdi tx~1~, a poslužitelj 2 prvi potvrdi tx~2~, B i C misle da su uspjeli, a fond bi trebao isplatiti 140 od 100 (slajdovi „Pravilo koje mora ostati istinito” i „Dvije strane ne smiju obećati suprotno”).
-- „nije prošla”: istek roka ne znači neuspjeh. Isplata je možda izvršena, a izgubila se samo potvrda; novi zahtjev s novim ID-om izvršava se kao druga isplata (slajdovi „Zahtjev je izvršen, potvrda nije stigla” i „Ponovljeni pokušaj treba isti identitet”).
+- „nije prošla”: istek roka ne znači neuspjeh. Isplata je možda izvršena, a izgubila se samo potvrda; novi zahtjev za 80 odbija se jer je u F ostalo 20, pa klijent pogrešno zaključi da isplate nije bilo. Manja isplata, npr. 30, s novim ID-om i bez provjere očekivanog stanja izvršila bi se dvaput (slajdovi „Zahtjev je izvršen, potvrda nije stigla” i „Ponovljeni pokušaj treba isti identitet”).
 
 Popravak u tri dijela: izričito pravilo kada je isplata prihvaćena (ne „prva potvrda”), isti identitet pri ponovnom pokušaju i odvojena tvrdnja o tome tko upravlja poslužiteljima. Ni to zajedno još nije protokol tolerantan na bizantske kvarove; to je tema predavanja 02.
 :::

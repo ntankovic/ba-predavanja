@@ -37,6 +37,6 @@ Pregledano 2026-10-08: [PostgreSQL 18, Explicit Locking, §13.3.2](https://www.p
 
 ## Definicije 1.1 i 1.2 (2026-10-21)
 
-- Definicija 1.1 preuzeta je iz RS 01 (`FIPU-RS/rs-predavanja-v2/lectures/01-foundations/slides.hr.qmd`, Definicija 1.1).
+- Definicija 1.1 preuzeta je iz RS 01 (`nastava/rs/lectures/01-foundations/slides.hr.qmd`, Definicija 1.1).
 - V. Buterin, „The Meaning of Decentralization”, Medium, veljača 2017., https://medium.com/@VitalikButerin/the-meaning-of-decentralization-a0c92b76a274: arhitekturna, politička i logička decentralizacija. Sažetak je provjeren sekundarnim izvorima 2026-10-21; izvorni tekst nije ponovno pročitan.
 - M. van Steen i A. S. Tanenbaum, *Distributed Systems*, 4. izd. (v4.01, siječanj 2023.), §1.1: decentraliziran = procesi i resursi *nužno* raspoređeni na više računala; raspodijeljen = *dovoljno* raspoređeni. Provjereno 2026-10-21 prema autorskim slajdovima (https://ceres.cs.umd.edu/o/slides/Distributed_Systems_v4.pdf), ne prema tekstu knjige; točnu formulaciju treba provjeriti u knjizi.

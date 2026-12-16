@@ -1,51 +1,404 @@
 ---
 title: "Pametni ugovori u Solidityju"
 lang: hr
+syntax-definitions:
+  - assets/solidity.xml
 ---
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Nacrt za nastavnikov pregled.** Predavanje traje 110 minuta s raspravom, tri simulacije, dvije vježbe i izazovom dizajna. Kod ugovora nalazi se u mapi `code/` ovog predavanja i provjeren je prevoditeljima Solidity 0.8.39 i 0.9.0 te izvršavanjem na lokalnom lancu. Engleski prijevod slijedi nakon pregleda hrvatske verzije.
 
-## Ishodi učenja
+## Vodič kroz predavanje
 
-- Implementirati mali ugovor
-- Razlikovati stanje i poziv funkcije
-- Postaviti ugovor u razvojno okruženje i pozvati ga
+U predavanju 05 ugovor *Budžet* napisali smo u pseudokodu i u instrukcijama EVM-a. U predavanju 06 vidjeli smo tko bira redoslijed transakcija i kada je rezultat konačan. Danas pišemo ugovore u jeziku u kojem se doista pišu: Solidityju. Prvo prevodimo *Budžet* da bismo prepoznali poznate dijelove (pohranu, provjeru, događaj). Zatim gradimo novu aplikaciju koja će nas pratiti do kraja kolegija: **zajednički registar radova** u koji organizacije zapisuju sažetak datoteke, naziv i vlasnika. Na njoj uvodimo strukture, preslikavanja, lokacije podataka, modifikatore, greške, vidljivost i sučelja, a na kraju ugovor postavljamo i pozivamo u razvojnom okruženju.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Gdje smo stali
 
-## Problem i predznanje
+![Od pseudokoda do stvarnog jezika](assets/recap-0506.hr.pdf){width=90% fig-alt="Predavanje 05: pseudokod ugovora, instrukcije EVM-a, gas i izvješće. Predavanje 06: predlagatelj bira redoslijed transakcija, finalnost nakon oko 13 minuta. Predavanje 07: stvarni jezik Solidity, prevođenje, postavljanje, pozivi iz alata"}
 
-Kako poslovna radnja postaje provjerljiva promjena stanja ugovora?
+**Nastavni rad (1–3 min):** Pitajte što ugovor *Budžet* mora pamtiti između dviju transakcija. Saldo i iznos po primatelju: to je pohrana.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Pitanje predavanja
 
-## Pojmovi i pretpostavke
+Kako poslovna radnja postaje provjerljiva promjena stanja ugovora? Odgovor ima tri dijela. Prvo, radnju opisujemo kao funkciju ugovora: ona provjerava pravila (`require`) i tek tada mijenja varijable stanja. Drugo, kompajler pretvara izvorni kod u bajtni kod koji izvršava EVM i u opis sučelja (ABI) prema kojem alati kodiraju pozive. Treće, svaki poziv koji mijenja stanje obična je transakcija: svaki čvor je ponovno izvršava, a događaji u izvješću omogućuju vanjskim alatima da prate što se dogodilo.
 
-Solidity syntax; contract structure; state/storage; mappings; structs; functions; modifiers; events; inheritance/interfaces; deploying and interacting with a simple contract
+**Nastavni rad (3–4 min):** Napišite pitanje na ploču; na kraju studenti odgovaraju na primjeru registra.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Ishodi i predznanje
 
-## Primjer i tijek stanja
+Nakon predavanja moći ćete:
 
-Izraditi registar radova/izložaka s vlasnikom, identifikatorom i događajem pri dodavanju.
+1. **objasniti** građu ugovora i put od izvornog koda do adrese na lancu (razumijevanje);
+2. **razlikovati** poziv za čitanje i transakciju te pohranu, memoriju i podatke poziva (razumijevanje);
+3. **implementirati** mali ugovor sa strukturom, preslikavanjem, modifikatorom i događajem (primjena);
+4. **postaviti** ugovor u razvojnom okruženju i pozvati njegove funkcije (primjena);
+5. **analizirati** što zapis u registru dokazuje, a što ne (analiza).
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Predznanje: predavanje 03 (sažeci, potpisi), predavanje 05 (računi, transakcije, EVM, gas, izvješće, događaji) i predavanje 06 (predlagatelj, finalnost). Osnovno programiranje u nekom jeziku s vitičastim zagradama (JavaScript, Java ili C).
 
-## Ispad i poboljšani dizajn
+**Nastavni rad (4–6 min):** Najavite 110 minuta, tri simulacije, dvije vježbe i izazov dizajna.
 
+## Od pseudokoda do Solidityja
 
+Ovo je ugovor *Budžet* iz predavanja 05 napisan u Solidityju (datoteka `code/Budzet.sol`). Identifikatori su bez dijakritičkih znakova jer Solidity dopušta samo ASCII slova u imenima.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.8.27 <0.10.0;
 
-## Rasprava i provjera razumijevanja
+contract Budzet {
+    uint256 public saldo = 100;
+    mapping(address => uint256) public primljeno;
 
+    event Isplata(address indexed primatelj, uint256 iznos);
 
+    function isplati(address primatelj, uint256 iznos) external {
+        require(iznos <= saldo, "nedovoljno sredstava");
+        saldo -= iznos;
+        primljeno[primatelj] += iznos;
+        emit Isplata(primatelj, iznos);
+    }
+}
+```
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Svaki redak ima par u pseudokodu: `saldo` i `primljeno` su pohrana, `require` je „zahtijevaj”, `emit` je „emitiraj događaj”. Prvi redak navodi licencu (SPDX), a `pragma` provjerava inačicu prevoditelja ([Solidity, Layout of a Source File](https://docs.soliditylang.org/en/latest/layout-of-source-files.html)). Na lokalnom lancu prvi poziv `isplati(X, 80)` uspijeva (saldo 20, `primljeno[X]` = 80), a drugi `isplati(Y, 60)` se poništava s porukom „nedovoljno sredstava”, isto kao u predavanju 05.
 
-## Sažetak i literatura
+**Nastavni rad (6–10 min):** Postavite pseudokod i Solidity jedan pored drugog i neka studenti spoje retke. Pitajte zašto `saldo -= iznos` ne može dati negativan broj: provjera je prije, a od inačice 0.8.0 svako prekoračenje ionako poništava izvršavanje ([Solidity, Checked or Unchecked Arithmetic](https://docs.soliditylang.org/en/latest/control-structures.html#checked-or-unchecked-arithmetic)).
 
+## Od izvornog koda do adrese
 
+**Definicija 7.1 — Pametni ugovor u Solidityju**: skup koda (funkcija) i podataka (stanja) na određenoj adresi na Ethereumu ([Solidity, Introduction to Smart Contracts](https://docs.soliditylang.org/en/latest/introduction-to-smart-contracts.html)).
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+![Put od izvornog koda do adrese ugovora](assets/toolchain.hr.pdf){width=90% fig-alt="Registar.sol (izvorni kod) → kompajler solc (provjera i prevođenje) → bajtni kod i ABI (za EVM i za alate) → transakcija stvaranja (polje to je prazno) → adresa ugovora (kod je sada na lancu)"}
 
+Kompajler daje dva rezultata. **Bajtni kod** izvršava EVM; on je sadržaj transakcije stvaranja iz predavanja 05. **ABI** (*Application Binary Interface*) opisuje funkcije, argumente i događaje; prema njemu novčanik i aplikacija znaju kako kodirati poziv `registriraj(...)` u podatke transakcije. Konstruktor se izvršava jednom, pri postavljanju; na adresi ostaje kod bez konstruktora ([Solidity, Creating Contracts](https://docs.soliditylang.org/en/latest/contracts.html#creating-contracts)).
+
+**Nastavni rad (10–13 min):** Pitajte što se mijenja ako se izgubi ABI. Ugovor i dalje radi, ali alati ne znaju kako ga pozvati; ABI se zato objavljuje uz adresu. Detaljno kodiranje poziva dolazi u predavanju 09.
+
+## Građa ugovora
+
+![Dijelovi ugovora](assets/anatomy.hr.pdf){width=90% fig-alt="Varijable stanja: trajno u pohrani ugovora. Događaji: zapisi u izvješću transakcije za vanjske alate. Greške: imenovani razlozi poništavanja s podacima. Modifikatori: zajednička provjera prije tijela funkcije. Funkcije: provjeravaju pravila i mijenjaju ili čitaju stanje"}
+
+Ugovor sliči klasi u objektnom jeziku, s jednom važnom razlikom: postoji samo jedna instanca na jednoj adresi, a njezino stanje dijele svi korisnici ([Solidity, Structure of a Contract](https://docs.soliditylang.org/en/latest/structure-of-a-contract.html)).
+
+**Nastavni rad (13–15 min):** Pitajte gdje je u ugovoru *Budžet* svaki od pet dijelova. Grešaka i modifikatora još nema; uvodimo ih u registru.
+
+## Tipovi i zadane vrijednosti
+
+![Tipovi i zadane vrijednosti](assets/types.hr.pdf){width=90% fig-alt="uint256 (cijeli broj ≥ 0): 0; bool: false; address (20 bajtova): 0x0000…0000; bytes32 (npr. sažetak): 0x00…00; string: prazan. Nema undefined: svaka varijabla ima vrijednost, neupisano su sve nule"}
+
+U Solidityju nema vrijednosti `undefined` ni `null`. Varijabla koja nikad nije upisana ima zadanu vrijednost čiji su svi bajtovi nule. To pojednostavljuje kod, ali traži oprez: vrijednost 0 može značiti „nula” i „nikad upisano”.
+
+**Nastavni rad (15–18 min):** Pitajte kako bi ugovor razlikovao rad s identifikatorom 0 od nepostojećeg rada. U registru zato identifikatori počinju od 1, a 0 znači „nema zapisa”.
+
+## Čitanje i transakcija
+
+Funkcija označena s `view` obećava da neće mijenjati stanje, a `pure` da ga neće ni čitati ([Solidity, State Mutability](https://docs.soliditylang.org/en/latest/contracts.html#state-mutability)). Takvu funkciju alat ne mora poslati kao transakciju: jedan čvor je izvrši nad trenutačnim stanjem i vrati rezultat.
+
+![Poziv za čitanje i transakcija](assets/call-vs-tx.hr.pdf){width=90% fig-alt="Poziv za čitanje (view): izvršava ga jedan čvor, nije potpisan, ne ide u blok, korisnik ne plaća gas, stanje se ne mijenja, odgovor odmah. Transakcija: izvršavaju je svi čvorovi, potpisana, ulazi u blok, plaća se gas, stanje se mijenja, rezultat u izvješću"}
+
+Na lokalnom lancu poziv `vlasnikRada(1)` ne mijenja nonce pozivatelja, dok svaki poziv `registriraj` povećava nonce za jedan.
+
+**Nastavni rad (18–21 min):** Pitajte vjerujete li odgovoru poziva za čitanje. Vjerujete čvoru koji ste pitali; povjerenje u RPC čvor tema je predavanja 09.
+
+## Provjera i poništavanje
+
+`require(uvjet, razlog)` prekida izvršavanje ako uvjet nije ispunjen. Tada se poništavaju sve promjene stanja u trenutačnom pozivu i svim njegovim podpozivima, a pozivatelj dobiva grešku ([Solidity, Error handling](https://docs.soliditylang.org/en/latest/control-structures.html#error-handling-assert-require-revert-and-exceptions)).
+
+![Provjera prolazi ili poništava](assets/revert-flow.hr.pdf){width=90% fig-alt="Poziv isplati → require: iznos ≤ saldo. Da: promjene pohrane i događaj. Ne: REVERT, sve promjene poništene. Poništavanje vraća stanje poziva, ali iskorišteni gas se plaća"}
+
+To je transakcijska nedjeljivost iz predavanja 05: funkcija se izvrši cijela ili se ne zapiše ništa. Provjere zato stavljamo na početak funkcije, prije svake promjene.
+
+**Nastavni rad (21–24 min):** Pitajte što bi se dogodilo kad bi `require` bio nakon `saldo -= iznos`. Uvjet bi tada uspoređivao iznos s već umanjenim saldom, pa bi pala i ispravna isplata 80 od 100 (80 > 20). Provjere zato idu prije promjena (obrazac iz predavanja 08).
+
+## Događaji
+
+`emit Isplata(primatelj, iznos)` zapisuje argumente u izvješće transakcije. Do tri parametra mogu biti `indexed`; oni postaju teme po kojima alati filtriraju zapise. Zapise ne mogu čitati ugovori, čak ni ugovor koji ih je stvorio ([Solidity, Events](https://docs.soliditylang.org/en/latest/contracts.html#events)).
+
+![Zapis događaja u izvješću](assets/event-log.hr.pdf){width=90% fig-alt="Zapis Registriran(1, A, H): adresa ugovora, tema 0 sažetak potpisa događaja, tema 1 id = 1, tema 2 vlasnik = A, podaci sazetak H. Zapis čitaju sučelja i indeksi (predavanja 09 i 11), filtriranje po temama; ugovori ga ne mogu čitati"}
+
+Događaj zato nije zamjena za stanje: ako ugovor treba podatak, mora ga spremiti u varijablu stanja. Događaj je obavijest prema van, jeftinija od pohrane.
+
+**Nastavni rad (24–27 min):** Pitajte zašto bi aplikacija pratila događaje umjesto da svakih nekoliko sekundi čita stanje. Događaji kažu što se promijenilo i u kojem bloku; to koriste sučelje (09) i indeksi (11).
+
+## Simulacija: `isplati` redak po redak
+
+Simulacija prikazuje funkciju `isplati` i pohranu ugovora. Student bira pozivatelja, primatelja i iznos, pa izvršava funkciju redak po redak. Promjene su označene kao privremene dok funkcija ne završi; ako `require` ne prođe, simulacija vraća pohranu u stanje prije poziva. Gas se ne modelira.
+
+**Nastavni rad (27–33 min):** Redoslijed: A, X, 80, korak po korak; zatim B, Y, 60: `require` pada i privremenih promjena nema. Pitajte zašto je pozivatelj (msg.sender) nevažan u ovom ugovoru: svatko smije pozvati `isplati`. To je namjerno ostavljeno za kontrolu pristupa u registru i predavanju 08.
+
+## Od budžeta do registra
+
+Budžet je pokazao jezik; sada gradimo aplikaciju koja će trajati do kraja kolegija. Tri organizacije, muzej A, galerija B i umjetnička udruga C, žele zajednički registar radova (plakata, kataloga, fotografija): tko je prvi zapisao rad i tko ga sada drži. Nijedna ne želi da registar vodi jedna od njih.
+
+![Problem zajedničkog registra](assets/registry-problem.hr.pdf){width=90% fig-alt="Organizacija A (muzej), B (galerija), C (umjetnička udruga). Tko je prvi zapisao koji rad i tko ga sada drži, bez upravitelja registra kojemu moraju vjerovati sve tri"}
+
+Zahtjevi: (1) zapis rada sadrži vlasnika, sažetak datoteke, naziv i vrijeme; (2) isti sažetak ne može se zapisati dvaput; (3) samo vlasnik može prenijeti rad; (4) svaka promjena objavljuje događaj.
+
+**Nastavni rad (33–35 min):** Pitajte zašto zapisujemo sažetak, a ne samu datoteku. Datoteke su velike i skupe za pohranu na lancu; sažetak (predavanje 03) jednoznačno ih identificira. Gdje čuvati datoteke, tema je predavanja 10.
+
+## Što registar dokazuje
+
+![Što lanac dokazuje, a što ne](assets/proves.hr.pdf){width=90% fig-alt="Lanac dokazuje: adresa A zapisala je sažetak H, u bloku određenog vremena, nitko nije zapisao H prije, tko je danas zapisani vlasnik. Lanac ne dokazuje: da je A autor rada, da je naziv istinit, da datoteka i dalje postoji, tko stoji iza adrese A"}
+
+Registar ne zna ništa o svijetu izvan lanca. Ako netko zapiše tuđu fotografiju, registar će vjerno pamtiti da ju je on zapisao prvi. Vrijednost registra nije u tome što utvrđuje istinu, nego u tome što zapis nitko ne može naknadno prepraviti ni zanijekati.
+
+**Nastavni rad (35–38 min):** Pitajte kako bi se u stvarnosti povezala adresa s muzejom. Izvan lanca: objavom adrese na službenoj stranici ili potvrdom treće strane. To je problem proročišta i identiteta (predavanja 08 i 11).
+
+## Struktura `Rad`
+
+```solidity
+struct Rad {
+    address vlasnik;
+    bytes32 sazetak;
+    string naziv;
+    uint256 vrijeme;
+}
+```
+
+![Struktura i jedan zapis](assets/struct-rad.hr.pdf){width=90% fig-alt="struct Rad: vlasnik address, sazetak bytes32, naziv string, vrijeme uint256. Zapis radovi[1]: vlasnik 0xA1… (A), sazetak 0xde4d…bf40, naziv Plakat izložbe, vrijeme 1 796 810 400"}
+
+**Struktura** (*struct*) je vlastiti tip sastavljen od imenovanih polja. Vrijeme je broj sekundi od 1. 1. 1970. (`block.timestamp`); vrijednost 1 796 810 400 odgovara 9. 12. 2026. u 10:00 UTC. Vrijeme bloka postavlja predlagatelj (predavanje 06), pa je pouzdano na razini sekundi do minute, a ne kao precizan sat ([Solidity, Block and Transaction Properties](https://docs.soliditylang.org/en/latest/units-and-global-variables.html#block-and-transaction-properties)).
+
+**Nastavni rad (38–41 min):** Pitajte koje bi polje nedostajalo za sporove o autorstvu. Npr. ime autora; ali ime je tvrdnja izvan lanca, a ne nešto što ugovor može provjeriti.
+
+## Preslikavanje
+
+**Definicija 7.2 — Preslikavanje** (*mapping*): tablica u pohrani u kojoj svaki mogući ključ postoji od početka i preslikava se u vrijednost čiji su svi bajtovi nule. Ključevi se ne pohranjuju (koristi se njihov sažetak keccak256), pa se preslikavanje ne može obići petljom i nema duljinu ([Solidity, Mapping Types](https://docs.soliditylang.org/en/latest/types.html#mapping-types)).
+
+![Preslikavanje radovi](assets/mapping.hr.pdf){width=90% fig-alt="mapping(uint256 => Rad) radovi: ključ 1 → A, Plakat izložbe; ključ 2 → B, Katalog 2026.; ključ 7 → nikad upisano, sve zadane vrijednosti. Nema popisa ključeva, duljine ni petlje po svima; zato pamtimo brojRadova i idPoSazetku"}
+
+```solidity
+mapping(uint256 => Rad) public radovi;
+mapping(bytes32 => uint256) public idPoSazetku;
+uint256 public brojRadova;
+```
+
+Što trebamo pronaći, moramo sami zapisati: `brojRadova` omogućuje obilazak od 1 do broja radova, a `idPoSazetku` brzu provjeru je li sažetak već zapisan.
+
+**Nastavni rad (41–44 min):** Na lokalnom lancu `radovi(0)` vraća adresu 0, prazan sažetak, prazan naziv i vrijeme 0. Pitajte kako bi aplikacija prikazala sve radove. Čitala bi od 1 do `brojRadova` ili, bolje, pratila događaje `Registriran` (predavanja 09 i 11).
+
+## Funkcija `registriraj`
+
+```solidity
+function registriraj(bytes32 sazetak, string calldata naziv)
+    external returns (uint256 id)
+{
+    require(
+        idPoSazetku[sazetak] == 0,
+        VecRegistriran(sazetak, idPoSazetku[sazetak])
+    );
+    id = ++brojRadova;
+    radovi[id] = Rad(msg.sender, sazetak, naziv, block.timestamp);
+    idPoSazetku[sazetak] = id;
+    emit Registriran(id, msg.sender, sazetak);
+}
+```
+
+Redoslijed je uvijek isti: provjera, promjena stanja, događaj. `msg.sender` je adresa s koje dolazi trenutačni poziv ([Solidity, Units and Global Variables](https://docs.soliditylang.org/en/latest/units-and-global-variables.html)); u transakciji koju potpiše A to je adresa A. Vlasnik se zato ne prima kao argument: nitko ne može registrirati rad u tuđe ime.
+
+**Nastavni rad (44–48 min):** Pitajte što bi se dogodilo da je vlasnik argument funkcije. B bi mogao zapisati rad kao da ga je zapisao A. Zatim pitajte zašto `++brojRadova`, a ne `brojRadova++`: prvi rad dobiva identifikator 1, pa 0 ostaje oznaka za „nema zapisa”.
+
+## Vježba: prati stanje
+
+Ugovor je tek postavljen. Redom stižu transakcije:
+
+1. A: `registriraj(H_plakat, "Plakat izložbe")`
+2. B: `registriraj(H_katalog, "Katalog 2026.")`
+3. C: `registriraj(H_plakat, "Moj plakat")`
+4. B: `prenesi(1, C)`
+5. A: `prenesi(1, B)`
+
+Za svaku transakciju odredite status, događaj i stanje. Rješenje: (1) status 1, `Registriran(1, A, H_plakat)`; (2) status 1, `Registriran(2, B, H_katalog)`; (3) status 0, `VecRegistriran(H_plakat, 1)`; (4) status 0, `NisiVlasnik(1, B)`; (5) status 1, `Prenesen(1, A, B)`. Na kraju je `brojRadova` = 2, a oba rada drži B. Rješenje je provjereno izvršavanjem na lokalnom lancu.
+
+**Nastavni rad (48–51 min):** Tri minute u parovima. Pitajte što vraća `radovi(3).vlasnik`: adresu 0, zadanu vrijednost.
+
+## Lokacije podataka
+
+![Tri lokacije podataka](assets/data-locations.hr.pdf){width=90% fig-alt="storage: pohrana ugovora, traje između transakcija, skupa za pisanje. memory: privremena memorija, traje do kraja poziva, može se mijenjati. calldata: podaci poziva, argumenti funkcije, samo za čitanje"}
+
+Za složene tipove (strukture, nizove, nizove znakova) navodi se lokacija. **storage** je pohrana ugovora i traje između transakcija. **memory** traje do kraja vanjskog poziva funkcije. **calldata** je područje u kojem su argumenti poziva; ne može se mijenjati ni trajno spremiti ([Solidity, Data location](https://docs.soliditylang.org/en/latest/types.html#data-location)). Zato je naziv u `registriraj` označen s `calldata`: samo ga čitamo i kopiramo u pohranu.
+
+**Nastavni rad (51–53 min):** Povežite s EVM-om iz predavanja 05: pohrana je trajna i skupa (`SSTORE`), memorija se briše nakon poziva.
+
+## Kopija ili referenca
+
+Dodjela između pohrane i memorije uvijek stvara neovisnu kopiju; dodjela iz pohrane u lokalnu varijablu tipa `storage` stvara referencu ([Solidity, Data location and assignment behavior](https://docs.soliditylang.org/en/latest/types.html#data-location-and-assignment-behaviour)).
+
+![Kopija u memoriji i referenca na pohranu](assets/copy-vs-ref.hr.pdf){width=90% fig-alt="Pohrana radovi[1]: naziv Plakat. Rad memory kopija: kopira se; kopija.naziv = Novo ime, pohrana ostaje Plakat. Rad storage rad: pokazuje na isto; rad.naziv = Novo ime, pohrana postaje Novo ime"}
+
+Ugovor `code/LokacijePodataka.sol` nasljeđuje `Registar` i ima obje inačice funkcije. Na lokalnom lancu nakon `preimenujKopiju(1, "Novo ime")` naziv ostaje „Plakat izložbe”, a nakon `preimenuj(1, "Novo ime")` postaje „Novo ime”. Kompajler za prvu funkciju upozorava: „Function state mutability can be restricted to view”, što je trag da funkcija ne mijenja ništa.
+
+**Nastavni rad (53–55 min):** Pitajte zašto je ovo opasna pogreška. Transakcija uspijeva (status 1) i plaća gas, a korisnik misli da je naziv promijenjen.
+
+## Simulacija: kopija ili referenca
+
+Simulacija izvršava jednu od dviju funkcija redak po redak i prikazuje zapis u pohrani i lokalnu varijablu. Student bira `memory` ili `storage` i novi naziv.
+
+**Nastavni rad (55–59 min):** Prvo `memory`: lokalna kopija se mijenja, pohrana ne, a kopija nestaje s krajem poziva. Zatim `storage`: pohrana se mijenja. Pitajte kako bi test otkrio prvu pogrešku: nakon poziva pročitati `radovi(1).naziv` (predavanje 08).
+
+## Modifikatori
+
+```solidity
+modifier samoVlasnik(uint256 id) {
+    require(
+        radovi[id].vlasnik == msg.sender,
+        NisiVlasnik(id, msg.sender)
+    );
+    _;
+}
+
+function prenesi(uint256 id, address noviVlasnik)
+    external samoVlasnik(id)
+{
+    radovi[id].vlasnik = noviVlasnik;
+    emit Prenesen(id, msg.sender, noviVlasnik);
+}
+```
+
+**Modifikator** deklarativno mijenja ponašanje funkcije, najčešće provjerom prije izvršavanja; znak `_` označava mjesto na koje se umeće tijelo funkcije ([Solidity, Function Modifiers](https://docs.soliditylang.org/en/latest/contracts.html#function-modifiers)).
+
+![Modifikator prije tijela funkcije](assets/modifier-flow.hr.pdf){width=90% fig-alt="prenesi(1, B) → samoVlasnik(1): provjera. Prolazi: tijelo funkcije prenesi. Ne prolazi: revert NisiVlasnik(1, pozivatelj). Znak _ označava mjesto na koje se umeće tijelo funkcije"}
+
+Za nepostojeći rad vlasnik je adresa 0, pa provjera pada za svakog pozivatelja; na lokalnom lancu `prenesi(7, B)` vraća `NisiVlasnik(7, A)`.
+
+**Nastavni rad (59–62 min):** Pitajte koju provjeru `prenesi` još nema. Novi vlasnik može biti adresa 0, pa bi rad ostao bez vlasnika; to je prvi primjer pogreške za predavanje 08.
+
+## Prilagođene greške
+
+```solidity
+error VecRegistriran(bytes32 sazetak, uint256 id);
+error NisiVlasnik(uint256 id, address pozivatelj);
+error NepostojeciRad(uint256 id);
+```
+
+Prilagođena greška ima ime i podatke, a jeftinija je od tekstualne poruke ([Solidity, Errors and the Revert Statement](https://docs.soliditylang.org/en/latest/structure-of-a-contract.html#errors)). Koristi se kao `revert NisiVlasnik(id, msg.sender);` ili kao drugi argument u `require` ([Solidity, assert and require](https://docs.soliditylang.org/en/latest/control-structures.html#panic-via-assert-and-error-via-require)). Aplikacija iz podataka greške može prikazati jasnu poruku, npr. „Rad 1 već je zapisan.”
+
+**Nastavni rad (62–64 min):** Usporedite s porukom „nedovoljno sredstava” u ugovoru *Budžet*. Pitajte koja je korisnija sučelju: greška s podacima, jer sučelje može samo složiti poruku na jeziku korisnika.
+
+## Vidljivost
+
+![Četiri razine vidljivosti](assets/visibility.hr.pdf){width=90% fig-alt="public: svatko izvana i iznutra; za varijable automatski getter. external: samo izvana, transakcije i drugi ugovori. internal: ovaj ugovor i ugovori koji ga nasljeđuju. private: samo ovaj ugovor; podaci su ipak vidljivi svima na lancu"}
+
+Za varijablu stanja označenu s `public` kompajler sam stvara funkciju za čitanje (*getter*); zato možemo pozvati `radovi(1)` i `brojRadova()` ([Solidity, Visibility and Getters](https://docs.soliditylang.org/en/latest/contracts.html#visibility-and-getters)). Oznaka `private` sprječava samo druge ugovore da čitaju ili mijenjaju podatak; podatak je i dalje vidljiv cijelom svijetu izvan lanca, jer svaki čvor ima cijelo stanje.
+
+**Nastavni rad (64–67 min):** Pitajte smije li registar spremati privatne podatke autora (npr. OIB) uz oznaku `private`. Ne: na lancu nema tajnih podataka. Privatnost je tema predavanja 12.
+
+## Sučelje i nasljeđivanje
+
+```solidity
+interface IRegistar {
+    function registriraj(bytes32 sazetak, string calldata naziv)
+        external returns (uint256 id);
+    function prenesi(uint256 id, address noviVlasnik) external;
+    function vlasnikRada(uint256 id) external view returns (address);
+}
+
+contract Registar is IRegistar { ... }
+```
+
+**Sučelje** (*interface*) navodi samo funkcije koje se mogu pozvati izvana: ne smije ih implementirati, ne smije imati varijable stanja, konstruktor ni modifikatore, a sve su funkcije `external` ([Solidity, Interfaces](https://docs.soliditylang.org/en/latest/contracts.html#interfaces)). Ključna riječ `is` označava nasljeđivanje: `Registar` obećava da ima sve funkcije iz `IRegistar`, a `LokacijePodataka is Registar` preuzima stanje, modifikatore i funkcije registra.
+
+![Sučelje, ugovor i nasljednik](assets/inheritance.hr.pdf){width=90% fig-alt="IRegistar (sučelje: što se smije pozvati) ← is IRegistar ← Registar (implementacija i stanje) ← is Registar ← LokacijePodataka (pokazni ugovor). Drugi ugovor poziva IRegistar(adresa).vlasnikRada(1). Sučelje ne smije implementirati funkcije, imati stanje ni konstruktor"}
+
+Drugi ugovor koji zna samo sučelje može pozvati registar: `IRegistar(adresa).vlasnikRada(1)`. Isto vrijedi za aplikacije: ABI je sučelje u obliku koji razumiju alati.
+
+**Nastavni rad (67–71 min):** Funkcija u roditeljskom ugovoru koju nasljednik smije promijeniti označava se s `virtual`, a nova inačica s `override`; u ovom predavanju to ne koristimo. Pitajte zašto bi treća organizacija htjela ugovor koji samo poziva sučelje: npr. ugovor izložbe koji prima samo radove čiji je vlasnik muzej A.
+
+## Postavljanje u Remixu
+
+Remix je razvojno okruženje u pregledniku. Okolina **Remix VM** je blockchain u pregledniku s testnim računima, svaki sa 100 ETH; ništa se ne šalje na pravu mrežu ([Remix, Run](https://remix-ide.readthedocs.io/en/latest/run.html)). Postupak: datoteku `Registar.sol` prevedemo u dodatku Solidity Compiler, u dodatku Deploy & Run odaberemo Remix VM i ugovor `Registar` te pritisnemo Deploy. U popisu ugovora može biti unaprijed odabrano sučelje `IRegistar`; ono se ne može postaviti, pa treba odabrati `Registar`. Ugovor se pojavi na kartici Deployed Contracts s gumbom za svaku funkciju.
+
+![Postupak u Remixu](assets/remix-flow.hr.pdf){width=90% fig-alt="1 napiši .sol, 2 prevedi, 3 Remix VM, 4 postavi, 5 pozovi, 6 terminal. Gumb Transact: transakcija, troši gas. Gumb Call: čitanje (view), bez transakcije. Točka uz ime funkcije: narančasta za Transact, plava za Call. U popisu Contract odabrati Registar, ne IRegistar. Remix VM: blockchain u pregledniku s testnim računima po 100 ETH"}
+
+Funkcije `view` i `pure` imaju gumb **Call**: njihov poziv ne stvara transakciju i pozivatelj ne plaća gas. Funkcije koje mijenjaju stanje imaju gumb **Transact**: stvaraju transakciju i troše gas. Oba su gumba plava; vrstu funkcije označuje točka uz njezino ime, narančasta za Transact i plava za Call. Opis odgovara Remixu 2.6.20 (provjereno 16. 12. 2026.); [službena dokumentacija](https://remix-ide.readthedocs.io/en/latest/udapp.html) još opisuje starije sučelje s narančastim i plavim gumbima.
+
+**Nastavni rad (71–74 min):** Pravilo kolegija: radimo lokalno ili na testnoj mreži, nikada sa stvarnim novcem i nikada ne dijelimo frazu za oporavak. U predavanju 08 prelazimo na lokalni projekt s testovima.
+
+## Simulacija: konzola registra
+
+Simulacija oponaša ploču postavljenog ugovora u Remixu. Student bira račun (A, B ili C) i poziva `registriraj`, `prenesi`, `vlasnikRada` i `brojRadova`. U simulaciji narančasti gumbi stvaraju transakciju (novi blok, nonce pošiljatelja raste), plavi samo čitaju. Terminal prikazuje status, događaje i greške, a tablica stanje ugovora. Sažeci su keccak256 imena datoteka, kao zamjena za sažetak sadržaja.
+
+**Nastavni rad (74–82 min):** Ponovite vježbu „prati stanje” u simulaciji. Zatim neka studenti pokušaju „ukrasti” rad: C poziva `prenesi(2, C)` i dobiva `NisiVlasnik`. Pitajte zašto neuspjela transakcija ipak povećava nonce: transakcija je uključena u blok i plaćena, samo je njezin učinak poništen.
+
+## Što se zapisalo na lancu
+
+![Transakcija stvaranja i transakcija poziva](assets/deploy-chain.hr.pdf){width=90% fig-alt="tx stvaranja: od A, to prazno, data bajtni kod, rezultat adresa 0x5F…. tx registriraj: od A, to 0x5F… (Registar), data registriraj(H, Plakat), rezultat status 1, id 1"}
+
+Postavljanje je transakcija stvaranja iz predavanja 05: polje `to` je prazno, a podaci su bajtni kod. Svaki poziv koji mijenja stanje obična je transakcija prema adresi ugovora; izvješće sadrži status i zapise događaja. Na stvarnoj mreži te bi transakcije prošle i put iz predavanja 06: predlagatelj, blok, finalnost.
+
+**Nastavni rad (82–85 min):** Pitajte gdje je u Remixu vidljivo izvješće. U terminalu, uz svaku transakciju; pokažite polja status, logs i utrošeni gas.
+
+## Inačica prevoditelja
+
+```solidity
+pragma solidity >=0.8.27 <0.10.0;
+```
+
+`pragma` ne bira prevoditelj; samo provjerava je li inačica prevoditelja unutar zadanog raspona ([Solidity, Version Pragma](https://docs.soliditylang.org/en/latest/layout-of-source-files.html#version-pragma)). Solidity 0.9.0 objavljen je 8. 12. 2026. kao prvo izdanje nakon dugo vremena koje ruši kompatibilnost ([Solidity releases](https://github.com/ethereum/solidity/releases)); raspon `^0.8.27` ne bi ga uključio. Naš kod koristi `require` s prilagođenom greškom, pa treba novija inačica 0.8, a provjeren je s 0.8.39 i 0.9.0.
+
+**Nastavni rad (85–87 min):** Pitajte zašto je inačica važna kad je ugovor jednom postavljen. Kod na adresi se ne mijenja; ponašanje određuje prevoditelj kojim je preveden. Zato se inačica zapisuje uz objavljeni izvorni kod.
+
+## Vježba: pronađi pogreške
+
+```solidity
+contract RegistarSGreskama {
+    struct Rad { address vlasnik; string naziv; }
+    mapping(uint256 => Rad) private radovi;   // „nitko ne vidi radove”
+    uint256 public brojRadova;
+
+    function registriraj(string calldata naziv) external {
+        Rad memory rad = Rad(msg.sender, naziv);
+        brojRadova++;
+    }
+
+    function prenesi(uint256 id, address noviVlasnik) external {
+        radovi[id].vlasnik = noviVlasnik;
+    }
+}
+```
+
+Rješenje: (1) `private` ne skriva podatke; komentar je pogrešan. (2) `registriraj` sprema rad samo u memoriju, pa se ništa ne zapisuje; kompajler upozorava na neiskorištenu lokalnu varijablu. (3) `prenesi` nema provjeru vlasnika: svatko može preuzeti svaki rad, uključujući nepostojeće. (4) Nema događaja, pa aplikacija ne može pratiti promjene. (5) Nema provjere dvostrukog zapisa istog rada. Ugovor se prevodi bez greške (provjereno s 0.9.0): kompajler ne zna poslovna pravila.
+
+**Nastavni rad (87–92 min):** Pet minuta u parovima. Naglasite zadnju rečenicu rješenja: to je razlog za testove u predavanju 08.
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+„Podaci označeni s `private` **su tajni**. Registar **dokazuje tko je autor** rada. Poziv funkcije `view` je **besplatna transakcija**.”
+
+**Nastavni rad (92–94 min):** Dvije minute u skupinama od troje.
+
+## Tri tvrdnje, tri protuprimjera
+
+![Protuprimjeri](assets/counter.hr.pdf){width=90% fig-alt="private = tajno: svi podaci na lancu su javni. Registar = autorstvo: bilježi tko je prvi zapisao sažetak i kada. view = besplatna transakcija: nije transakcija, ne ide u blok"}
+
+**Nastavni rad (94–96 min):** Za svaki protuprimjer pitajte koji ga je dio predavanja pokazao.
+
+## Sažetak
+
+![Sažetak](assets/recap.hr.pdf){width=90% fig-alt="Struktura: stanje, događaji, greške, modifikatori, funkcije. Podaci: struct i mapping, zadane vrijednosti, storage i memory. Pravila: require i modifikatori, neuspjeh poništava promjene. Put: kompajler, ABI, transakcija stvaranja, pozivi u Remixu"}
+
+Odgovor na pitanje predavanja: poslovna radnja (zapis rada, prijenos) postaje funkcija koja prvo provjerava pravila, zatim mijenja varijable stanja i objavljuje događaj. Poziv je potpisana transakcija koju svaki čvor ponovno izvršava, pa svatko može provjeriti da je promjena slijedila pravila.
+
+**Nastavni rad (96–99 min):** Neka studenti odgovore na pitanje predavanja na primjeru `prenesi`.
+
+## Izazov dizajna: suautorstvo
+
+Rad često ima više vlasnika (npr. muzej A i udrugu C). Prijenos bi trebao tražiti suglasnost svih suvlasnika. Kako biste promijenili strukturu `Rad`, preslikavanja i modifikator? Gdje bi se pamtile suglasnosti, i što ako jedan suvlasnik nikad ne odgovori? Koji dio ovog pravila ne može provjeriti ugovor?
+
+**Nastavni rad (99–105 min):** Rasprava u skupinama; skicirati strukture na papiru, bez pisanja koda. Rješenja se vraćaju u predavanju 08 kao primjer kontrole pristupa.
+
+## Otvoreno pitanje za predavanje 08
+
+Kod na adresi se ne mijenja, a pogreška je javna svakome tko čita lanac. Kako znamo da je ugovor ispravan prije nego što ga postavimo? I još jedan problem: C vidi transakciju organizacije A s novim sažetkom dok čeka u skupu transakcija na čekanju, pa pošalje isti sažetak s većom naknadom za prioritet. Tko će biti zapisan kao prvi?
+
+![Otvoreno pitanje](assets/next-question.hr.pdf){width=90% fig-alt="Kako znamo da je ugovor ispravan prije nego što ga postavimo? Kod na adresi se ne mijenja; pogreška ostaje javna i iskoristiva. Predavanje 08: Dizajn i sigurnost pametnih ugovora"}
+
+**Nastavni rad (105–108 min):** Najavite testove, kontrolu pristupa i preduhitrivanje (*front-running*) u predavanju 08.
+
+## Dodatna literatura
+
+- [Solidity documentation](https://docs.soliditylang.org/en/latest/): Introduction to Smart Contracts, Structure of a Contract, Types, Contracts, Control Structures.
+- [Remix IDE documentation](https://remix-ide.readthedocs.io/en/latest/): Compile, Run, Deploy & Run.
+- Kod ovog predavanja: `code/Budzet.sol`, `code/Registar.sol`, `code/LokacijePodataka.sol`.
+
+**Nastavni rad (108–110 min):** Za predavanje 08 neka studenti u Remixu dodaju provjeru adrese 0 u `prenesi`.

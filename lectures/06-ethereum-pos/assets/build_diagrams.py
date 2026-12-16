@@ -489,14 +489,14 @@ def slashing_timeline():
 @fig
 def leak():
     s = ''
-    for i, (on, off) in enumerate(((60, 40), (60, 30), (60, 22), (60, 15))):
+    for i, (on, off) in enumerate(((60, 40), (60, 38.5), (60, 34.4), (60, 29.8))):  # 40·exp(−t²/2^25), t = 225 epoha na dan
         y = 30 + i * 62
         tot = on + off
         w1, w2 = 700 * on / 100, 700 * off / 100
-        s += label(20, y + 32, f'epoha {5 + i * 3}', 20, INK, 600)
+        s += label(20, y + 32, f'dan {(0, 5, 10, 14)[i]}', 20, INK, 600)
         s += f'<rect x="150" y="{y}" width="{w1}" height="44" rx="8" fill="{GREEN}" opacity=".85"/><rect x="{150 + w1}" y="{y}" width="{w2}" height="44" rx="8" fill="#a4b0ba"/>'
         s += label(160 + w1 + w2, y + 30, f'aktivni {round(100 * on / tot)} %', 20, GREEN if on / tot >= 2 / 3 else INK, 700)
-    s += label(20, 290, 'nema finalizacije duže od 4 epohe: ulog neaktivnih validatora postupno se smanjuje', 19, MUTED, 600)
+    s += label(20, 290, 'približan izračun za 60 % aktivnih: finalnost se vraća nakon oko dva tjedna', 19, MUTED, 600)
     return 305, s, ''
 
 

@@ -74,6 +74,12 @@ def hx(value):
     return hashlib.sha256(value.encode()).hexdigest()
 
 
+def hx_pair(a, b):
+    """Merkle node: SHA-256 over the 64 concatenated digest bytes, as in crypto-lab.js."""
+    import hashlib
+    return hashlib.sha256(bytes.fromhex(a + b)).hexdigest()
+
+
 def hue_colour(h):
     """Same colour as the dot in crypto-lab.js: hsl(first two bytes mod 360, 58%, 46%)."""
     import colorsys
@@ -276,7 +282,7 @@ def vote_state():
     # (lecturer, 2026-12-02). Illustrative 1 TB state; tx1 is the real 17-byte string "tx1: 80 iz F na X".
     s = text(20, 34, 'glas „DA za tx1 · v7” = prethodno stanje + prijedlog', 23, INK, 700).replace('text-anchor="middle"', 'text-anchor="start"', 1)
     s += f'<rect x="20" y="56" width="960" height="78" rx="10" fill="#e6f1f8" stroke="{BLUE}" stroke-width="2"/>'
-    s += text(500, 104, 'v7: cijelo prethodno stanje (povijest do njega) · 1 TB', 24, BLUE, 700)
+    s += text(500, 104, 'v7: cijelo prethodno stanje · 1 TB', 24, BLUE, 700)
     s += f'<rect x="984" y="56" width="5" height="78" fill="{AMBER}"/>'
     s += line(986, 140, 986, 168, AMBER, dash=False) + text(1005, 190, 'tx1 · 17 B', 20, AMBER, 700).replace('text-anchor="middle"', 'text-anchor="end"', 1)
     s += pill(255, 240, 470, '1 glas ≈ 1 TB: 2 h 13 min uz 1 Gbit/s', 'note', 22, 60)
@@ -289,14 +295,14 @@ def naive_compare():
     s = node(10, 20, 220, 120, 'B', 'v7 · 1 TB') + node(810, 20, 220, 120, 'D', 'v7 · 1 TB')
     s += arrow(240, 60, 800, 60, color=MUTED) + text(520, 44, 'pošalji cijelo stanje: 1 TB', 21, MUTED, 600)
     s += arrow(240, 106, 800, 106, color=GREEN) + text(520, 138, 'pošalji 32 bajta: otisak stanja', 21, GREEN, 700)
-    s += pill(520, 215, 1000, 'isti otisak → isto stanje, ako dva različita stanja ne mogu imati isti otisak', 'plain', 22, 60)
+    s += pill(520, 215, 1000, 'isti otisak → isto stanje, ako nitko ne može pronaći dva različita stanja s istim otiskom', 'plain', 21, 60)
     return 255, s, ''
 
 
 @fig
 def hash_function():
     s = pill(180, 60, 330, 'tx1: 80 iz F na X', 'plain', 22, 60)
-    s += pill(180, 175, 330, 'cijela povijest, 1 GB', 'plain', 22, 60)
+    s += pill(180, 175, 330, 'cijelo stanje v7, 1 TB', 'plain', 22, 60)
     s += f'<g filter="url(#soft)"><rect x="420" y="40" width="190" height="155" rx="18" fill="#f1f0f8" stroke="{VIOLET}" stroke-width="2.2"/></g>'
     s += text(515, 112, 'H', 44, VIOLET, 700) + text(515, 150, 'SHA-256', 20, VIOLET, 700)
     s += arrow(348, 60, 412, 90) + arrow(348, 175, 412, 145) + arrow(618, 90, 680, 60) + arrow(618, 145, 680, 175)
@@ -320,14 +326,14 @@ def avalanche():
 
 @fig
 def hash_properties():
-    items = ['Jednosmjernost|zadan je sažetak: nađi bilo koji ulaz s njim', 'Otpornost na podmetanje|zadan je ulaz: nađi drugi s istim sažetkom', 'Otpornost na kolizije|nađi bilo koja dva ulaza s istim sažetkom']
+    items = ['Jednosmjernost|iz zadanog sažetka neizvedivo je pronaći ulaz', 'Otpornost na podmetanje|za zadani ulaz neizvedivo je pronaći drugi s istim sažetkom', 'Otpornost na kolizije|neizvedivo je pronaći bilo koja dva ulaza s istim sažetkom']
     return 12 + len(items) * 100 + 4, rows(items, title_x=225, sub_x=700), ''
 
 
 @fig
 def sha1_collision():
     s = panel(20, 10, 490, 230, 'SHA-1 (1995)', '2017: dvije različite PDF datoteke s istim sažetkom (Stevens et al.)', RED)
-    s += panel(530, 10, 490, 230, 'SHA-256', 'kolizija nije poznata; očekivana otpornost na kolizije 128 bitova (NIST)', GREEN)
+    s += panel(530, 10, 490, 230, 'SHA-256', 'kolizija nije poznata; za njezin bi pronalazak trebalo oko 2¹²⁸ pokušaja (NIST)', GREEN)
     return 255, s, ''
 
 
@@ -335,7 +341,7 @@ def sha1_collision():
 def hash_limits():
     s = panel(10, 10, 330, 270, 'Ne skriva pogodiv ulaz', 'iznos je 80 ili 60? izračunaj oba sažetka i usporedi', AMBER, 22)
     s += panel(355, 10, 330, 270, 'Ne kaže tko', 'isti sažetak može izračunati bilo tko', AMBER, 22)
-    s += panel(700, 10, 330, 270, 'Ne bira povijest', 'dvije različite povijesti imaju dva ispravna sažetka', AMBER, 22)
+    s += panel(700, 10, 330, 270, 'Ne određuje povijest', 'dvije različite povijesti imaju dva ispravna sažetka; koja je prihvaćena, sažetak ne kaže', AMBER, 22)
     return 295, s, ''
 
 
@@ -398,8 +404,8 @@ def tree(highlight=None):
     proof, comp = highlight or ((), ())
     txt = {3: 'tx3: 20 iz X na Y', 4: 'tx4: 10 iz Y na F', 5: 'tx5: 5 iz X na F', 6: 'tx6: 15 iz Y na X'}
     d = {f'h{i}': hx(t) for i, t in txt.items()}
-    d['h34'], d['h56'] = hx(d['h3'] + d['h4']), hx(d['h5'] + d['h6'])
-    d['r'] = hx(d['h34'] + d['h56'])
+    d['h34'], d['h56'] = hx_pair(d['h3'], d['h4']), hx_pair(d['h5'], d['h6'])
+    d['r'] = hx_pair(d['h34'], d['h56'])
     pos = {'h3': (140, 250), 'h4': (390, 250), 'h5': (650, 250), 'h6': (900, 250),
            'h34': (265, 145), 'h56': (775, 145), 'r': (520, 45)}
     label = {'h3': 'h3', 'h4': 'h4', 'h5': 'h5', 'h6': 'h6', 'h34': 'h34 = H(h3 ‖ h4)', 'h56': 'h56 = H(h5 ‖ h6)', 'r': 'korijen'}
@@ -441,11 +447,12 @@ def merkle_proof():
 
 @fig
 def shared_secret():
-    s = node(10, 20, 220, 120, 'D', 'zna ključ K') + node(810, 20, 220, 120, 'B', 'zna isti ključ K')
-    s += arrow(240, 60, 800, 60, color=BLUE) + text(520, 44, '„DA za tx1” + oznaka s K', 21, BLUE, 700)
-    s += arrow(800, 106, 240, 106, color=RED) + text(520, 138, 'B izradi „DA za tx2” + ispravnu oznaku', 21, RED, 700)
-    s += pill(520, 215, 1000, 'C ne može razlikovati je li poruku izradio D ili B', 'note', 23, 60)
-    return 255, s, ''
+    s = node(10, 15, 220, 110, 'D', 'zna ključ K') + node(810, 15, 220, 110, 'B', 'zna isti ključ K') + node(410, 165, 220, 110, 'C', 'treća strana')
+    s += arrow(240, 70, 800, 70, color=BLUE) + text(520, 52, '„DA za tx1” + oznaka izračunata s K', 21, BLUE, 700)
+    s += arrow(900, 133, 640, 215, color=RED)
+    s += text(835, 232, '„DA za tx2” + ispravna oznaka', 21, RED, 700) + text(835, 262, 'B tvrdi da je poruka od D', 21, RED, 600)
+    s += pill(520, 325, 1000, 'oznaku su mogli izraditi i D i B: C ne može znati tko je izradio poruku', 'note', 22, 58)
+    return 360, s, ''
 
 
 @fig
@@ -476,7 +483,7 @@ def sig_guarantees():
 
 @fig
 def sig_limits():
-    s = panel(10, 10, 330, 300, 'Dvoličnost', 'A potpiše i „DA za tx1” i „DA za tx2”: potpis to ne sprječava, ali dva potpisa dokazuju laž', RED, 21)
+    s = panel(10, 10, 330, 300, 'Dvoličnost', 'A za isto stanje i isti krug potpiše i „DA za tx1” i „DA za tx2”: potpis to ne sprječava, ali dva potpisa dokazuju laž', RED, 21)
     s += panel(355, 10, 330, 300, 'Čiji je ključ?', 'potpis kaže „vlasnik pkD”; da je to organizacija D, kaže popis članova', AMBER, 21)
     s += panel(700, 10, 330, 300, 'Ukraden ključ', 'tko ima skD, potpisuje kao D; potpis to ne može otkriti', AMBER, 21)
     return 325, s, ''
@@ -509,7 +516,7 @@ def block_structure():
     s += digest(510, 154, h[7], 19, 'middle', 400, 'prethodni h7: ')
     s += text(510, 186, 'korijen transakcija: r8', 20, INK)
     s += f'<rect x="255" y="218" width="510" height="102" rx="12" fill="#fff6ea" stroke="#ebcf9f" stroke-width="1.6"/>'
-    s += text(510, 244, 'TIJELO', 15, '#8a5a1c', 700) + text(510, 284, 'tx1, tx2, … (lista transakcija)', 20, INK)
+    s += text(510, 244, 'TIJELO', 15, '#8a5a1c', 700) + text(510, 284, 'tx1, … (lista transakcija)', 20, INK)
     s += text(830, 128, 'h8 = H(zaglavlje)', 21, VIOLET, 700).replace('text-anchor="middle"', 'text-anchor="start"') + arrow(822, 134, 772, 134, color=VIOLET)
     s += text(830, 260, 'r8 = Merkleov', 21, '#8a5a1c', 700).replace('text-anchor="middle"', 'text-anchor="start"')
     s += text(830, 286, 'korijen tijela', 21, '#8a5a1c', 700).replace('text-anchor="middle"', 'text-anchor="start"') + arrow(822, 268, 772, 268, color=AMBER)
@@ -540,7 +547,7 @@ def old_block_change():
 
 @fig
 def immutability():
-    items = ['Otkriva|izmjenu vidi svatko tko pamti stari vrh', 'Ne sprječava|tko kontrolira sve kopije, može prepisati sve blokove', 'Ovisi|o tome tko odlučuje koji je vrh pravi']
+    items = ['Otkriva|izmjenu vidi svatko tko pamti stari vrh', 'Ne sprječava|tko kontrolira sve kopije, može prepisati sve blokove', 'Uvjet|članovi se slažu koji je vrh važeći']
     return 12 + len(items) * 100 + 4, rows(items, title_x=170, sub_x=630), ''
 
 
@@ -567,7 +574,7 @@ def choose_history():
 
 @fig
 def counter():
-    items = ['„Nepromjenjiv”|stari vrh nitko ne pamti: preračunata povijest prolazi', '„Potpisano, dakle valjano”|B potpiše tx2 bez pokrića; potpis je ispravan', '„Sažetak skriva iznos”|80 ili 60: izračunaj oba i usporedi']
+    items = ['„Nepromjenjiv”|stari vrh nitko ne pamti: preračunata povijest prolazi', '„Potpisano, dakle valjano”|C potpiše tx2 kad je u fondu samo 20; potpis ispravan', '„Sažetak skriva iznos”|80 ili 60: izračunaj oba i usporedi']
     return 12 + len(items) * 100 + 4, rows(items, title_x=210, sub_x=680, sub_size=21), ''
 
 

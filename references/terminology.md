@@ -42,7 +42,7 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | obvezuje (sažetak vrha obvezuje povijest) | commits to | provisional (03) |
 | zapisnik koji otkriva izmjenu | tamper-evident log | provisional (03) |
 | Merkleovo stablo; korijen | Merkle tree; Merkle root | provisional (03) |
-| dokaz pripadnosti | proof of membership (inclusion proof) | provisional (03) |
+| dokaz pripadnosti | proof of membership (Merkle proof, inclusion proof) | provisional (03) |
 | digitalni potpis; privatni ključ; javni ključ | digital signature; private (secret) key; public key | provisional (03) |
 | oznaka sa zajedničkim ključem | message authentication code (MAC) | provisional (03) |
 | izvor, cjelovitost, neporecivost | authentication, integrity, non-repudiation | provisional (03) |
@@ -82,7 +82,66 @@ Lecturer-confirmed course titles (2026-10-08): **Blockchain aplikacije** / **Blo
 | sloj 1; sloj 2; rollup | layer 1; layer 2; rollup | provisional (06) |
 | optimistični rollup; dokaz prijevare; dokaz valjanosti; razdoblje osporavanja | optimistic rollup; fraud proof; validity proof; challenge period | provisional (06) |
 | blob | blob | provisional (06) |
+| pametni ugovor; varijabla stanja | smart contract; state variable | provisional (07) |
+| kompajler (prevoditelj); bajtni kod; ABI | compiler; bytecode; Application Binary Interface | provisional (07) |
+| struktura; preslikavanje | struct; mapping | provisional (07) |
+| pohrana; memorija; podaci poziva | storage; memory; calldata | provisional (07); u kodu ostaju ključne riječi |
+| poziv za čitanje; transakcija | view call; transaction | provisional (07) |
+| modifikator; prilagođena greška | modifier; custom error | provisional (07) |
+| vidljivost; sučelje; nasljeđivanje | visibility; interface; inheritance | provisional (07) |
+| transakcija stvaranja; postavljanje ugovora | contract creation transaction; deployment | provisional (07) |
+| zajednički registar radova | shared registry of works | provisional (07); tekući primjer od 07 |
+| preduhitrivanje | front-running | provisional (07), obrađuje se u 08 |
+| model napadača | adversary model | approved (lecturer, 2026-12-10); ne „model protivnika” |
+| test; pozitivni / negativni test | test; positive / negative test | approved (lecturer, 2026-12-10) |
+| pokrivenost testovima | code coverage | approved (lecturer, 2026-12-10); ne „pokrivenost koda” |
+| kontrola pristupa; administrator | access control; administrator (admin) | approved (lecturer, 2026-12-10) |
+| ponovni ulazak | reentrancy | approved (lecturer, 2026-12-10) |
+| provjere-učinci-interakcije | Checks-Effects-Interactions | approved (lecturer, 2026-12-10) |
+| bazni bod | basis point | approved (lecturer, 2026-12-10) |
+| *oracle*; problem *oracle* | oracle; oracle problem | approved (lecturer, 2026-12-10); ne prevodi se (ne „proročište”) |
+| *commit-reveal* (obveza = vrijednost koja se prvo objavljuje) | commit-reveal | approved (lecturer, 2026-12-10); naziv sheme se ne prevodi |
+| MEV (*maximal extractable value*) | maximal extractable value | approved (lecturer, 2026-12-10); ne prevodi se |
+| posrednik (proxy); nadogradnja | proxy; upgrade | approved (lecturer, 2026-12-10) |
+| statička analiza; revizija koda; nagrada za prijavu ranjivosti | static analysis; audit; bug bounty | approved (lecturer, 2026-12-10) |
 | predlagatelj bloka | block proposer | provisional (05), definira se u 06 |
+| decentralizirana aplikacija (*dApp*); sučelje | decentralized application (dApp); frontend | provisional (09); „sučelje” = korisničko sučelje u pregledniku, a ne `interface` iz Solidityja (07) |
+| fraza za oporavak | recovery phrase (seed phrase) | provisional (09) |
+| RPC čvor; pružatelj RPC usluge | RPC node; RPC provider | provisional (09) |
+| selektor funkcije; ABI kodiranje | function selector; ABI encoding | provisional (09) |
+| potpisnik | signer | provisional (09); u kodu `Signer` (ethers) |
+| identifikator lanca | chain ID | provisional (09); u kodu `chainId` |
+| zapis (događaja); tema | log; topic | provisional (09) |
+| potpis poruke; prijava s Ethereumom | message signature; Sign-In with Ethereum (SIWE) | provisional (09) |
+| testna mreža; *faucet* | testnet; faucet | provisional (09); *faucet* se ne prevodi |
+| spremište ključeva | keystore | provisional (09) |
+| adresiranje sadržajem | content addressing | provisional (10) |
+| CID; Merkle DAG; NFT; *pin* (ne prevode se) | content identifier; Merkle DAG; non-fungible token; pin | provisional (10) |
+| kodek | codec | provisional (10) |
+| komad | chunk | provisional (10) |
+| IPFS blok (različit od bloka u *blockchainu*) | IPFS block | provisional (10) |
+| usmjeravanje sadržaja | content routing | provisional (10) |
+| raspodijeljena tablica (DHT) | distributed hash table | provisional (10) |
+| čišćenje pohrane | garbage collection | provisional (10) |
+| pristupnik | gateway | provisional (10) |
+| pružatelj usluge *pinninga* | pinning service | provisional (10) |
+| dostupnost / trajnost | availability / permanence | provisional (10) |
+| metapodaci | metadata | provisional (10) |
+| indekser | indexer | provisional (11) |
+| na *blockchainu* / izvan *blockchaina* | on-chain / off-chain | provisional (11) |
+| preostalo povjerenje | residual trust | provisional (11) |
+| ispravnost / potpunost odgovora | correctness / completeness of a response | provisional (11) |
+| pozadinska usluga | backend service | provisional (11) |
+| arhivski čvor | archive node | provisional (11) |
+| provenijencija | provenance | provisional (11) |
+| opskrbni lanac | supply chain | provisional (11) |
+| zamjenjivi / nezamjenjivi token | fungible / non-fungible token | provisional (11) |
+| provjerljiva potvrda; izdavatelj | verifiable credential; issuer | provisional (11) |
+| snimka (glasova) | snapshot | provisional (11) |
+| kvorum (DAO): najmanje sudjelovanje, različito od kvoruma iz 02 | quorum (minimum participation) | provisional (11) |
+| zalog (različito od „polog” iz 06) | collateral | provisional (11) |
+| rok za prigovor | challenge period | provisional (11) |
+| DAO; DeFi (ne prevode se) | DAO; DeFi | provisional (11) |
 
 Record lecturer-approved decisions here. Pri prvom uvođenju pojma na slajdu i u skripti uz hrvatski naziv u zagradi navesti engleski u kurzivu, npr. čvor (*node*) (nastavnik, 2026-10-27). Preserve protocol/API identifiers. Explain concepts before shorthand.
 

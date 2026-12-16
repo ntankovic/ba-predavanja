@@ -115,3 +115,4 @@ Na nastavnikov zahtjev dodan je `chapter.hr.qmd`, pisani pratitelj uvoda izveden
 
 - Build: `just lecture 00-course-introduction` → `output/hr/lectures/00-course-introduction.pdf` (15 stranica); sve stranice vizualno pregledane.
 - [ ] Nastavnikov pregled teksta poglavlja.
+- 2026-12-16 (v1.10): poveznica na Moodle sada vodi na moodle.srce.hr; certifikat adrese e-ucenje.unipu.hr istekao je 31. 12. 2025., a adresa je ionako samo preusmjeravala.

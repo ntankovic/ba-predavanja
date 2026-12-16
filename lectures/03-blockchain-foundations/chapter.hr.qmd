@@ -45,19 +45,19 @@ Ne učimo kako su algoritmi iznutra građeni. Cilj je da za svaki alat znate re�
 
 U predavanju 02 glas je glasio „DA za $\mathrm{tx}_{1}$ · $S_{7}$”, a oznaku stanja dosad nismo koristili. Ona je ipak dio odluke. Glas tvrdi dvoje: polazim od stanja $S_{7}$ i na njega primjenjujem $\mathrm{tx}_{1}$. Odluka je par (prethodno stanje, prijedlog), jer se prijedlog provjerava nad stanjem: ima li fond pokriće, ovisi o tome iz kojeg stanja polazimo. Glasovi se zato smiju zbrojiti u isti kvorum samo ako svi polaze od istog $S_{7}$.
 
-Kako D zna da je B-ov $S_{7}$ jednak njegovom? Naivno bi B uz svaki glas poslao cijelo stanje. Pretpostavimo da je stanje, odnosno povijest koja do njega vodi, nakon godina rada naraslo na 1 TB, dok je $\mathrm{tx}_{1}$, niz „tx1: 80 iz F na X”, dug 17 bajtova. Jedan glas tada nosi 1 TB, a to je uz vezu od 1 Gbit/s 8000 sekundi, oko 2 sata i 13 minuta. Uz četiri člana i dostavu svatko svima jedna odluka traži n(n − 1) = 12 glasova, dakle 12 TB. Brojevi su ilustracija, ali pokazuju bit: veličina glasa raste s poviješću, a odluka bi trebala trajati sekunde.
+Kako D zna da je B-ov $S_{7}$ jednak njegovom? Naivno bi B uz svaki glas poslao cijelo stanje. Pretpostavimo da je stanje nakon godina rada naraslo na 1 TB, dok je $\mathrm{tx}_{1}$, niz „tx1: 80 iz F na X”, dug 17 bajtova. Jedan glas tada nosi 1 TB, a to je uz vezu od 1 Gbit/s 8000 sekundi, oko 2 sata i 13 minuta. Uz četiri člana i dostavu svatko svima jedna odluka traži n(n − 1) = 12 glasova, dakle 12 TB. Brojevi su ilustracija, ali pokazuju bit: veličina glasa raste s veličinom stanja, a odluka bi trebala trajati sekunde.
 
-![Glas je prethodno stanje i prijedlog; slanje cijelog stanja uz svaki glas je neizvedivo](assets/vote-state.hr.pdf){width=90% fig-alt="Glas DA za tx1 · v7 je prethodno stanje i prijedlog. Stanje v7, cijela povijest do njega, ima 1 TB; tx1 ima 17 bajtova i u mjerilu je tanka crta. Jedan glas s cijelim stanjem: 1 TB, 2 h 13 min uz 1 Gbit/s. Uz n = 4 i dostavu svatko svima: 12 glasova, 12 TB po odluci"}
+![Glas je prethodno stanje i prijedlog; slanje cijelog stanja uz svaki glas je neizvedivo](assets/vote-state.hr.pdf){width=90% fig-alt="Glas DA za tx1 · v7 je prethodno stanje i prijedlog. Cijelo stanje v7 ima 1 TB; tx1 ima 17 bajtova i u mjerilu je tanka crta. Jedan glas s cijelim stanjem: 1 TB, 2 h 13 min uz 1 Gbit/s. Uz n = 4 i dostavu svatko svima: 12 glasova, 12 TB po odluci"}
 
 **Nastavni rad (6–7 min):** Pitajte koliko bi odluka u danu sustav mogao donijeti kad bi svaki glas nosio cijelo stanje.
 
 ## Naivna provjera: usporedi cijelu kopiju
 
-Neka B i D svaki čuvaju svoju kopiju stanja $S_{7}$ od 1 TB i žele provjeriti jesu li kopije jednake. Najjednostavnije je da B pošalje cijelo stanje, a D ga usporedi sa svojim. To je skupo, a provjera se ponavlja uz svaki glas i sa svakim članom. Trebao bi nam kratak otisak cijele povijesti: niz od nekoliko desetaka bajtova koji se mijenja čim se promijeni bilo koji zapis. Usporedba otisaka zamjenjuje usporedbu kopija samo ako dvije različite povijesti ne mogu imati isti otisak, ili barem ako takve dvije povijesti nitko ne može pronaći.
+Neka B i D svaki čuvaju svoju kopiju stanja $S_{7}$ od 1 TB i žele provjeriti jesu li kopije jednake. Najjednostavnije je da B pošalje cijelo stanje, a D ga usporedi sa svojim. To je skupo, a provjera se ponavlja uz svaki glas i sa svakim članom. Trebao bi nam kratak otisak cijelog stanja: niz od nekoliko desetaka bajtova koji se mijenja čim se promijeni bilo koji podatak. Usporedba otisaka zamjenjuje usporedbu kopija samo ako nitko ne može pronaći dva različita stanja s istim otiskom.
 
-![Usporedba cijele kopije skupa je; treba kratak otisak](assets/naive-compare.hr.pdf){width=90% fig-alt="B i D imaju svaki stanje v7 od 1 TB. Prva mogućnost: pošalji cijelo stanje, 1 TB. Druga: pošalji 32 bajta, otisak stanja. Isti otisak znači isto stanje, ako dva različita stanja ne mogu imati isti otisak"}
+![Usporedba cijele kopije skupa je; treba kratak otisak](assets/naive-compare.hr.pdf){width=90% fig-alt="B i D imaju svaki stanje v7 od 1 TB. Prva mogućnost: pošalji cijelo stanje, 1 TB. Druga: pošalji 32 bajta, otisak stanja. Isti otisak znači isto stanje, ako nitko ne može pronaći dva različita stanja s istim otiskom"}
 
-**Nastavni rad (7–8 min):** Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svaku moguću povijest. Povijesti ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći.
+**Nastavni rad (7–8 min):** Pitajte koliko bi bajtova trebao imati otisak i zašto ne može biti jedinstven za svako moguće stanje. Mogućih stanja ima više nego nizova od 32 bajta, pa sudari moraju postojati; važno je da ih nitko ne može pronaći.
 
 ## Kriptografski sažetak
 
@@ -65,9 +65,9 @@ Neka B i D svaki čuvaju svoju kopiju stanja $S_{7}$ od 1 TB i žele provjeriti 
 **Kriptografski sažetak** (*cryptographic hash function*): funkcija $H$ koja ulazu bilo koje duljine pridružuje niz fiksne duljine, sažetak (*digest, hash*). Ista ulazna vrijednost uvijek daje isti sažetak, a sažetak se brzo računa.
 :::
 
-Primjer je SHA-256, koji daje sažetak od 256 bitova, odnosno 32 bajta ili 64 heksadekadska znaka. Standard ga definira u odjeljku 6.2 ([FIPS 180-4, 2015](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)). Sažetak niza „tx1: 80 iz F na X” počinje s `f2588032`; sažetak gigabajtne datoteke također ima točno 64 heksadekadska znaka. Iz sažetka se ne može vratiti ulaz: gigabajt se ne može smjestiti u 32 bajta. Sažetak je otisak, a ne sažimanje podataka.
+Primjer je SHA-256, koji daje sažetak od 256 bitova, odnosno 32 bajta ili 64 heksadekadska znaka. Standard ga definira u odjeljku 6.2 ([FIPS 180-4, 2015](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)). Sažetak niza „tx1: 80 iz F na X” počinje s `f2588032`; sažetak stanja od 1 TB također ima točno 64 heksadekadska znaka. Iz sažetka se ne može vratiti ulaz: terabajt se ne može smjestiti u 32 bajta. Sažetak je otisak, a ne sažimanje podataka.
 
-![Ulaz bilo koje duljine, sažetak uvijek iste duljine](assets/hash-function.hr.pdf){width=90% fig-alt="Ulazi „tx1: 80 iz F na X” i „cijela povijest, 1 GB” ulaze u funkciju H (SHA-256). Izlazi: f2588032…49fd28, 256 bita, i drugi niz od 64 heksadekadska znaka, također 256 bita. Ulaz bilo koje duljine, sažetak uvijek iste duljine"}
+![Ulaz bilo koje duljine, sažetak uvijek iste duljine](assets/hash-function.hr.pdf){width=90% fig-alt="Ulazi „tx1: 80 iz F na X” i „cijelo stanje v7, 1 TB” ulaze u funkciju H (SHA-256). Izlazi: f2588032…49fd28, 256 bita, i drugi niz od 64 heksadekadska znaka, također 256 bita. Ulaz bilo koje duljine, sažetak uvijek iste duljine"}
 
 **Nastavni rad (8–11 min):** Izračunajte sažetak uživo, npr. `printf 'tx1: 80 iz F na X' | shasum -a 256`, i pokažite da isti ulaz uvijek daje isti rezultat.
 
@@ -87,9 +87,9 @@ Standard kaže da su algoritmi sigurni jer je računski neizvedivo pronaći poru
 - **Otpornost na podmetanje** (otpornost na druge praslike, *second-preimage resistance*): za zadani ulaz ne može se pronaći drugi ulaz s istim sažetkom. To štiti naš slučaj: D pamti sažetak povijesti, a napadač ne može podmetnuti drukčiju povijest s istim sažetkom.
 - **Otpornost na kolizije** (*collision resistance*): ne mogu se pronaći bilo koja dva različita ulaza s istim sažetkom. To je najjači zahtjev, jer napadač sam bira oba ulaza. Štiti slučaj u kojem napadač unaprijed pripremi dvije verzije zapisa, jednu pokaže na potpisivanje, a drugu kasnije podmetne.
 
-„Ne može se pronaći” znači da bi trebalo neizvedivo mnogo računanja. Za SHA-256 jednosmjernost iznosi 256 bitova, a otpornost na kolizije 128 bitova, oko $2^{128}$ pokušaja ([SP 800-107 Rev. 1, §4.1 i Tablica 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf)). Kolizije su lakše zbog paradoksa rođendana: među mnogo ulaza koje napadač sam bira, bilo koja dva smiju imati isti sažetak. Kod jednosmjernosti napadač mora pogoditi jedan zadani sažetak od $2^{256}$ mogućih. Kod kolizije uz $k$ izračunatih sažetaka postoji oko $k^2/2$ parova, a svaki se par podudara s vjerojatnošću $2^{-256}$; podudaranje se zato očekuje kad je $k^2 \approx 2^{256}$, tj. $k \approx 2^{128}$. Isti učinak vidi se u grupi od 23 osobe: vjerojatnost da dvije imaju isti rođendan veća je od 1/2, iako je mogućih dana 365.
+„Ne može se pronaći” ne znači da rješenje ne postoji, nego da bi njegovo traženje zahtijevalo neizvedivo mnogo računanja. Za SHA-256 jednosmjernost iznosi 256 bitova, a otpornost na kolizije 128 bitova, oko $2^{128}$ pokušaja ([SP 800-107 Rev. 1, §4.1 i Tablica 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-107r1.pdf)). Kolizije su lakše zbog paradoksa rođendana: među mnogo ulaza koje napadač sam bira, bilo koja dva smiju imati isti sažetak. Kod jednosmjernosti napadač mora pogoditi jedan zadani sažetak od $2^{256}$ mogućih. Kod kolizije uz $k$ izračunatih sažetaka postoji oko $k^2/2$ parova, a svaki se par podudara s vjerojatnošću $2^{-256}$; podudaranje se zato očekuje kad je $k^2 \approx 2^{256}$, tj. $k \approx 2^{128}$. Isti učinak vidi se u grupi od 23 osobe: vjerojatnost da dvije imaju isti rođendan veća je od 1/2, iako je mogućih dana 365.
 
-![Svako svojstvo kaže što napadač ne može izračunati u razumnom vremenu](assets/hash-properties.hr.pdf){width=90% fig-alt="Jednosmjernost: zadan je sažetak, nađi bilo koji ulaz s njim. Otpornost na podmetanje: zadan je ulaz, nađi drugi s istim sažetkom. Otpornost na kolizije: nađi bilo koja dva ulaza s istim sažetkom"}
+![Svako svojstvo kaže što napadač ne može izračunati u razumnom vremenu](assets/hash-properties.hr.pdf){width=90% fig-alt="Jednosmjernost: iz zadanog sažetka neizvedivo je pronaći ulaz. Otpornost na podmetanje: za zadani ulaz neizvedivo je pronaći drugi s istim sažetkom. Otpornost na kolizije: neizvedivo je pronaći bilo koja dva ulaza s istim sažetkom"}
 
 **Nastavni rad (14–18 min):** Za svako svojstvo pitajte tko bira što: kod jednosmjernosti napadač ne bira ništa, kod podmetanja bira drugi ulaz, kod kolizije oba.
 
@@ -99,21 +99,21 @@ Standard kaže da su algoritmi sigurni jer je računski neizvedivo pronaći poru
 
 Ta svojstva nisu dokazana; ona su pretpostavka da nitko ne zna brži napad od pogađanja. Pretpostavka može pasti. SHA-1, standardiziran 1995., dugo se smatrao sigurnim, a 2017. objavljene su dvije različite PDF datoteke s istim SHA-1 sažetkom ([Stevens et al., 2017](https://shattered.io/static/shattered.pdf)). Za SHA-256 kolizija nije poznata. Sustav koji počiva na sažetku mora zato imati način da algoritam zamijeni, a dugotrajni zapisi trebaju navesti koji je algoritam korišten.
 
-![Svojstva su pretpostavka o algoritmu, a ne zakon prirode](assets/sha1-collision.hr.pdf){width=90% fig-alt="SHA-1 (1995): 2017. dvije različite PDF datoteke s istim sažetkom (Stevens et al.). SHA-256: kolizija nije poznata; očekivana otpornost na kolizije 128 bita (NIST). Svojstva su pretpostavka o algoritmu, a ne zakon prirode"}
+![Svojstva su pretpostavka o algoritmu, a ne zakon prirode](assets/sha1-collision.hr.pdf){width=90% fig-alt="SHA-1 (1995): 2017. dvije različite PDF datoteke s istim sažetkom (Stevens et al.). SHA-256: kolizija nije poznata; za njezin bi pronalazak trebalo oko 2¹²⁸ pokušaja (NIST). Svojstva su pretpostavka o algoritmu, a ne zakon prirode"}
 
 **Nastavni rad (21–23 min):** Pitajte što bi kolizija SHA-256 značila za zapis koji je D potpisao prije deset godina.
 
 ## Što sažetak ne radi
 
-Tri zablude su česte. Prvo, sažetak ne skriva pogodiv ulaz. Ako je poznato da je iznos 80 ili 60, napadač izračuna oba sažetka i usporedi. Jednosmjernost štiti samo ulaze koje je nemoguće pogoditi. Drugo, sažetak ne kaže tko ga je izračunao. Sažetak poruke „DA za $\mathrm{tx}_{1}$” može izračunati bilo tko, pa sažetak nije dokaz da je poruku poslao D. Treće, sažetak ne bira povijest. Dvije različite povijesti imaju dva ispravno izračunata sažetka; sažetak kaže samo jesu li dvije kopije jednake, a ne koja je prava.
+Tri zablude su česte. Prvo, sažetak ne skriva pogodiv ulaz. Ako je poznato da je iznos 80 ili 60, napadač izračuna oba sažetka i usporedi. Jednosmjernost štiti samo ulaze koje je nemoguće pogoditi. Drugo, sažetak ne kaže tko ga je izračunao. Sažetak poruke „DA za $\mathrm{tx}_{1}$” može izračunati bilo tko, pa sažetak nije dokaz da je poruku poslao D. Treće, sažetak ne određuje koja je od dviju povijesti prihvaćena. Dvije različite povijesti imaju dva ispravno izračunata sažetka; sažetak kaže samo jesu li dvije kopije jednake.
 
-![Tri česte zablude o sažetku](assets/hash-limits.hr.pdf){width=90% fig-alt="Ne skriva pogodiv ulaz: iznos je 80 ili 60? Izračunaj oba sažetka i usporedi. Ne kaže tko: isti sažetak može izračunati bilo tko. Ne bira povijest: dvije različite povijesti imaju dva ispravna sažetka"}
+![Tri česte zablude o sažetku](assets/hash-limits.hr.pdf){width=90% fig-alt="Ne skriva pogodiv ulaz: iznos je 80 ili 60? Izračunaj oba sažetka i usporedi. Ne kaže tko: isti sažetak može izračunati bilo tko. Ne određuje povijest: dvije različite povijesti imaju dva ispravna sažetka, a sažetak ne kaže koja je prihvaćena"}
 
 **Nastavni rad (23–25 min):** Za svaku zabludu pitajte koji će je alat u nastavku predavanja popraviti. Druga vodi na potpis, treća na konsenzus, a prva ostaje ograničenje sažetka.
 
-## Vježba: koje svojstvo štiti napadnutoga?
+## Vježba: koje svojstvo sprječava napad?
 
-| Napad | Koje svojstvo štiti napadnutoga? |
+| Napad | Koje svojstvo sprječava napad? |
 |---|---|
 | D je zapamtio sažetak svoje kopije povijesti. Napadač mu želi predati drukčiju povijest koju bi D prihvatio kao istu. | otpornost na podmetanje |
 | Napadač sam sastavi dvije verzije ugovora tako da im se sažeci podudaraju. C pohrani sažetak prve verzije kao dokaz dogovora, a napadač kasnije pokaže drugu. | otpornost na kolizije |
@@ -157,9 +157,9 @@ Izmjena jednog starog bloka zato ne ostaje lokalna: ili je veza prekinuta, ili j
 
 **Nastavni rad (32–37 min):** Neka jedan student na ploči „izmijeni” blok 7, a drugi prati koje sažetke mora promijeniti da izmjena ostane skrivena. U prezentaciji studenti izmjenu izvode u simulaciji sa stvarnim sažecima: izmijene blok 7, „napadač” preračuna veze, a vrh koji D pamti tada se više ne podudara.
 
-## Jedan sažetak vrha čuva cijelu povijest
+## Sažetak vrha otkriva izmjenu bilo kojeg ranijeg bloka
 
-Iz prethodnog slijedi važna posljedica. Ako B i D imaju isti sažetak vrha $h_{8}$, onda imaju isti blok 8, pa i isti $h_{7}$ zapisan u njemu, pa isti blok 7, i tako unatrag do prvog bloka. Usporedba 32 bajta zamjenjuje usporedbu cijele povijesti, kao što smo tražili na početku. Kažemo da sažetak vrha obvezuje (*commits to*) cijelu povijest. To vrijedi uz otpornost na podmetanje: napadač ne može pronaći drukčiji blok s istim sažetkom.
+Iz prethodnog slijedi važna posljedica. Ako B i D imaju isti sažetak vrha $h_{8}$, onda imaju isti blok 8, pa i isti $h_{7}$ zapisan u njemu, pa isti blok 7, i tako unatrag do prvog bloka. Ista povijest, primijenjena od istog početnog stanja, daje i isto stanje. Usporedba 32 bajta zato zamjenjuje usporedbu cijelog stanja, kao što smo tražili na početku. Kažemo da sažetak vrha obvezuje (*commits to*) cijelu povijest. To vrijedi uz otpornost na podmetanje: napadač ne može pronaći drukčiji blok s istim sažetkom.
 
 ![Sažetak vrha obvezuje cijelu povijest iza njega](assets/head-hash.hr.pdf){width=90% fig-alt="B ima vrh h8, D ima vrh h8; usporede 32 bajta. Isti h8, isti blok 8, isti h7 u njemu, …, ista cijela povijest. Sažetak vrha obvezuje cijelu povijest iza njega"}
 
@@ -195,7 +195,7 @@ Za četiri transakcije računamo $h_{3} = H(\mathrm{tx}_{3})$, …, $h_{6} = H(\
 
 ## Dokaz pripadnosti
 
-Klijent koji zna korijen bloka 9 želi provjeriti da je $\mathrm{tx}_{5}$ u bloku. Ne treba mu cijeli blok, nego samo sažeci s puta od lista do korijena koje ne može sam izračunati. Za $\mathrm{tx}_{5}$ to su $h_{6}$ i $h_{34}$:
+**Dokaz pripadnosti** (*Merkle proof*) pokazuje da je transakcija u bloku, a da se pritom ne preuzima cijeli blok. Klijent koji zna korijen bloka 9 želi provjeriti da je $\mathrm{tx}_{5}$ u bloku. Ne treba mu cijeli blok, nego samo sažeci s puta od lista do korijena koje ne može sam izračunati. Za $\mathrm{tx}_{5}$ to su $h_{6}$ i $h_{34}$:
 
 1. Klijent izračuna $h_{5} = H(\mathrm{tx}_{5})$.
 2. Iz $h_{5}$ i dobivenog $h_{6}$ izračuna $h_{56}$.
@@ -206,7 +206,7 @@ Dokaz ima po jedan sažetak za svaku razinu stabla, dakle $\lceil \log_2 n \rcei
 
 ![Dokaz za tx5: zeleni sažeci h6 i h34; narančasti se računaju, korijen se uspoređuje](assets/merkle-proof.hr.pdf){width=90% fig-alt="Isto stablo; h6 i h34 su zeleni (dokaz), h5, h56 i korijen su narančasti (računa ih klijent). Dokaz za tx5: zeleni sažeci h6 i h34; narančasti se računaju, korijen se uspoređuje"}
 
-**Nastavni rad (46–51 min):** Neka studenti za $\mathrm{tx}_{3}$ sami navedu sažetke dokaza. To su $h_{4}$ i $h_{56}$. U prezentaciji simulacija pokazuje stablo od osam transakcija: klik na transakciju ističe dokaz, a izmjena transakcije mijenja izračunani korijen.
+**Nastavni rad (46–51 min):** Neka studenti za $\mathrm{tx}_{3}$ sami navedu sažetke dokaza. To su $h_{4}$ i $h_{56}$. U prezentaciji simulacija pokazuje stablo od osam transakcija ($\mathrm{tx}_{3}$–$\mathrm{tx}_{10}$): klik na transakciju ističe dokaz, a izmjena transakcije mijenja izračunani korijen.
 
 ## Vježba: koliko sažetaka?
 
@@ -218,7 +218,7 @@ Blok ima 1000 transakcija. Koliko sažetaka sadrži dokaz pripadnosti jedne tran
 
 Prelazimo na prvo pitanje predavanja. Sažetak ne kaže tko je poruku poslao, jer ga može izračunati bilo tko. Prvi pokušaj: D i B dijele tajni ključ $K$, a D uz poruku šalje oznaku izračunatu iz poruke i $K$. Takva oznaka (*message authentication code*, MAC) dokazuje da ju je izradio netko tko zna $K$. Između dvaju sudionika to je dovoljno. U konzorciju nije: B zna isti ključ, pa može izraditi poruku „DA za $\mathrm{tx}_{2}$” s ispravnom oznakom i tvrditi da je od D. Treća strana, npr. C, ne može razlikovati je li poruku izradio D ili B. Za glasanje među nepovjerljivim organizacijama treba oznaka koju može provjeriti svatko, a izraditi samo jedan.
 
-![Zajednička tajna dokazuje samo „netko tko zna K”](assets/shared-secret.hr.pdf){width=90% fig-alt="D i B znaju isti ključ K. D šalje „DA za tx1” s oznakom izračunatom s K. B može izraditi „DA za tx2” s ispravnom oznakom. C ne može razlikovati je li poruku izradio D ili B. Zajednička tajna dokazuje samo „netko tko zna K”"}
+![Zajednička tajna dokazuje samo „netko tko zna K”](assets/shared-secret.hr.pdf){width=90% fig-alt="D i B znaju isti ključ K. D šalje „DA za tx1” s oznakom izračunatom s K. B sam izradi „DA za tx2” s ispravnom oznakom i pošalje je članu C tvrdeći da je od D. C ne može znati tko je izradio poruku. Zajednička tajna dokazuje samo „netko tko zna K”"}
 
 **Nastavni rad (52–55 min):** Pitajte bi li pomoglo da svaki par članova ima svoj ključ. B i D i dalje dijele ključ, pa B može krivotvoriti poruku od D prema sebi, a C je ne može provjeriti.
 
@@ -252,7 +252,7 @@ Uz pretpostavku da je $sk_D$ tajan, ispravan potpis jamči tri stvari ([FIPS 186
 - **Cjelovitost** (*integrity*): poruka nije mijenjana nakon potpisivanja.
 - **Neporecivost** (*non-repudiation*): primatelj može trećoj strani pokazati da je potpis izradio D, pa D ne može kasnije uvjerljivo tvrditi da poruku nije potpisao.
 
-Neporecivost je ono što nismo imali sa zajedničkim ključem. To odgovara i na drugu pretpostavku iz predavanja 02: D ne može kasnije tvrditi da je glasao drukčije, jer B čuva potpisanu poruku.
+Neporecivost je ono što nismo imali sa zajedničkim ključem. D ne može poreći glas koji je potpisao, jer B čuva potpisanu poruku i može je pokazati drugima.
 
 ![Što potpis jamči, uz pretpostavku da je skD tajan](assets/sig-guarantees.hr.pdf){width=90% fig-alt="Izvor: poruku je potpisao vlasnik privatnog ključa skD. Cjelovitost: poruka nije mijenjana nakon potpisivanja. Neporecivost: D ne može poreći potpis pred trećom stranom. Što potpis jamči, uz pretpostavku da je skD tajan"}
 
@@ -260,15 +260,15 @@ Neporecivost je ono što nismo imali sa zajedničkim ključem. To odgovara i na 
 
 ## Što potpis ne jamči
 
-Potpis ne sprječava dvoličnost. Lažljivac A može potpisati „DA za $\mathrm{tx}_{1}$” i poslati je B-u, a zatim potpisati „DA za $\mathrm{tx}_{2}$” i poslati je C-u. Oba su potpisa ispravna. Ali sada dvoličnost ostavlja trag: dvije potpisane proturječne poruke za isto stanje i isti krug dokaz su da je A lagao, i taj dokaz može provjeriti svatko. Potpis zato ne smanjuje prag iz predavanja 02 sam po sebi, ali omogućuje otkrivanje i kažnjavanje lažljivca.
+Potpis ne sprječava dvoličnost. Lažljivac A može za isto stanje i isti krug potpisati „DA za $\mathrm{tx}_{1}$” i poslati je B-u, a zatim potpisati „DA za $\mathrm{tx}_{2}$” i poslati je C-u. Oba su potpisa ispravna. Ali sada dvoličnost ostavlja trag: dvije potpisane proturječne poruke za isto stanje i isti krug dokaz su da je A lagao, i taj dokaz može provjeriti svatko. Potpis zato ne smanjuje prag iz predavanja 02 sam po sebi, ali omogućuje otkrivanje i kažnjavanje lažljivca.
 
 Potpis ne kaže kojoj organizaciji ključ pripada. Kaže samo „potpisao je vlasnik $pk_D$”. Da je to organizacija D, kaže popis članova. Ako napadač na popisu zamijeni $pk_D$ svojim ključem, njegovi potpisi prolaze kao potpisi od D. Zato se veza ključa i vlasnika mora dobiti pouzdanim putem.
 
 Potpis ne štiti od krađe ključa. Tko ima $sk_D$, potpisuje kao D, a potpis to ne može otkriti.
 
-Potpis ne jamči ni valjanost sadržaja. B može ispravno potpisati prijedlog $\mathrm{tx}_{2}$ i kad ta isplata nema pokriće. Potpis kaže tko je nešto rekao, a ne je li to istina ni je li dopušteno.
+Potpis ne jamči ni valjanost sadržaja. C može ispravno potpisati prijedlog $\mathrm{tx}_{2}$ (60 iz F) i nakon izvršene $\mathrm{tx}_{1}$, kad je u fondu samo 20. Potpis kaže tko je nešto rekao, a ne je li to istina ni je li dopušteno.
 
-![Što potpis ne jamči](assets/sig-limits.hr.pdf){width=90% fig-alt="Dvoličnost: A potpiše i „DA za tx1” i „DA za tx2”; potpis to ne sprječava, ali dva potpisa dokazuju laž. Čiji je ključ? Potpis kaže „vlasnik pkD”; da je to organizacija D, kaže popis članova. Ukraden ključ: tko ima skD, potpisuje kao D; potpis to ne može otkriti"}
+![Što potpis ne jamči](assets/sig-limits.hr.pdf){width=90% fig-alt="Dvoličnost: A za isto stanje i isti krug potpiše i „DA za tx1” i „DA za tx2”; potpis to ne sprječava, ali dva potpisa dokazuju laž. Čiji je ključ? Potpis kaže „vlasnik pkD”; da je to organizacija D, kaže popis članova. Ukraden ključ: tko ima skD, potpisuje kao D; potpis to ne može otkriti"}
 
 **Nastavni rad (64–67 min):** Povežite dvoličnost s lažljivcem A iz primjera 4 u predavanju 02: s potpisima B i C mogu usporediti poruke i dokazati da je A glasao dvaput.
 
@@ -291,13 +291,13 @@ B primi četiri poruke. Za svaku odlučite smije li je brojati kao glas od D u k
 | „DA za $\mathrm{tx}_{1}$ · $S_{7}$ · krug 3”, potpis se provjerava s $pk_D$ s popisa | da |
 | ista poruka, potpis se provjerava s ključem koji je pošiljatelj priložio uz poruku | ne: ključ nije s popisa članova |
 | „DA za $\mathrm{tx}_{1}$ · $S_{7}$ · krug 2”, potpis ispravan | ne: drugi krug |
-| „DA za $\mathrm{tx}_{2}$ · $S_{7}$ · krug 3”, potpis ispravan, a B već ima „DA za $\mathrm{tx}_{1}$ · $S_{7}$ · krug 3” od D | ne broji nijednu: dokaz dvoličnosti |
+| „DA za $\mathrm{tx}_{2}$ · $S_{7}$ · krug 3”, potpis ispravan, a B već ima „DA za $\mathrm{tx}_{1}$ · $S_{7}$ · krug 3” od D | ne: D je u istom krugu potpisao dva različita glasa, pa B ne broji nijedan i čuva oba kao dokaz dvoličnosti |
 
 **Nastavni rad (73–75 min):** Dvije minute u parovima, zatim otkrivajte odgovore redak po redak. Drugi redak je najčešća pogreška.
 
 ## Transakcija kao potpisan zapis
 
-Sada možemo složiti alate. Transakcija je zapis promjene stanja: $\mathrm{tx}_{1}$ kaže „iz F, na X, iznos 80, osnova $S_{7}$” i nosi potpis predlagatelja B. Potpis kaže tko je transakciju predložio i da nije mijenjana. Osnova $S_{7}$ sprječava da se ista transakcija izvrši dvaput. Valjanost, npr. ima li fond pokriće, svaki član provjerava sam, prema pravilima koja su svi prihvatili. Potpis tu provjeru ne zamjenjuje.
+Sada možemo složiti alate. Transakcija je zapis promjene stanja: $\mathrm{tx}_{1}$ kaže „iz F, na X, iznos 80, osnova $S_{7}$” i nosi potpis predlagatelja B. Potpis kaže tko je transakciju predložio i da nije mijenjana. Osnova $S_{7}$ znači da transakcija vrijedi samo za to stanje, pa se ne može izvršiti dvaput. Valjanost, npr. ima li fond pokriće, svaki član provjerava sam, prema pravilima koja su svi prihvatili. Potpis tu provjeru ne zamjenjuje.
 
 ![Transakcija je potpisan zapis promjene; svaki član sam provjerava pokriće](assets/tx-record.hr.pdf){width=90% fig-alt="TRANSAKCIJA tx1: iz F, na X, iznos 80, osnova v7, potpis σB (predlaže B). Transakcija je potpisan zapis promjene; svaki član sam provjerava pokriće"}
 
@@ -309,7 +309,7 @@ Sada možemo složiti alate. Transakcija je zapis promjene stanja: $\mathrm{tx}_
 **Blok** (*block*): skup transakcija s zaglavljem. Zaglavlje sadrži barem redni broj bloka, sažetak zaglavlja prethodnog bloka i Merkleov korijen transakcija u tijelu.
 :::
 
-Sažetak bloka računa se nad zaglavljem: $h_{8} = H(\text{zaglavlje bloka }8)$. Zaglavlje je kratko, a ipak obvezuje sve: preko sažetka prethodnog bloka cijelu povijest, a preko Merkleova korijena sve transakcije u bloku. Promjena jedne transakcije mijenja korijen, korijen mijenja zaglavlje, a zaglavlje $h_{8}$. Konkretni sustavi u zaglavlje dodaju i druga polja, npr. vrijeme; ovdje nam trebaju samo ova tri.
+Dosad smo računali sažetak cijelog bloka. Od sada se sažetak bloka računa samo nad zaglavljem: $h_{8} = H(\text{zaglavlje bloka }8)$. Zaglavlje je kratko, a ipak obvezuje sve: preko sažetka prethodnog bloka cijelu povijest, a preko Merkleova korijena sve transakcije u bloku. Promjena jedne transakcije mijenja korijen, korijen mijenja zaglavlje, a zaglavlje $h_{8}$. Konkretni sustavi u zaglavlje dodaju i druga polja, npr. vrijeme; ovdje nam trebaju samo ova tri.
 
 ![Sažetak zaglavlja preko korijena obvezuje i sve transakcije](assets/block-structure.hr.pdf){width=90% fig-alt="Blok 8. Zaglavlje: broj 8, prethodni h7, korijen transakcija r8. Tijelo: tx1 i ostale transakcije. h8 = H(zaglavlje); r8 = Merkleov korijen. Sažetak zaglavlja preko korijena obvezuje i sve transakcije"}
 
@@ -347,7 +347,7 @@ Izmjena je otkrivena na više neovisnih mjesta. Da bi je ostali prihvatili, izmj
 
 Za *blockchain* se često kaže da je nepromjenjiv. Točnije je reći da izmjenu čini vidljivom, uz tri uvjeta. Otkriva izmjenu svakome tko pamti stari vrh ili potpisane glasove za stari blok. Ne sprječava izmjenu onome tko kontrolira sve kopije: ako sve četiri organizacije zajedno odluče prepisati povijest, mogu preračunati blokove i potpisati nove glasove. I ovisi o tome tko odlučuje koji je vrh pravi: nova povijest postaje „prava” čim je prihvati dovoljno članova. Nepromjenjivost je zato uvjetno jamstvo koje ovisi o tome tko čuva kopije i tko odlučuje, a ne fizička nemogućnost izmjene.
 
-![Nepromjenjivost je uvjetno jamstvo, a ne fizička nemogućnost izmjene](assets/immutability.hr.pdf){width=90% fig-alt="Otkriva: izmjenu vidi svatko tko pamti stari vrh. Ne sprječava: tko kontrolira sve kopije, može prepisati sve blokove. Ovisi: o tome tko odlučuje koji je vrh pravi. Nepromjenjivost je uvjetno jamstvo, a ne fizička nemogućnost izmjene"}
+![Nepromjenjivost je uvjetno jamstvo, a ne fizička nemogućnost izmjene](assets/immutability.hr.pdf){width=90% fig-alt="Otkriva: izmjenu vidi svatko tko pamti stari vrh. Ne sprječava: tko kontrolira sve kopije, može prepisati sve blokove. Uvjet: članovi se slažu koji je vrh važeći. Nepromjenjivost je uvjetno jamstvo, a ne fizička nemogućnost izmjene"}
 
 **Nastavni rad (88–90 min):** Pitajte bi li *blockchain* kojim upravlja jedna organizacija bio nepromjenjiv. Ne: ona kontrolira sve kopije.
 
@@ -369,21 +369,21 @@ Sažeci i potpisi kažu je li povijest dosljedna i tko je što potpisao. Ne kaž
 
 **Nastavni rad (95–97 min):** Pitajte zašto potpisani glasovi kvoruma nisu dovoljni u otvorenoj mreži. Napadač stvori dovoljno ključeva i sam potpiše kvorum.
 
-## Ponavljanje: što ne štima u ovom prijedlogu?
+## Ponavljanje: koji su zaključci pogrešni?
 
 > „Isplate zapisujemo u *blockchain*, **pa je povijest nepromjenjiva**. Svaku isplatu potpisuje predlagatelj, **pa znamo da je valjana**. Iznose u blokovima ne objavljujemo, nego samo njihove sažetke, **pa su iznosi tajni**.”
 
-**Nastavni rad (97–101 min):** Pet minuta u skupinama od troje: za svaku podebljanu tvrdnju pronađite izvođenje u kojem ne vrijedi.
+**Nastavni rad (97–101 min):** Četiri minute u skupinama od troje: za svaku podebljanu tvrdnju pronađite primjer u kojem ne vrijedi.
 
 ## Tri tvrdnje, tri protuprimjera
 
-Prva tvrdnja zanemaruje uvjete nepromjenjivosti: ako stari vrh nitko ne pamti ili sve kopije kontrolira jedna strana, preračunata povijest prolazi sve provjere. Druga tvrdnja miješa izvor i valjanost: B može ispravno potpisati $\mathrm{tx}_{2}$ i kad ta isplata nema pokriće; potpis kaže tko je isplatu predložio, a pokriće provjerava svaki član. Treća tvrdnja zanemaruje da sažetak ne skriva pogodiv ulaz: ako je iznos 80 ili 60, napadač izračuna oba sažetka i usporedi.
+Prva tvrdnja zanemaruje uvjete nepromjenjivosti: ako stari vrh nitko ne pamti ili sve kopije kontrolira jedna strana, preračunata povijest prolazi sve provjere. Druga tvrdnja miješa izvor i valjanost: C može ispravno potpisati $\mathrm{tx}_{2}$ i nakon $\mathrm{tx}_{1}$, kad je u fondu samo 20; potpis kaže tko je isplatu predložio, a pokriće provjerava svaki član. Treća tvrdnja zanemaruje da sažetak ne skriva pogodiv ulaz: ako je iznos 80 ili 60, napadač izračuna oba sažetka i usporedi.
 
-![Tri tvrdnje iz prijedloga i protuprimjer za svaku](assets/counter.hr.pdf){width=90% fig-alt="„Nepromjenjiv”: stari vrh nitko ne pamti, preračunata povijest prolazi. „Potpisano, dakle valjano”: B potpiše tx2 bez pokrića; potpis je ispravan. „Sažetak skriva iznos”: 80 ili 60, izračunaj oba i usporedi. Tri tvrdnje iz prijedloga i protuprimjer za svaku"}
+![Tri tvrdnje iz prijedloga i protuprimjer za svaku](assets/counter.hr.pdf){width=90% fig-alt="„Nepromjenjiv”: stari vrh nitko ne pamti, preračunata povijest prolazi. „Potpisano, dakle valjano”: C potpiše tx2 kad je u fondu samo 20; potpis je ispravan. „Sažetak skriva iznos”: 80 ili 60, izračunaj oba i usporedi. Tri tvrdnje iz prijedloga i protuprimjer za svaku"}
 
 **Nastavni rad (101–104 min):** Za svaki protuprimjer pitajte koji je odjeljak ranije pokazao isti problem.
 
-## Sažetak
+## Zaključak
 
 Kriptografski sažetak je kratak otisak podataka: izmjena ulaza postaje vidljiva, uz pretpostavku da algoritam ostaje otporan na podmetanje i kolizije. Blokovi povezani pokazivačima sažetkom čine povijest u kojoj sažetak vrha obvezuje sve ranije blokove, a Merkleovo stablo isto čini za transakcije u bloku i omogućuje kratke dokaze pripadnosti. Digitalni potpis kaže tko je poruku potpisao i da nije mijenjana, uz tajan privatni ključ i pouzdano poznat javni ključ. Složeni zajedno, ti alati čine *blockchain* repliciranim stanjem koje svatko može provjeriti. Ne biraju, međutim, koja je od dviju dosljednih povijesti prava. To radi konsenzus.
 

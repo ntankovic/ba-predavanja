@@ -83,6 +83,48 @@
 .reveal .course-plan-slide .plan-entry strong { color: #20384d; }
 
 
+/* Lecture 02 (same layout as 01): one visual trace per slide, with space for the teaching question. */
+.reveal .illustrated-slide > p { font-size: 29px; line-height: 1.25; margin: 12px 0; }
+.reveal .illustrated-slide > p > img { max-height: 340px; width: 100%; }
+.reveal h2 { font-size: 1.4em; }
+.reveal pre { font-size: 0.7em; }
+.reveal table { font-size: 0.78em; }
+.reveal #title-slide h1 { font-size: 1.8em; }
+
+/* Version chips: state versions read as labels, not prose. */
+.reveal .ver { display: inline-block; padding: 0.02em 0.45em; border-radius: 999px; font-size: 0.82em; font-weight: 600; line-height: 1.25; border: 1.5px solid; vertical-align: 0.06em; }
+.reveal .ver.v7 { background: #edf1f5; border-color: #a9b9c6; color: #3d5568; }
+.reveal .ver.v8 { background: #e3f4ea; border-color: #86c3a0; color: #1f6b43; }
+.reveal .ver.v9 { background: #fdf1e3; border-color: #e3b77a; color: #8a5a1c; }
+
+/* Variables and expressions (n, f, n ≥ 3f + 1) read as mathematics, not prose (lecturer, 2026-10-27). */
+.reveal .expr { font-family: "STIX Two Math", "STIX Two Text", "Cambria Math", "Times New Roman", serif; font-style: italic; font-size: 1.05em; color: #4a3a78; background: #f3effa; padding: 0 0.22em; border-radius: 0.25em; white-space: nowrap; }
+.reveal h2 .expr { color: inherit; background: none; padding: 0; }
+
+/* Outcomes slide copied from WA 01 (lecturer, 2026-10-28). */
+/* Outcomes slide: numbered cards with highlighted verb, prerequisites strip. */
+.reveal .outcomes-slide > p:first-of-type { font-size:24px; color:#536b7b; margin:0 0 14px; }
+.reveal .outcomes-slide ol { list-style:none; counter-reset:outcome; margin:0; padding:0; display:grid; gap:10px; }
+.reveal .outcomes-slide ol li { counter-increment:outcome; display:flex; align-items:center; gap:18px; margin:0; padding:10px 18px; font-size:26px; line-height:1.25; background:#f3f8fb; border:1px solid #d4e3ec; border-radius:14px; }
+.reveal .outcomes-slide ol li::before { content:counter(outcome); flex:0 0 38px; height:38px; border-radius:50%; background:#3886ad; color:#fff; font-weight:700; font-size:21px; display:flex; align-items:center; justify-content:center; }
+.reveal .outcomes-slide ol li strong { color:#105d80; }
+.reveal .outcomes-slide .prereq { margin-top:22px; padding:12px 18px; background:#fff8ec; border-left:5px solid #d5ad70; border-radius:10px; }
+.reveal .outcomes-slide .prereq p { margin:0; font-size:23px; line-height:1.35; }
+.reveal .outcomes-slide .prereq-label { display:inline-block; margin-right:10px; padding:2px 10px; border-radius:999px; background:#d5ad70; color:#fff; font-size:18px; font-weight:700; vertical-align:2px; }
+
+/* Bloom level badge on outcome cards (revised taxonomy). */
+.reveal .outcomes-slide .bloom { margin-left:auto; flex:0 0 auto; padding:3px 12px; border-radius:999px; font-size:17px; font-weight:600; border:1.5px solid; white-space:nowrap; }
+.reveal .outcomes-slide .b2 { background:#e7f3fb; border-color:#8cbad7; color:#184d70; }
+.reveal .outcomes-slide .b3 { background:#e6f4ee; border-color:#86c2a6; color:#1f6447; }
+.reveal .outcomes-slide .b4 { background:#f0ebfa; border-color:#b5a0d4; color:#594079; }
+.reveal .outcomes-slide .b5 { background:#fff2df; border-color:#d5ad70; color:#795219; }
+
+/* Outcomes: fixed layout (number left, Bloom badge right) so inline code does not split the text. */
+.reveal .outcomes-slide ol li { display:block; position:relative; padding:12px 175px 12px 74px; }
+.reveal .outcomes-slide ol li::before { position:absolute; left:18px; top:50%; transform:translateY(-50%); width:38px; display:flex; }
+.reveal .outcomes-slide .bloom { position:absolute; right:16px; top:50%; transform:translateY(-50%); margin:0; }
+.reveal .outcomes-slide ol li code { font-size:0.85em; }
+
 /* Attendance QR after the title slide, same as lecture 00 (lecturer, 2026-10-28). */
 .reveal .attendance-slide { text-align: center; }
 .reveal .attendance-slide .attendance-content { margin: 24px auto 0; width: 100%; }
@@ -90,3 +132,48 @@
 .reveal .attendance-slide .attendance-content p + p { margin-top: 0.35em; }
 .reveal .attendance-slide img { margin: 0; width: 455.4px; height: 455.4px; }
 .reveal .attendance-slide > h2::after { margin-left:auto; margin-right:auto; }
+
+/* Transactions are amber chips tx with a subscript, like the TRANSAKCIJA pills in diagrams (lecturer, 2026-10-29). */
+.reveal .tx { display: inline-block; padding: 0.02em 0.45em; border-radius: 999px; font-size: 0.82em; font-weight: 600; line-height: 1.25; border: 1.5px solid #ebcf9f; background: #fff6ea; color: #8a5a1c; vertical-align: 0.06em; }
+
+/* Lecture 03 visual pass (lecturer, 2026-11-27): compact definitions, wide figures, simulation slides. */
+.reveal .definition { border: none; border-left: 6px solid #3886ad; background: #f1f7fb; border-radius: 0 12px 12px 0;
+  padding: 0.45em 0.8em 0.5em; margin: 0.2em 0 0.55em; font-size: 0.8em; line-height: 1.3; }
+.reveal .definition > .definition-heading { display: inline; float: left; margin: 0.12em 0.6em 0 0; padding: 0.05em 0.6em;
+  border-radius: 999px; background: #3886ad; color: #fff; font-size: 0.72em; font-weight: 700; }
+.reveal .definition > .definition-heading p { margin: 0; }
+.reveal .definition p { margin: 0; }
+.reveal .illustrated-slide > p > img { max-height: 420px; }
+.reveal .illustrated-slide > p:has(img) { margin: 18px 0 10px; }
+.reveal .lab-slide h2 { margin-bottom: 0.35em; }
+.reveal .lab-slide > p { font-size: 24px; line-height: 1.3; margin: 0 0 10px; color: #435568; }
+
+/* Exercise with the three properties as choices above a compact table (lecturer, 2026-11-27). */
+.reveal .exercise-compact .prop-choices p { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.reveal .exercise-compact .prop-choices .answer-chip { font-size: 19px; padding: 0.3em 0.7em; }
+.reveal .exercise-compact table { font-size: 22px; }
+.reveal .exercise-compact table th:first-child, .reveal .exercise-compact table td:first-child { width: 70%; }
+.reveal .exercise-compact table td { padding: 0.4em 0.55em; }
+
+/* Members (organizations A–D) in prose are square chips, distinct from round tx/state chips (lecturer, 2026-11-27). */
+.reveal .node { display: inline-block; min-width: 1.15em; padding: 0 0.28em; border-radius: 0.28em; border: 1.5px solid #8fb6cd;
+  background: #eaf3f9; color: #1d4a68; font-weight: 700; font-size: 0.86em; line-height: 1.3; text-align: center; vertical-align: 0.06em; }
+.reveal .node.liar { background: #fbeaec; border-color: #e3a5ad; color: #b23a48; }
+.reveal h2 .node { font-size: 0.66em; padding: 0.05em 0.3em; vertical-align: 0.16em; }
+
+/* Colour swatch next to a colour word in prose, matching the highlight in the figure or simulation (lecturer, 2026-11-27). */
+.reveal .swatch { display: inline-block; width: 0.55em; height: 0.55em; border-radius: 50%; vertical-align: 0.06em; margin-right: 0.2em; }
+.reveal .sw-green { background: #2f7a4f; }
+.reveal .sw-orange { background: #c27612; }
+
+/* Lecture 04: unspent outputs as teal chips u₁ · 100 · F (lecturer style, 2026-11-27). */
+.reveal .utxo { display: inline-block; padding: 0.02em 0.5em; border-radius: 999px; font-size: 0.82em; font-weight: 600; line-height: 1.25;
+  border: 1.5px solid #8cc7bc; background: #e4f4f1; color: #2f8577; vertical-align: 0.06em; }
+
+/* Lecture 05: accounts as violet chips (A, Budžet), gas as a slate pill; code listings stay readable at 22px. */
+.reveal .acct { display: inline-block; padding: 0.02em 0.5em; border-radius: 0.3em; font-size: 0.82em; font-weight: 600; line-height: 1.25;
+  border: 1.5px solid #b5a0d4; background: #f0ebfa; color: #594079; vertical-align: 0.06em; }
+.reveal .gas { display: inline-block; padding: 0.02em 0.5em; border-radius: 999px; font-size: 0.82em; font-weight: 600; line-height: 1.25;
+  border: 1.5px solid #a9b9c6; background: #edf1f5; color: #3d5568; vertical-align: 0.06em; white-space: nowrap; }
+.reveal .code-slide pre { font-size: 0.74em; }
+.reveal .code-slide pre code { max-height: 470px; }

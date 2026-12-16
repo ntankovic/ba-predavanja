@@ -1,51 +1,497 @@
 ---
 title: "Arhitekture blockchain aplikacija"
 lang: hr
+syntax-definitions:
+  - assets/solidity.xml
 ---
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Nacrt za nastavnikov pregled.** Predavanje traje 110 minuta s raspravom, a uključuje tri simulacije i dvije vježbe. Kod se nalazi u mapi `code/` ovog predavanja: indekser događaja registra, HTTP pretraga, provjera odgovora prema ugovoru i šest testova. Sve radi na lokalnom čvoru, bez stvarnih sredstava. Engleski prijevod slijedi nakon pregleda hrvatske verzije.
 
-## Ishodi učenja
+## Vodič kroz predavanje
 
-- Raspodijeliti odgovornosti on-chain/off-chain
-- Identificirati preostalo povjerenje u usluge
-- Obrazložiti cjelovitu arhitekturu
+Zajednički registar radova nakon predavanja 10 ima ugovor, sučelje, novčanik i datoteke na IPFS-u. Korisnici sada traže pretragu, kontakte, obavijesti i potvrdu identiteta. Ništa od toga nije posao ugovora, ali svaki novi dio uvodi nekoga tko ga održava i kome korisnik vjeruje. Danas zato najprije uvodimo četiri pitanja kojima za svaki podatak i svaki izračun odlučujemo treba li mu konsenzus. Istim pitanjima zatim ispitujemo indekser, *oracle*, pozadinsku uslugu, identitet i tokene, a potom tri scenarija: opskrbni lanac, DAO i DeFi. Na kraju crtamo cjelovitu arhitekturu registra i za svaku ovisnost zapisujemo povjerenje koje ostaje.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Gdje smo stali
 
-## Problem i predznanje
+![Stanje registra nakon predavanja 10](assets/recap-10.hr.pdf){width=90% fig-alt="Predavanje 10: ugovor čuva vlasnika, sažetak slike i CID; IPFS čuva metapodatke i sliku, dostupne dok netko čuva kopiju; sučelje provjerava preuzete bajtove. Otvoreno za danas: kako pretražiti tisuće radova, tko još sudjeluje u aplikaciji, što ako taj sudionik laže ili prestane raditi"}
 
-Koji dio aplikacije treba zajednički konsenzus, a koji ne?
+Sučelje popis radova gradi tako da pročita sve događaje `Registriran`, a zatim za svaki rad pošalje upit ugovoru. Broj upita raste s brojem radova, pa je za deset radova to prihvatljivo, a za deset tisuća nije.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (1–3 min):** Pitajte kako sučelje danas pronalazi radove i koliko upita šalje. Pitajte zatim tko bi za nas mogao pripremiti popis i kako bismo znali da je popis točan.
 
-## Pojmovi i pretpostavke
+## Pitanje predavanja
 
-On-chain vs off-chain computation/storage; oracles; indexers; IPFS; backend services; identity; tokens; NFTs; DAOs; supply chain; provenance; DeFi; hybrid architectures
+**Koji dio aplikacije treba zajednički konsenzus, a koji ne?**
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Konsenzus je potreban kada se strane koje si ne vjeruju moraju složiti o istom zapisu. Podatak koji korisnik može sam provjeriti ili ponovno izračunati može biti izvan *blockchaina*. Svaki takav vanjski dio ima operatera, odnosno onoga tko uslugu pokreće i održava. Zato moramo znati što se događa ako operater laže ili nestane.
 
-## Primjer i tijek stanja
+**Nastavni rad (3–4 min):** Napišite pitanje na ploču. Na kraju predavanja studenti odgovaraju na primjeru cijelog registra.
 
-Dodati pretragu/indexer i prikaz izvora podataka; usporediti scenarije provenijencije, DAO-a i DeFi-ja.
+## Ishodi i predznanje
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Nakon predavanja moći ćete:
 
-## Ispad i poboljšani dizajn
+1. **objasniti** kako indekser čita događaje i obrađuje reorganizaciju (razumijevanje);
+2. **rasporediti** dijelove aplikacije na *blockchain* i izvan njega prema četiri pitanja (primjena);
+3. **provjeriti** odgovor indeksera u ugovoru i navesti što ta provjera ne otkriva (primjena);
+4. **usporediti** opskrbni lanac, DAO i DeFi prema ovisnosti o vanjskim podacima (analiza);
+5. **obrazložiti** cjelovitu arhitekturu i preostalo povjerenje u njoj (vrednovanje).
 
+Predznanje: predavanje 02 (Sybil napad), 06 (finalnost, reorganizacija), 08 (administrator, problem *oracle*), 09 (RPC čvor, događaji, potpis poruke) i 10 (CID i dostupnost na IPFS-u). Potrebne su i osnove SQL-a.
 
+**Nastavni rad (4–6 min):** Najavite 110 minuta, tri simulacije i dvije vježbe. Kratice DAO i DeFi objašnjavaju se kada ih prvi put koristimo.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Što korisnici još traže od registra
 
-## Rasprava i provjera razumijevanja
+Muzej A, galerija B i udruga C postavljaju pet novih zahtjeva:
 
+![Pet novih zahtjeva](assets/requests.hr.pdf){width=90% fig-alt="Pretraga: pronađi sve radove koji u nazivu imaju riječ izložba. Kontakt: komu se javiti za posudbu plakata. Obavijest: javi mi e-poštom kada se vlasnik rada promijeni. Identitet: pripada li račun 0xf39F…2266 doista muzeju. Prijevoz: je li temperatura u prijevozu bila ispod 25 °C"}
 
+Zahtjevi su različite prirode. Pretraga radi s podacima koji već jesu na *blockchainu*. Kontakt je privatan podatak. Obavijest traži program koji stalno radi. Identitet i temperatura su tvrdnje o svijetu izvan *blockchaina*. Ugovor zato može ostati gotovo nepromijenjen, ali aplikacija više nije jedan program.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (6–9 min):** Za svaki zahtjev neka studenti kažu bi li ga riješili u ugovoru. Odgovore zapišite bez ispravljanja i vratite im se nakon simulacije rasporeda.
 
-## Sažetak i literatura
+## Četiri pitanja za svaki dio aplikacije
 
+Da bi odluka bila obrazložena, svaki podatak i svaki izračun ispitujemo istim pitanjima:
 
+![Četiri pitanja za svaki dio aplikacije](assets/method.hr.pdf){width=90% fig-alt="Tko se mora složiti: koje strane moraju vidjeti isti zapis. Tko smije mijenjati i tko provjerava to ovlaštenje. Što ako operater laže ili nestane: može li korisnik to otkriti i nastaviti bez njega. Koliko stoji: gas, kašnjenje, javnost podataka, održavanje"}
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Prvo pitanje odlučuje treba li konsenzus. Ako se dvije strane o podatku mogu sporiti, a nijedna ne priznaje drugoj pravo da odluči sama, potreban je zajednički zapis. Drugo pitanje traži pravilo pristupa, kao kod modifikatora u predavanju 08. Treće otkriva koliko ovisimo o operateru. Laž i nestanak dva su različita ispada: prvi ugrožava ispravnost podatka, a drugi njegovu dostupnost. Četvrto je cijena. Osim gasa i održavanja, cijena je i to što su podaci na javnom *blockchainu* vidljivi svima.
 
+**Nastavni rad (9–12 min):** Pitajte zašto se laž i nestanak ispituju odvojeno. Primjer: sažetak otkriva zamijenjenu datoteku, ali ne pomaže kada datoteke više nema.
+
+## Primjer: vlasništvo i pretraga
+
+| Pitanje | Vlasnik rada | Pretraga po nazivu |
+|---|---|---|
+| Tko se mora složiti? | A, B i C o jednom vlasniku | nitko; svatko može tražiti sam |
+| Tko smije mijenjati? | samo vlasnik, svojim potpisom | nitko; rezultat slijedi iz zapisa |
+| Operater laže ili nestane? | nema jednog operatera | rezultat se može ponovno izračunati |
+| Koliko stoji? | prijenos oko 30 000 gasa | u bazi podataka bez gasa |
+| **Odluka** | **stanje ugovora** | **izvan *blockchaina*** |
+
+Kod vlasništva A i C mogu tvrditi suprotno, pa pravilo mora provesti netko kome vjeruju obje strane; ovdje je to ugovor. Kod pretrage nema spora: tko god iz istih zapisa izdvoji nazive s riječju „izložbe”, dobiva isti popis. Na lokalnom čvoru izmjerili smo 29 651 gasa za `prenesi` i 161 538 gasa za `registriraj`.
+
+**Nastavni rad (12–15 min):** Pitajte bi li pretraga trebala konsenzus kada bi poredak rezultata donosio korist, npr. prvo mjesto na izložbi. Tada bi poredak postao predmet spora, pa bi odgovor na prvo pitanje bio drukčiji.
+
+## Četiri mjesta za podatak
+
+Podatak može biti na *blockchainu* (*on-chain*) ili izvan njega (*off-chain*). Izvan *blockchaina* postoje tri slučaja koja se razlikuju po tome što korisnik može provjeriti:
+
+![Četiri mjesta za podatak](assets/placements.hr.pdf){width=90% fig-alt="Na blockchainu: 1 stanje ugovora, npr. vlasnik rada, mijenja se samo transakcijom prema pravilima. Izvan blockchaina: 2 uz sažetak, npr. slika plakata, datoteka je izvan, a njezin sažetak u ugovoru; 3 izvedeno, npr. indeks naziva, može se ponovno izračunati iz blockchaina; 4 vlastita baza, npr. kontakt osobe, nema traga na blockchainu, vrijedi riječ operatera"}
+
+1. **Stanje ugovora:** promjene provode pravila ugovora, a zapis čuvaju čvorovi mreže.
+2. **Uz sažetak:** datoteka je negdje drugdje, a ugovor čuva njezin sažetak ili CID. Zamjena se otkriva, ali dostupnost nije osigurana (predavanje 10).
+3. **Izvedeno iz *blockchaina*:** podatak se može ponovno izračunati iz javnih zapisa. Ako operater nestane, netko drugi može pokrenuti isti izračun.
+4. **Vlastita baza:** na *blockchainu* nema traga, pa vrijedi riječ operatera. Za privatne i izbrisive podatke to je prednost, a ne nedostatak.
+
+**Nastavni rad (15–18 min):** Za svako mjesto pitajte što korisnik može provjeriti i što gubi ako operater nestane.
+
+## Zašto ne pretraživati u ugovoru
+
+Pretragu bismo mogli napisati i kao funkciju ugovora koja u petlji uspoređuje nazive. Svaki pročitani naziv troši gas, pa trošak raste s brojem radova:
+
+![Gas za jednu pretragu u ugovoru](assets/search-gas.hr.pdf){width=90% fig-alt="Gas za jednu pretragu u ugovoru: 10 radova 53 651, 100 radova 314 393, 1000 radova 2 921 705; procjena: oko 5800 radova doseže ograničenje od 16 777 216 gasa po transakciji"}
+
+Prve tri vrijednosti izmjerene su ugovorom `code/contracts/PretragaUUgovoru.sol`, kada je traženi naziv zadnji. Prirast je oko 2900 gasa po radu, pa bi pretraga oko 5800 radova dosegnula najveću dopuštenu potrošnju jedne transakcije, 16 777 216 gasa ([EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)). Zadnja je vrijednost procjena, a ne mjerenje. Funkcija uspoređuje samo cijeli naziv; traženje dijela naziva još je skuplje.
+
+Poziv za čitanje (`eth_call`) korisnik ne plaća. Čvor ga ipak izvršava na vlastitom računalu i može ograničiti njegovo trajanje i gas. Skup izračun zato ne postaje besplatan, nego ga plaća netko drugi.
+
+**Nastavni rad (18–21 min):** Pitajte kada bi pretraga u ugovoru ipak bila potrebna. Kada o njezinu rezultatu ovisi promjena stanja, kao kod zabrane duplikata. Tada se ne koristi petlja, nego preslikavanje `idPoSazetku` (07).
+
+## Simulacija: raspored dijelova aplikacije
+
+Simulacija sadrži pet dijelova registra, a za svaki je zapisan zahtjev. Odaberite mjesto i promatrajte trošak, posljedicu laži i posljedicu nestanka operatera. Zelena polja ispunjavaju zahtjev, žuta ga ispunjavaju uz ograničenje, a crvena ga ne ispunjavaju.
+
+Slika plakata ima 909 250 bajtova. Upis u pohranu ugovora u riječima od 32 bajta, po 22 100 gasa, tražio bi oko 628 milijuna gasa, odnosno najmanje 38 transakcija. E-adresu ne rješava ni sažetak: moguće adrese mogu se isprobavati dok se ne pronađe ona s istim sažetkom.
+
+**Nastavni rad (21–26 min):** Krenite od gumba „Sve u ugovor” i prikaza „trošak i javnost”. Zatim „Sve u vlastitu bazu” i „operater laže”. Neka studenti mijenjaju raspored dok svaki dio ne ispuni zahtjev, pa ga usporede s predloženim.
+
+## Vježba: gdje pripada?
+
+| Dio registra | Odluka i obrazloženje |
+|---|---|
+| oznaka spora | ugovor: svi moraju vidjeti istu oznaku |
+| popis svih radova galerije B | izvedeno iz događaja |
+| zapisnik o oštećenju (PDF, 4 MB) | uz sažetak; osobne podatke ukloniti |
+| broj otvaranja stranice rada | vlastita baza: nitko se ne mora složiti |
+| popis tko je tražio posudbu | vlastita baza: privatno i izbrisivo |
+
+Zapisnik o oštećenju može imati i drugi odgovor. Ako ga nitko izvan muzeja ne treba provjeravati, dovoljna je vlastita baza. Odluka, dakle, ne ovisi o vrsti datoteke, nego o tome tko se u nju treba pouzdati.
+
+**Nastavni rad (26–30 min):** Tri minute u parovima, jedna za provjeru. Tražite obrazloženje prema četirima pitanjima, a ne samo naziv mjesta.
+
+## Od događaja do pretraživog indeksa
+
+::: {.definition number="11.1"}
+**Indekser** (*indexer*): usluga koja čita blokove i događaje te iz njih gradi bazu podataka prilagođenu upitima aplikacije.
+:::
+
+![Od događaja do odgovora na upit](assets/indexer.hr.pdf){width=90% fig-alt="Registar objavljuje događaje Registriran(1, A), Registriran(2, B), Prenesen(1, A, C). Indekser čita blokove redom i upisuje u bazu: rad 1, Plakat izložbe, vlasnik C; rad 2, Katalog izložbe, vlasnik B. Sučelje šalje upit izložbe i dobiva odgovor"}
+
+Dokumentacija projekta The Graph razlog opisuje ovako: „Blockchains are optimized for writing and verifying transactions, not for reading or analyzing them” ([The Graph, About](https://thegraph.com/docs/en/about/)). Indekser je obrazac, a The Graph jedan od proizvoda koji ga ostvaruju. Naš je indekser mali program u mapi `code/indekser/` koji za spremanje koristi SQLite, ugrađen u Node.js.
+
+Indekser mora pratiti svaki događaj koji utječe na prikaz. Kada bi čitao samo `Registriran`, za rad 1 prikazivao bi prvog vlasnika A, a ne sadašnjeg vlasnika C.
+
+**Nastavni rad (30–33 min):** Pitajte zašto je u bazi vlasnik rada 1 C. Pitajte i što bi se dogodilo da ugovor pri prijenosu ne objavljuje događaj: indekser bi morao ponovno čitati pohranu za svaki rad.
+
+## Indekser obrađuje jedan blok
+
+Indekser obrađuje blokove redom. Uz podatke iz događaja sprema i sažetak samog bloka. Isječak funkcije `obradi` iz `code/indekser/indekser.js`:
+
+```javascript
+const blok = await this.provider.getBlock(broj);
+const prethodni = this.zadnjiBlok();
+if (!blok || (prethodni && blok.parentHash !== prethodni.hash)) return false;
+const zapisi = await this.provider.getLogs({
+  address: this.registar.target, blockHash: blok.hash });
+for (const z of zapisi) {
+  const d = this.registar.interface.parseLog(z);
+  if (d?.name === "Registriran") {
+    // naziv nije u događaju; čita se iz pohrane i nikad se ne mijenja,
+    // pa je dovoljno trenutačno stanje
+    const rad = await this.registar.radovi(d.args.id);
+    novi.push({ z, d, naziv: rad.naziv, vlasnik: d.args.vlasnik });
+  }
+  if (d?.name === "Prenesen") novi.push({ z, d, vlasnik: d.args.na });
+}
+```
+
+Zapisi se traže prema sažetku bloka, a ne prema broju. Time je osigurano da pripadaju baš tom bloku, i kada se u međuvremenu dogodi reorganizacija ([EIP-234](https://eips.ethereum.org/EIPS/eip-234)). Ako novi blok ne nastavlja zadnji spremljeni, funkcija vraća `false`, a sljedeće usklađivanje najprije uklanja zamijenjene blokove.
+
+Svi reci jednog bloka zatim se upisuju jednom transakcijom baze. Riječ je o transakciji u smislu baza podataka, a ne o transakciji na *blockchainu*: ako se indekser prekine, blok je upisan cijeli ili nije upisan uopće.
+
+Naziv se čita iz trenutačnog stanja. Za nazive iz davnih blokova zato nije potreban arhivski čvor, odnosno čvor koji čuva sva stara stanja. Uobičajeni čvor programa Geth čuva stanja približno zadnjih 128 blokova ([Geth, Archive mode](https://geth.ethereum.org/docs/fundamentals/archive)).
+
+**Nastavni rad (33–36 min):** Pitajte što bi se dogodilo bez transakcije baze kada se indekser prekine usred bloka s dvama događajima. Pri ponovnom pokretanju jedan bi događaj nedostajao ili bi bio upisan dvaput.
+
+## Reorganizacija u indeksu
+
+Reorganizacija (06) zamjenjuje blok drugim blokom. Zapisi starog bloka nestaju s *blockchaina*, ali reci koje je indekser iz njih izveo ostaju u bazi:
+
+![Usporedba indeksa i blockchaina nakon zamjene bloka 5](assets/reorg.hr.pdf){width=90% fig-alt="Blockchain nakon zamjene: blok 3 sažetak 93cf, blok 4 sažetak d290, novi blok 5 sažetak c115. Indeks prije usklađivanja: blok 3 i blok 4 jednaki, stari blok 5 sažetak e9f8 s radom Letak izložbe. Zajednički blok je 4, od njega se nastavlja"}
+
+Broj bloka nije dovoljan za usporedbu jer i stari i novi blok imaju broj 5. Razlikuju se po sažetku. Sažeci na slici skraćene su vrijednosti iz jednog pokretanja skripte `code/scripts/pokaz.ts`; pri novom pokretanju bit će drukčiji.
+
+**Nastavni rad (36–38 min):** Pitajte što korisnik vidi ako indekser ne primijeti zamjenu: rad „Letak izložbe” koji u ugovoru ne postoji.
+
+## Uklanjanje zamijenjenih blokova
+
+Indekser kreće od zadnjeg spremljenog bloka i ide unatrag dok ne pronađe blok čiji se sažetak podudara s čvorom. To je zajednički blok, a sve nakon njega briše se i ponovno čita:
+
+```javascript
+async ukloniZamijenjene() {
+  let z;
+  while ((z = this.zadnjiBlok())) {
+    const blok = await this.provider.getBlock(z.broj);
+    if (blok?.hash === z.hash) return; // zajednički blok
+    this.transakcija(() => {
+      this.db.prepare("DELETE FROM radovi WHERE blok = ?").run(z.broj);
+      this.db.prepare("DELETE FROM vlasnici WHERE blok = ?").run(z.broj);
+      this.db.prepare("DELETE FROM blokovi WHERE broj = ?").run(z.broj);
+    });
+  }
+}
+```
+
+Tablica `vlasnici` pamti svaku promjenu vlasnika zajedno s brojem bloka. Kada se prijenos iz zamijenjenog bloka obriše, prethodni vlasnik ponovno je zadnji u tablici. Da spremamo samo trenutačnog vlasnika, prethodnoga ne bismo znali vratiti.
+
+Druga je mogućnost indeksirati samo finalizirane blokove. Dok vrijede pretpostavke finalnosti iz predavanja 06, oni se ne zamjenjuju, pa brisanje nije potrebno. Cijena je kašnjenje: na Ethereumu se do finalnosti tipično čeka oko 13 minuta.
+
+**Nastavni rad (38–41 min):** Pitajte koja je mogućnost bolja za pretragu plakata, a koja za obavijest o prijenosu. Za pretragu je korisnija svježina uz oznaku da zapis nije konačan. Obavijest e-poštom ne može se povući, pa se šalje nakon finalnosti.
+
+## Upit indekseru
+
+Cijela se aplikacija pokreće lokalno. Nakon `npx hardhat node` i postavljanja ugovora modulom Ignition (08) pokreće se indekser, a zatim i stranica s pretragom (`npm run app`):
+
+```{.terminal code-line-numbers="false"}
+$ npm run indekser
+Indekser: http://127.0.0.1:3011/radovi?trazi=
+$ curl -s "http://127.0.0.1:3011/radovi?trazi=plakat"
+{"blok":5,
+ "hash":"0x8d67e6b5…09a8a1",
+ "radovi":[{"id":1,"naziv":"Plakat izložbe",
+   "sazetak":"0x2304e88f…a444ab",
+   "vlasnik":"0x70997970…dc79C8"}]}
+```
+
+Ispis je prelomljen i skraćen. Jedan HTTP upit zamjenjuje čitanje svih radova. Polja `blok` i `hash` govore do kojeg je bloka indeks došao, a klijentu su potrebna za provjeru. Odgovor nije potpisan ni dokazan: vratio ga je program čiji operater može pogriješiti ili lagati.
+
+**Nastavni rad (41–43 min):** Pokažite upit uživo. Pitajte po čemu se ovaj odgovor razlikuje od odgovora RPC čvora. I čvoru vjerujemo (09), ali indekser dodaje još jednog operatera i vlastiti izračun.
+
+## Što klijent može provjeriti
+
+![Ispravnost i potpunost odgovora](assets/check.hr.pdf){width=90% fig-alt="Ispravnost: je li vraćeni redak točan; usporedba s radovi(1) u ugovoru, jedan upit po vraćenom retku; promijenjen vlasnik se otkriva. Potpunost: jesu li vraćeni svi radovi; treba pročitati sve nazive, 1000 radova znači 1000 upita; izostavljen rad ostaje skriven"}
+
+**Ispravnost** znači da je svaki vraćeni redak jednak zapisu u ugovoru. Provjerava se jednim upitom po retku. **Potpunost** znači da nije izostavljen nijedan odgovarajući rad. Iz samog odgovora to se ne vidi. Klijent može pročitati sve radove od 1 do `brojRadova`, ali tada je sam obavio posao indeksera.
+
+Usporedba dvaju neovisnih indeksera djelomično pomaže. Razlika znači da barem jedan griješi. Jednaki odgovori nisu dokaz, jer oba mogu izostaviti isti rad. Obje provjere pretpostavljaju da RPC čvor preko kojega čitamo ugovor vraća stvarno stanje.
+
+**Nastavni rad (43–46 min):** Pitajte za koga bi izostavljanje bilo korisno. Primjer: indekser koji održava galerija ne prikazuje radove konkurentske galerije.
+
+## Provjera odgovora u ugovoru
+
+Razlika između indeksa i ugovora ne znači uvijek laž. Indeks možda kasni, ili je čitao blok koji je u međuvremenu zamijenjen. Funkcija iz `code/app/provjera.js` razlikuje te slučajeve:
+
+```javascript
+export async function provjeriRad(registar, odgovor, rad) {
+  if (isti(rad, await registar.radovi(rad.id))) return "odgovara ugovoru";
+  // razlika još ne znači laž: indeks možda kasni
+  const blok = await registar.runner.provider.getBlock(odgovor.blok);
+  if (blok?.hash !== odgovor.hash) return "indeks opisuje nepostojeći blok";
+  const tada = await registar.radovi(rad.id, { blockTag: odgovor.blok });
+  return isti(rad, tada) ? "indeks kasni" : "indeks vraća netočan podatak";
+}
+```
+
+Najprije se redak uspoređuje sa sadašnjim stanjem. Ako se razlikuje, provjerava se postoji li blok na koji se indeks poziva. Na kraju se redak uspoređuje sa stanjem u tom bloku: ako je tada bio točan, indeks samo kasni. Zadnji korak radi dok čvor čuva staro stanje.
+
+Skripta `npm run pokaz` izvodi sedam koraka na lokalnom čvoru u procesu. Tri od njih:
+
+```{.terminal code-line-numbers="false"}
+$ npm run pokaz
+2. A prenio rad 1 na C, indeks kasni
+  rad 1, vlasnik A: indeks kasni
+3. indekser mijenja vlasnika
+  rad 1, vlasnik B: indeks vraća netočan podatak
+4. indekser izostavlja rad 2
+  rad 1, vlasnik C: odgovara ugovoru
+```
+
+U koraku 4 svi vraćeni reci odgovaraju ugovoru, a rad 2 ipak nedostaje. Skripta ga pronalazi tek čitanjem svih radova.
+
+**Nastavni rad (46–49 min):** Pitajte kojim bi redom studenti postavili provjere i zašto usporedba sa sadašnjim stanjem dolazi prva: u uobičajenom slučaju dovoljan je jedan upit.
+
+## Simulacija: indekser kasni, laže ili čita zamijenjeni blok
+
+Simulacija prikazuje blokove na *blockchainu*, blokove koje je indekser obradio i rezultat iste provjere kao u kodu. Oznake blokova su ilustrativne.
+
+**Nastavni rad (49–54 min):** (1) „Prenesi rad 1” pa „Uskladi indeks”: kašnjenje. (2) „mijenja vlasnika rada 1”: netočan podatak. (3) „izostavlja rad 2”: svi su vraćeni reci točni, a nedostatak otkriva tek „Pročitaj sve radove iz ugovora”. (4) „Vrati”, „Registriraj rad”, „Uskladi indeks”, „Zamijeni zadnji blok”: indeks opisuje nepostojeći blok. Na kraju ponovno „Uskladi indeks”.
+
+## Oznaka spora ovisi o vanjskoj tvrdnji
+
+Indekser čita podatke koji već jesu na *blockchainu*. Oznaka spora ide u suprotnom smjeru: administrator u ugovor upisuje odluku donesenu izvan njega.
+
+![Put od tvrdnje do oznake u ugovoru](assets/oracle.hr.pdf){width=90% fig-alt="Izvan blockchaina su arhiva, svjedoci i prijava udruge C; tvrdnja dolazi administratoru, koji čita dokaze i odlučuje da je rad 1 sporan te potpisom upisuje radovi(1).sporan = true. Kod tvrdnje ugovor ne vidi ništa; kod upisa provjerava samo tko šalje"}
+
+U predavanju 08 takvog smo sudionika nazvali *oracle*. Prema ethereum.org: „Oracles are applications that source, verify, and transmit external information” ([Oracles](https://ethereum.org/developers/docs/oracles/)). U našem registru istu ulogu ima osoba. Modifikator `samoAdministrator` provjerava koji je račun poslao transakciju, a ne je li odluka točna.
+
+**Nastavni rad (54–57 min):** Pitajte koji još upisi u registru nose vanjsku tvrdnju. Naziv rada i sam čin registracije: ugovor ne zna odgovara li naziv slici ni ima li pošiljatelj pravo na rad.
+
+## Oracle kao odluka o arhitekturi
+
+| Tko upisuje oznaku | Što ako laže | Što ako nestane |
+|---|---|---|
+| jedan administrator | pogrešna oznaka odmah vrijedi | oznaka se više ne može promijeniti |
+| dva od triju članova | potreban je dogovor dvaju članova | jedan smije nedostajati |
+| jedan član, uz rok za prigovor | netko mora na vrijeme uložiti prigovor | treba pravilo za zamjenu člana |
+
+Povjerenje u upis ne možemo ukloniti, ali možemo odabrati komu vjerujemo i što slijedi nakon pogreške. Više izvora pomaže samo ako su neovisni. Tri računa iste osobe i dalje su jedan izvor, što je ista poteškoća kao Sybil napad u predavanju 02.
+
+**Nastavni rad (57–59 min):** Pitajte tko rješava prigovor u trećem retku. Kod optimističnog rollupa (06) prigovor može presuditi izračun, a spor o autorstvu moraju presuditi ljudi.
+
+## Pozadinska usluga
+
+Ugovor ne može poslati e-poštu, a preglednik korisnika nije stalno otvoren. Aplikaciji zato treba pozadinska usluga (*backend*): program koji neprekidno radi na poslužitelju.
+
+![Što pozadinska usluga smije, a što ne smije](assets/backend.hr.pdf){width=90% fig-alt="Pozadinska usluga smije čuvati privatne kontakte, slati obavijesti o prijenosu, čuvati kopije datoteka na IPFS-u i ubrzati prikaz privremenom kopijom. Ne smije čuvati privatne ključeve korisnika, potpisivati u ime svih korisnika, odlučivati tko je vlasnik rada ni prikazivati kopiju kao jedini izvor"}
+
+Granica se provjerava trećim pitanjem. Ako usluga s lijeve strane nestane, korisnik gubi udobnost. Ako nestane usluga koja radi ono s desne strane, korisnik gubi nadzor nad svojim zapisima.
+
+Kontakti su osobni podaci i ne pripadaju u ugovor. Europski odbor za zaštitu podataka navodi da je ispravak i brisanje teško provesti kada su podaci zapisani čitljivo, šifrirano ili kao sažetak, pa „It is therefore not advisable to register personal data in those forms on a blockchain” ([EDPB, Guidelines 02/2025, inačica 2.0, t. 104](https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf)).
+
+**Nastavni rad (59–62 min):** Za svaku stavku pitajte što korisnik gubi ako usluga nestane. Pitajte i čime usluga saznaje za prijenos: čita iste događaje kao indekser.
+
+## Račun nije institucija
+
+Pozadinska usluga korisnika prijavljuje potpisom poruke (09). Time doznaje koji je račun potpisao, ali ne i tko njime upravlja:
+
+![Veza računa i institucije](assets/identity.hr.pdf){width=90% fig-alt="Račun 0xf39F…2266 dokazuje se potpisom. Institucija Muzej A postoji izvan blockchaina. Između njih je pitanje: tko to potvrđuje. Potpis dokazuje da potpisnik drži ključ računa; ne dokazuje da je potpisnik zaposlenik muzeja i da smije djelovati u njegovo ime"}
+
+Veza između računa i institucije ponovno je tvrdnja o vanjskom svijetu. Osim toga, mijenja se s vremenom: zaposlenik koji napusti muzej i dalje može imati ključ. Institucija zato ne bi trebala ovisiti o jednom osobnom ključu. Jedna je mogućnost ugovorni račun koji traži potpise dviju ovlaštenih osoba.
+
+**Nastavni rad (62–65 min):** Pitajte što registar vidi kada bivši zaposlenik prenese rad. Vidi valjan potpis i provodi prijenos.
+
+## Tko povezuje račun s institucijom
+
+| Način | Tko jamči | Što ostaje neprovjereno |
+|---|---|---|
+| adresa objavljena na stranici muzeja | vlasnik web-domene | je li stranica napadnuta |
+| ime u sustavu ENS, npr. `muzej.eth` | vlasnik tog imena | pripada li ime stvarnom muzeju |
+| provjerljiva potvrda (*verifiable credential*) | izdavatelj, npr. ministarstvo | je li izdavatelj dobro provjerio |
+
+ENS (*Ethereum Name Service*) povezuje čitljivo ime s adresom. Ime pronađeno prema adresi treba provjeriti i u suprotnom smjeru, jer svatko za svoju adresu može navesti tuđe ime ([ENS, Primary Names](https://docs.ens.domains/web/reverse)). Provjerljiva potvrda skup je tvrdnji koje je potpisao izdavatelj. Preporuka W3C-a od 15. svibnja 2025. pritom izričito upozorava: „Verifiability of a credential does not imply the truth of claims encoded therein” ([Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/)). Provjeriti se može tko je potvrdu izdao i je li mijenjana, a ne je li njezin sadržaj istinit.
+
+**Nastavni rad (65–67 min):** Pitajte koji bi način prihvatio osiguravatelj izložbe, a koji posjetitelj stranice. Potrebna razina jamstva ovisi o šteti od pogreške.
+
+## Tokeni: količina ili pojedinačni zapis
+
+Token je zapis prava ili imovine u stanju ugovora. Standardi opisuju dvije osnovne vrste:
+
+![Zamjenjivi i nezamjenjivi token](assets/tokens.hr.pdf){width=90% fig-alt="Zamjenjivi token (ERC-20): stanje je račun i količina, npr. A ima 34 glasa, B ima 25; upit balanceOf(A); jedinice su međusobno jednake. Nezamjenjivi token (ERC-721): stanje je oznaka tokena i vlasnik, npr. rad 1 drži C; upit ownerOf(1); svaka je jedinica različita"}
+
+Kod zamjenjivog tokena ([EIP-20](https://eips.ethereum.org/EIPS/eip-20)) važna je samo količina. Kod nezamjenjivog ([EIP-721](https://eips.ethereum.org/EIPS/eip-721)) svaki token ima vlastitu oznaku i vlasnika. Nezamjenjivi token (NFT) poznat je iz predavanja 10 kao zapis s vezom na metapodatke. Token sam po sebi nije ni datoteka ni novac: značenje mu daju ugovor i dogovor ljudi izvan njega.
+
+**Nastavni rad (67–70 min):** Pitajte što bi u registru bilo zamjenjivo. Primjer su glasovi članova, koje koristimo u scenariju DAO-a.
+
+## Treba li našem registru NFT?
+
+| | Vlastiti registar | Registar kao ERC-721 |
+|---|---|---|
+| vlasnik rada | `vlasnikRada(1)` | `ownerOf(1)` |
+| tuđi novčanici i aplikacije | moraju poznavati naš ABI | poznaju standardne funkcije |
+| zabrana duplikata | `VecRegistriran` | moramo je sami dodati |
+| dokaz autorstva | ne postoji | **ne postoji** |
+
+Registar već bilježi jednog vlasnika po radu. Standard mijenja tko ga može koristiti bez posebnog dogovora, a ne što zapis dokazuje. Ako nitko izvan registra ne treba čitati vlasništvo, standard donosi više koda bez koristi.
+
+**Nastavni rad (70–72 min):** Primijenite prvo pitanje metode: moraju li se o vlasniku složiti druge strane nego prije? Ne moraju. Zato NFT nije zaseban razlog za *blockchain*. O cijenama tokena ne raspravljamo.
+
+## Scenarij 1: opskrbni lanac
+
+Provenijencija je niz zapisa o podrijetlu predmeta i o tome tko ga je držao. U opskrbnom lancu (*supply chain*) zapisuje se svaka primopredaja, ovdje prijevoz slike iz muzeja u galeriju:
+
+![Primopredaja slike i doseg zapisa](assets/supply.hr.pdf){width=90% fig-alt="Muzej A predaje sliku prijevozniku, prijevoznik galeriji B. Zapis dokazuje: koji je račun potpisao primopredaju, u kojem je bloku zapis nastao, da mjerenja nisu naknadno mijenjana (sažetak datoteke s mjerenjima). Zapis ne dokazuje: da je senzor mjerio točno, da je senzor bio uz sliku, da je u sanduku izvorna slika, da je potpisnik pregledao sanduk"}
+
+Američki institut NIST isto ograničenje opisuje riječima: „there may be no method to determine if the input data reflects real world events” ([NISTIR 8202, odjeljak 7.3](https://doi.org/10.6028/NIST.IR.8202)). Senzor može biti neispravan, a osoba može upisati neistinu. Čvorovi su se konsenzusom složili o tome što je zapisano, a ne o tome što se dogodilo.
+
+Zapis o provenijenciji time nije beskoristan. Ako primopredaju potpišu obje strane, nijedna kasnije ne može neopaženo promijeniti svoju izjavu. On dokazuje tko je što tvrdio i kada. Ne dokazuje da je tvrdnja istinita.
+
+**Nastavni rad (72–75 min):** Pitajte tko u ovom primjeru ima korist od laži i bi li ga zapis spriječio. Prijevoznik može isključiti senzor. Zapis kasnije pomaže utvrditi tko je odgovoran, ali ne čuva sliku.
+
+## Scenarij 2: DAO
+
+Tri organizacije ne žele jednog administratora spora. DAO (*decentralized autonomous organization*, decentralizirana autonomna organizacija) o upravljanju odlučuje glasovanjem članova, a ishod provodi ugovor. Prema ethereum.org: „A DAO is a collectively-owned organization working towards a shared mission” ([DAO](https://ethereum.org/dao/)).
+
+![Put odluke u DAO-u](assets/dao.hr.pdf){width=90% fig-alt="Prijedlog (poziv funkcije) → snimka glasova u bloku → glasovanje za, protiv ili suzdržan → provjera kvoruma i većine → izvršenje, ugovor sam poziva funkciju. Ugovor može provesti: zbrojiti glasove i promijeniti vlastito stanje ili pozvati drugi ugovor. Ne može: natjerati muzej da vrati sliku ili provjeriti je li odluka poštena"}
+
+Prijedlog je poziv funkcije koji će se izvršiti ako bude usvojen, npr. „udruga C preuzima označavanje spora”. Snimka (*snapshot*) određuje koliko glasova ima svaki račun u odabranom bloku, pa isti token ne može glasovati s dva računa. Kvorum je ovdje najmanji broj glasova koji mora sudjelovati. Ne treba ga miješati s kvorumom iz predavanja 02, koji je osiguravao da se dvije odluke ne mogu sukobiti.
+
+Naš `Registar` ima nepromjenjivog administratora, pa bi za ovaj scenarij trebala nova inačica ugovora. Važni javni izbori ne vode se na *blockchainu*: traže tajnost glasa i zaštitu od prisile, koje ovaj postupak ne daje.
+
+**Nastavni rad (75–78 min):** Pitajte koje od četiriju pitanja DAO mijenja u odnosu na jednog administratora. Mijenja drugo, odnosno tko smije promijeniti oznaku. Ne mijenja činjenicu da je odluka tvrdnja o vanjskom svijetu.
+
+## Simulacija: glasovanje tokenima
+
+Pet članova dijeli 100 glasova. Simulacija broji kao modul `GovernorCountingSimple` biblioteke OpenZeppelin: kvorum se postiže glasovima „za” i „suzdržan”, a prijedlog prolazi ako je glasova „za” više nego glasova „protiv” ([OpenZeppelin, Governance](https://docs.openzeppelin.com/contracts/5.x/governance)).
+
+Na početku A i C glasuju za (54 glasa), B protiv (25), a D i E ne glasuju. Uz kvorum 40 prijedlog je usvojen, a uz kvorum 60 isti glasovi nisu dovoljni. U raspodjeli „koncentrirano” A ima 52 glasa. Kada A glasuje za, a ostala četiri člana protiv, prijedlog prolazi s 52 prema 48.
+
+Glasovanje „jedan račun, jedan glas” ne rješava poteškoću, jer ista osoba može otvoriti više računa (Sybil napad, 02). Trebala bi potvrda članstva, a to nas vraća na identitet.
+
+**Nastavni rad (78–83 min):** Izvedite gornja tri slučaja, a zatim isti glas uz raspodjelu „ravnomjerno” (20 prema 80). Pitajte je li visok kvorum uvijek bolji: otežava odluku manjine, ali dopušta da se ona spriječi nesudjelovanjem.
+
+## Scenarij 3: DeFi
+
+DeFi (*decentralized finance*, decentralizirane financije) obuhvaća financijske usluge u kojima pravila provodi ugovor. Ethereum.org to sažima: „In DeFi, a smart contract replaces the financial institution in the transaction” ([DeFi](https://ethereum.org/defi/)). Promatramo samo arhitekturu, na primjeru zajma u testnim tokenima X i Y. Dužnik zaključava zalog (*collateral*) koji jamči povrat:
+
+![Zajam uz zalog i cijena koju javlja oracle](assets/defi.hr.pdf){width=90% fig-alt="Na blockchainu: zalog 150 X, dug 100 Y, pravilo zalog barem 120 % duga. Oracle javlja 1 X = 1,00 Y: 150 %, zalog je dovoljan. Oracle javlja 1 X = 0,70 Y: 105 %, zalog se oduzima. Ugovor u oba slučaja točno provodi pravilo; ako je druga cijena pogrešna, korisnik gubi zalog bez pogreške u kodu"}
+
+Pravilo od 120 % i cijene nastavni su primjer. Zalog i dug postoje kao stanje ugovora, pa ovdje nema pitanja što je u sanduku. Vanjski je podatak samo cijena. Uz cijenu 1,00 zalog vrijedi 150 % duga, a uz 0,70 vrijedi 105 %, pa ga ugovor oduzima. Ako je druga cijena pogrešna, ugovor i dalje točno provodi pravilo, ali nad pogrešnim ulazom.
+
+Više ugovora može se pozvati u jednoj transakciji. Ako zadnji poziv ne uspije, poništavaju se svi (05). Takvo povezivanje olakšava gradnju, ali i prenosi pogrešku jednog ugovora ili *oraclea* na sve koji o njemu ovise.
+
+**Nastavni rad (83–86 min):** Pitajte gdje bi napadač najjeftinije napao ovakvu uslugu: u izvoru cijene, ako ga je lakše promijeniti nego ugovor. Naglasite da primjer nije savjet za ulaganje i da ne koristimo stvarna sredstva.
+
+## Tri scenarija istim pitanjima
+
+| Pitanje | Opskrbni lanac | DAO | DeFi |
+|---|---|---|---|
+| Tko se mora složiti? | pošiljatelj, prijevoznik, primatelj | članovi s pravom glasa | svi korisnici ugovora |
+| Tko smije mijenjati? | strana koja predaje predmet | ugovor, nakon glasovanja | svatko, prema pravilima ugovora |
+| Što dolazi izvana? | gotovo sve: predmet, senzor, potpisnik | tko je član; provedba izvan ugovora | cijena |
+| Što ako vanjski izvor laže? | zapis je uredan, a netočan | glasuju lažni članovi | pogrešno oduzet zalog |
+| Glavni trošak | uređaji, pregledi, javnost podataka | gas i vrijeme odlučivanja | gas i održavanje cijene |
+
+Ugovor jamči najviše ondje gdje je i sam predmet pravila stanje ugovora. Zalog u tokenima ugovor može zaključati. Sliku u sanduku ne može.
+
+**Nastavni rad (86–89 min):** Neka studenti u tablicu dodaju naš registar. Vlasništvo zapisa je stanje ugovora, ali veza zapisa i stvarnog plakata dolazi izvana.
+
+## Cjelovita arhitektura registra
+
+![Cjelovita arhitektura registra](assets/architecture.hr.pdf){width=90% fig-alt="Sučelje poziva novčanik, koji potpisanu transakciju šalje RPC čvoru (1, štiti potpis); sučelje čita stanje preko RPC čvora (2, povjerenje), pretražuje preko indeksera (3, povjerenje), dohvaća datoteke s IPFS čvora (4, provjera CID-a) i koristi pozadinsku uslugu za kontakte i obavijesti (5, povjerenje). Indekser čita RPC čvor. RPC čvor sudjeluje u mreži s ugovorom Registar: vlasnik, sažetak slike, CID metapodataka, oznaka spora. Administrator upisuje odluku o sporu (6, povjerenje)"}
+
+Svaka strelica je ovisnost. Jedna pretraga prolazi ovako: sučelje šalje upit indekseru (3), vraćene retke provjerava u ugovoru preko RPC čvora (2), metapodatke i sliku dohvaća s IPFS čvora (4) i provjerava prema CID-u i sažetku. Registracija ide drugim putem, preko novčanika (1).
+
+Slika je na dva mjesta pojednostavljena. I administrator transakciju šalje preko novčanika i RPC čvora, a pozadinska usluga za obavijesti čita događaje preko čvora ili indeksera. Mjerenja iz prijevoza nisu prikazana jer bi za njihov sažetak trebalo proširiti ugovor.
+
+**Nastavni rad (89–93 min):** Prođite jednu pretragu i jednu registraciju po strelicama. Zatim isključujte dijelove redom i pitajte što još radi. Bez indeksera i pozadinske usluge registracija i prijenos i dalje su mogući.
+
+## Ovisnosti i preostalo povjerenje
+
+::: {.definition number="11.2"}
+**Preostalo povjerenje**: pretpostavka o ponašanju sudionika ili usluge koju korisnik aplikacije ne provjerava sam.
+:::
+
+| Ovisnost | Korisnik provjerava | Preostalo povjerenje |
+|---|---|---|
+| sučelje | ništa; može upotrijebiti drugo sučelje | da stranica prikazuje ono što je provjerila |
+| 1 novčanik | prikazanu transakciju | da novčanik prikazuje ono što potpisuje |
+| 2 RPC čvor | rijetko; može usporediti čvorove | da vraća stvarno stanje |
+| 3 indekser | svaki vraćeni redak | da nije ništa izostavio |
+| 4 IPFS čvor | bajtove prema CID-u | da će datoteka ostati dostupna |
+| 5 pozadinska usluga | ništa | privatnost, obavijesti, kontakti |
+| 6 administrator | tko je upisao oznaku | da je odluka o sporu ispravna |
+| identitet vlasnika | potpis računa | da račun doista pripada muzeju |
+
+Ni sam ugovor nije bez pretpostavki: oslanjamo se na ispravan kod (08) i na dovoljan udio poštenih validatora (06). Cilj arhitekture zato nije ukloniti svako povjerenje, nego ga imenovati, ograničiti i odabrati komu ga dajemo.
+
+**Nastavni rad (93–96 min):** Pitajte koji bi redak studenti prvi pokušali smanjiti i po kojoj cijeni. Vlastiti RPC čvor, primjerice, uklanja redak 2, ali traži računalo i održavanje.
+
+## Vježba: pronađi skriveno povjerenje
+
+„Naš je registar potpuno decentraliziran. Sučelje prikazuje popis radova s poslužitelja `api.galerija.example`. Korisnici se prijavljuju lozinkom, a poslužitelj umjesto njih potpisuje registracije računom galerije. Sliku učitavamo s adrese iz istog odgovora. Svaki registrirani rad dobiva oznaku ‚izvornik’.”
+
+Pronađite barem četiri mjesta na kojima korisnik vjeruje galeriji i za svako predložite izmjenu. Rješenje:
+
+1. popis se ne provjerava u ugovoru: provjeriti vraćene retke i navesti blok indeksa;
+2. sve registracije potpisuje galerija, pa je u ugovoru ona vlasnik svih radova: neka potpisuje novčanik korisnika;
+3. lozinka ne povezuje korisnika s računom: uvesti prijavu potpisom poruke;
+4. slika se ne uspoređuje sa sažetkom iz registra: dodati provjeru iz predavanja 10;
+5. „izvornik” je tvrdnja izvan *blockchaina*: prikazati tko je što zapisao i kada;
+6. jedan poslužitelj: kada nestane, nema ni popisa; omogućiti drugi indekser.
+
+**Nastavni rad (96–101 min):** Tri minute u skupinama, dvije za raspravu. Pitajte koja je od šest točaka najteža: druga, jer korisnik bez nje nema zapis na svojem računu.
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+„Podaci na *blockchainu* su istiniti. Indekser čiji su reci prošli provjeru vratio je sve radove. DAO je decentraliziran jer se glasuje tokenima.”
+
+**Nastavni rad (101–102 min):** Minuta u parovima: za svaku tvrdnju pronađite protuprimjer.
+
+## Tri tvrdnje, tri protuprimjera
+
+![Tri tvrdnje i protuprimjeri](assets/counter.hr.pdf){width=90% fig-alt="Na blockchainu = istinito: zapis dokazuje tko je što potpisao i kada, a ne da je tvrdnja točna. Provjereno = potpuno: provjera vraćenih redaka ne otkriva izostavljeni rad. Tokeni = decentralizirano: član s više od polovice glasova odlučuje sam"}
+
+Neispravan senzor proizvodi uredan i nepromijenjen, ali netočan zapis. U koraku 4 skripte `pokaz` svi vraćeni reci odgovaraju ugovoru, a rad 2 nedostaje. Član s više od polovice glasova sam usvaja prijedlog ako kvorum nije veći od njegova udjela.
+
+**Nastavni rad (102–104 min):** Povežite svaki protuprimjer s primjerom iz predavanja: prijevoz slike, provjera indeksera, raspodjela „koncentrirano”.
+
+## Sažetak
+
+![Sažetak predavanja](assets/recap.hr.pdf){width=90% fig-alt="Metoda: tko se slaže, tko mijenja, što ako operater laže ili nestane, cijena. Mjesto: stanje ugovora, uz sažetak, izvedeno iz blockchaina, vlastita baza. Indekser: ubrzava pretragu; klijent provjerava ispravnost, ali ne i potpunost. Vanjski svijet: oracle i identitet, povjerenje u potpisnika ostaje. Scenariji: što više tvrdnji o vanjskom svijetu, to manje ugovor može jamčiti"}
+
+Odgovor na pitanje predavanja: zajednički konsenzus trebaju zapisi o kojima se strane koje si ne vjeruju moraju složiti. U registru su to vlasnik, sažetak slike, CID metapodataka i oznaka spora. Pretraga, datoteke, kontakti i obavijesti ne trebaju ga, ali za svaki od tih dijelova treba znati tko ga održava, što korisnik može provjeriti i čemu i dalje vjeruje.
+
+**Nastavni rad (104–106 min):** Neka studenti za svaki od pet zahtjeva s početka predavanja kažu gdje je završio i zašto.
+
+## Otvoreno pitanje za predavanje 12
+
+Cijelo smo vrijeme pretpostavljali da vlasnika rada treba čuvati Ethereum. Treba li ovoj aplikaciji uopće *blockchain*, i koliko nas stoji?
+
+![Tri moguća temelja istog registra](assets/next-question.hr.pdf){width=90% fig-alt="Isti registar, tri moguća temelja: Ethereum (L1), svaki čvor izvršava svaku transakciju; sloj 2 (L2), izvršavanje izvan L1, podaci objavljeni na L1; obična baza, jedan operater, bez konsenzusa. Koliko nas stoji dogovor bez upravitelja i treba li nam uopće"}
+
+**Nastavni rad (106–108 min):** Pitajte što bi od današnje arhitekture ostalo kada bi A, B i C prihvatili zajedničku instituciju kojoj vjeruju. Ostali bi pretraga, datoteke, kontakti i identitet. Ugovor, novčanik i indekser više ne bi bili potrebni.
+
+## Dodatna literatura
+
+- [ethereum.org: Oracles](https://ethereum.org/developers/docs/oracles/), [DAOs](https://ethereum.org/dao/), [DeFi](https://ethereum.org/defi/).
+- [The Graph: About](https://thegraph.com/docs/en/about/); [EIP-234](https://eips.ethereum.org/EIPS/eip-234).
+- [NISTIR 8202, Blockchain Technology Overview](https://doi.org/10.6028/NIST.IR.8202), odjeljak 7.3.
+- [W3C, Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/).
+- [OpenZeppelin, Governance](https://docs.openzeppelin.com/contracts/5.x/governance); [EIP-20](https://eips.ethereum.org/EIPS/eip-20), [EIP-721](https://eips.ethereum.org/EIPS/eip-721).
+- [EDPB, Guidelines 02/2025, inačica 2.0](https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202502_blockchain_v2_en.pdf).
+- Kod ovog predavanja: mapa `code/` (indekser, provjera, testovi, stranica s pretragom).
+
+**Nastavni rad (108–110 min):** Za predavanje 12 neka studenti za vlastitu ideju aplikacije ispune tablicu ovisnosti i preostalog povjerenja.

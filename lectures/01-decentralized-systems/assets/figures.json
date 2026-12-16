@@ -381,7 +381,7 @@
     "nodes": [
       "„decentraliziran”|Sva tri poslužitelja vodi isti administrator.|ranije: Sto poslužitelja, jedan administrator",
       "„prihvaćena”|Poslužitelj 1 potvrdi tx1, poslužitelj 2 potvrdi tx2: 140 od 100.|ranije: Dvije strane ne smiju obećati suprotno",
-      "„nije prošla”|tx1 je prošao, izgubila se potvrda; novi zahtjev plati opet.|ranije: Ponovljeni pokušaj treba isti identitet"
+      "„nije prošla”|tx1 je prošao, izgubila se potvrda; novi zahtjev odbijen je jer je F:20.|ranije: Ponovljeni pokušaj treba isti identitet"
     ],
     "caption": "Popravak: pravilo prihvaćanja, isti ID pokušaja i izričito tko upravlja."
   },

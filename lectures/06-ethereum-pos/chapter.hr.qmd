@@ -21,7 +21,7 @@ U predavanju 05 transakcije $\mathrm{tx}_{1}$ (A isplaćuje 80 na X) i $\mathrm{
 
 ## Pitanje predavanja
 
-Tko predlaže blokove i kada odluku smatramo konačnom? Odgovor dokaza uloga ima tri dijela. Prvo, pravo glasa daje zaključani ether (ulog), a ne računalna snaga. Drugo, u svakom utoru od 12 sekundi jedan nasumično odabran validator predlaže blok, a odbori validatora o njemu glasaju. Treće, kada glasovi koji predstavljaju barem dvije trećine uloga podrže kontrolnu točku dvije epohe zaredom, ona postaje finalizirana; poništiti je može samo onaj tko je spreman izgubiti barem trećinu svega uloženog.
+Tko predlaže blokove i kada odluku smatramo konačnom? Odgovor dokaza uloga ima tri dijela. Prvo, pravo glasa daje zaključani ether (ulog), a ne računalna snaga. Drugo, u svakom utoru od 12 sekundi jedan nasumično odabran validator predlaže blok, a odbori validatora o njemu glasaju. Treće, kada glasovi koji predstavljaju barem dvije trećine uloga podrže kontrolnu točku dvije epohe zaredom, ona postaje finalizirana; dok je skup validatora isti, poništiti je može samo onaj tko je spreman izgubiti barem trećinu svega uloženog.
 
 **Nastavni rad (3–4 min):** Napišite pitanje na ploču; na kraju studenti odgovaraju u tri rečenice.
 
@@ -143,22 +143,22 @@ U predavanju 02 kvorum je imao $2f + 1$ od $n = 3f + 1$ članova: svaka dva kvor
 
 ![Dva skupa od 2/3 uloga preklapaju se u barem 1/3](assets/overlap.hr.pdf){width=90% fig-alt="Ukupni ulog; glasovi za točku L: 2/3; glasovi za točku D: 2/3; preklapanje barem 1/3: ti su validatori glasali dvaput i to se može dokazati"}
 
-Razlika prema predavanju 02: tamo smo pretpostavili da nepošteni imaju manje od trećine pa preklapanje sadrži poštenog člana. Ovdje pretpostavka ne treba vrijediti da bismo nešto zaključili: ako se ikad finaliziraju dvije nespojive točke, onda je barem trećina uloga glasala dvaput, a ti su potpisani glasovi dokaz prekršaja. Ethereum.org to sažima: napadač bi morao biti spreman izgubiti barem trećinu ukupnog uloga ([ethereum.org, Proof-of-stake, „Finality”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)).
+Razlika prema predavanju 02: tamo smo pretpostavili da nepošteni imaju manje od trećine pa preklapanje sadrži poštenog člana. Ovdje pretpostavka ne treba vrijediti da bismo nešto zaključili: ako se uz isti skup validatora i iste uloge finaliziraju dvije nespojive točke, onda je barem trećina uloga glasala dvaput, a ti su potpisani glasovi dokaz prekršaja. Ethereum.org to sažima: napadač bi morao biti spreman izgubiti barem trećinu ukupnog uloga ([ethereum.org, Proof-of-stake, „Finality”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)).
 
 **Nastavni rad (42–46 min):** Pitajte zašto prag nije 1/2. Dva skupa od po 1/2 ne moraju se preklapati, pa bi dvije nespojive odluke bile moguće bez ijednog dvostrukog glasa.
 
 ## Simulacija: finalnost i curenje neaktivnosti
 
-Simulacija prikazuje niz epoha. Student zadaje udio uloga koji je na mreži i pokreće epohe. Točka je opravdana kada glasa barem 2/3 uloga; prethodna opravdana točka finalizira se kada je i sljedeća opravdana. Ako finalizacije nema više od četiri epohe, uključuje se curenje neaktivnosti (pojednostavljeno: ulog izvan mreže smanjuje se 10 % po epohi; stvarna kazna raste s vremenom).
+Simulacija prikazuje niz epoha. Student zadaje udio uloga koji je na mreži i pokreće epohe. Točka je opravdana kada glasa barem 2/3 uloga; prethodna opravdana točka finalizira se kada je i sljedeća opravdana. Ako finalizacije nema više od četiri epohe, uključuje se curenje neaktivnosti (ubrzano: ulog izvan mreže smanjuje se 10 % po epohi; stvarna kazna raste s vremenom, pa bi uz 60 % aktivnih povratak finalnosti trajao oko dva tjedna).
 
-**Nastavni rad (46–52 min):** Redoslijed: 80 % na mreži, pet epoha: finalizacija svake epohe. Zatim 60 %: blokovi se i dalje stvaraju, ali nema opravdanja; nakon četiri epohe počinje curenje dok aktivni ne dosegnu 2/3 i finalizacija se nastavlja. Pitajte koje se svojstvo iz predavanja 02 privremeno gubi, a koje se čuva. Gubi se napredovanje finalnosti; sigurnost ostaje, jer se ništa pogrešno ne finalizira.
+**Nastavni rad (46–52 min):** Redoslijed: 80 % na mreži, pet epoha: finalizacija svake epohe. Zatim 60 %: blokovi se i dalje stvaraju, ali nema opravdanja; nakon četiri epohe počinje curenje dok aktivni ne dosegnu 2/3 i finalizacija se nastavlja. Pitajte koje se svojstvo iz predavanja 02 privremeno gubi, a koje se čuva. Gubi se napredovanje finalnosti; sigurnost ostaje, jer se ništa pogrešno ne finalizira. To vrijedi za ovaj primjer s jednom granom; iznimku za dugu particiju obrađujemo u odjeljku o curenju neaktivnosti.
 
 ## Vježba: finalnost
 
 1. Koliko traje epoha? $32 \times 12 = 384$ s $= 6{,}4$ min.
 2. Na mreži je 70 % uloga. Opravdavaju li se kontrolne točke? Da, $70\,\% \geq 66{,}7\,\%$.
 3. Mreža se podijeli na dva jednaka dijela. Što se finalizira? Ništa; svaka strana ima 50 % uloga. Nakon četiri epohe počinje curenje neaktivnosti.
-4. Koliko najmanje uloga gubi napadač koji želi da se finaliziraju dvije nespojive točke? Barem trećinu ukupnog uloga.
+4. Skup validatora je isti. Koliko najmanje uloga gubi napadač koji želi da se finaliziraju dvije nespojive točke? Barem trećinu ukupnog uloga.
 
 **Nastavni rad (52–55 min):** Tri minute u parovima.
 
@@ -176,7 +176,7 @@ Prekršaj se ne utvrđuje mišljenjem većine, nego potpisima: dvije potpisane p
 
 ## Odgovorna sigurnost
 
-Spojimo prethodna dva slajda. Ako se finaliziraju dvije nespojive kontrolne točke, preklapanje od barem trećine uloga glasalo je za obje. Ti su glasovi dvostruki ili okružujući, dakle kažnjivi. Sigurnost zato nije samo „vrijedi dok je nepoštenih manje od trećine”, nego i „ako se prekrši, zna se tko je kriv i koliko gubi”. To zovemo **odgovornom sigurnošću** (*accountable safety*).
+Spojimo prethodna dva slajda. Ako se uz isti skup validatora i iste uloge finaliziraju dvije nespojive kontrolne točke, preklapanje od barem trećine uloga glasalo je za obje. Ti su glasovi dvostruki ili okružujući, dakle kažnjivi. Sigurnost zato nije samo „vrijedi dok je nepoštenih manje od trećine”, nego i „ako se prekrši, zna se tko je kriv i koliko gubi”. To zovemo **odgovornom sigurnošću** (*accountable safety*).
 
 ![Preklapanje: dokazivi dvostruki glasovi](assets/overlap.hr.pdf){width=90% fig-alt="Dva skupa od 2/3 uloga preklapaju se u barem 1/3; ti su validatori glasali dvaput i to se može dokazati"}
 
@@ -202,7 +202,11 @@ Korelacijska kazna razlikuje pogrešku od napada: jedan validator s pogrešno po
 
 Ako više od trećine uloga prestane glasati (kvar, particija), finalnost stane. Da se ne bi čekalo zauvijek, uključuje se **curenje neaktivnosti** (*inactivity leak*): ako lanac ne finalizira više od četiri epohe, ulog validatora koji ne glasaju postupno se smanjuje dok aktivni ne dosegnu dvije trećine ([ethereum.org, Gasper, „Inactivity Leak”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/)).
 
-![Curenje neaktivnosti vraća aktivne na 2/3](assets/leak.hr.pdf){width=90% fig-alt="Epohe 5, 8, 11 i 14: aktivni ulog ostaje, neaktivni se smanjuje; udio aktivnih raste s 60 na 67, 73 i 80 posto"}
+![Curenje neaktivnosti vraća aktivne na 2/3](assets/leak.hr.pdf){width=90% fig-alt="Dani 0, 5, 10 i 14: aktivni ulog ostaje, neaktivni se smanjuje; udio aktivnih raste sa 60 na 61, 64 i 67 posto"}
+
+Curenje je sporo. Kazna raste s kvadratom vremena: potpuno neaktivan ulog nakon $t$ epoha iznosi približno $B_0 e^{-t^2/2^{25}}$. Uz 60 % aktivnih prag od dvije trećine doseže se nakon otprilike 13 do 14 dana, a uz 50 % nakon otprilike 21 dan.
+
+Curenje ima i cijenu. Ako se mreža na nekoliko tjedana podijeli na dva jednaka dijela, svaka strana smanjuje ulog one druge, dosegne dvije trećine i finalizira svoju granu. Nitko pritom nije glasao dvaput, pa nema koga kazniti: odgovorna sigurnost pretpostavlja da obje grane mjere dvije trećine prema istom skupu validatora i istim ulozima, a to ovdje više ne vrijedi ([Buterin i Griffith, 2017, Casper FFG](https://arxiv.org/abs/1710.09437)).
 
 Mehanizam bira napredovanje nauštrb dijela uloga onih koji ne sudjeluju. U particiji svaka strana „ocuri” drugu stranu i može finalizirati svoju granu; zato se finalizacija tijekom duge particije mora tumačiti oprezno.
 
@@ -306,7 +310,7 @@ Nadogradnja Dencun (13. ožujka 2024., EIP-4844) uvela je transakcije s **blobov
 
 ![Sažetak](assets/recap.hr.pdf){width=90% fig-alt="Ulog: glas je zaključan ETH koji se može oduzeti. Uloge: predlagatelj po utoru, odbori glasaju svake epohe. Finalnost: 2/3 uloga u dvije epohe; poništenje stoji barem 1/3 uloga. Slojevi: konsenzus bira, izvršavanje računa; L2 rasterećuje L1"}
 
-Odgovor na pitanje predavanja: blok predlaže pseudoslučajno odabrani validator utora; validatori glasaju o vrhu i o kontrolnim točkama; odluka je konačna kada dvije uzastopne kontrolne točke podrže glasovi barem dvije trećine uloga, a poništiti je može samo onaj tko izgubi barem trećinu uloga.
+Odgovor na pitanje predavanja: blok predlaže pseudoslučajno odabrani validator utora; validatori glasaju o vrhu i o kontrolnim točkama; odluka je konačna kada dvije uzastopne kontrolne točke podrže glasovi barem dvije trećine uloga, a dok je skup validatora isti, poništiti je može samo onaj tko izgubi barem trećinu uloga.
 
 **Nastavni rad (103–106 min):** Neka studenti odgovore na pitanje predavanja u tri rečenice.
 

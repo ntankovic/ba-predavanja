@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- Minimal Solidity highlighting for BA lecture 07 (pandoc/KDE syntax). Original, written 2026-12-09. -->
+<language name="Solidity" section="Sources" version="1" kateversion="5.0" extensions="*.sol" author="BA course" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>pragma</item><item>solidity</item><item>contract</item><item>interface</item><item>library</item><item>abstract</item><item>is</item>
+      <item>function</item><item>modifier</item><item>event</item><item>error</item><item>struct</item><item>enum</item><item>constructor</item>
+      <item>returns</item><item>return</item><item>if</item><item>else</item><item>for</item><item>while</item><item>do</item><item>break</item><item>continue</item>
+      <item>emit</item><item>revert</item><item>require</item><item>assert</item><item>new</item><item>delete</item><item>import</item><item>using</item><item>unchecked</item>
+      <item>public</item><item>external</item><item>internal</item><item>private</item><item>view</item><item>pure</item><item>payable</item>
+      <item>memory</item><item>storage</item><item>calldata</item><item>indexed</item><item>anonymous</item><item>virtual</item><item>override</item>
+      <item>immutable</item><item>constant</item><item>true</item><item>false</item>
+    </list>
+    <list name="types">
+      <item>address</item><item>bool</item><item>string</item><item>bytes</item><item>bytes32</item><item>bytes4</item><item>mapping</item>
+      <item>uint</item><item>uint8</item><item>uint64</item><item>uint128</item><item>uint256</item><item>int</item><item>int256</item>
+    </list>
+    <list name="builtins">
+      <item>msg</item><item>block</item><item>tx</item><item>this</item><item>keccak256</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="DataType" context="#stay" String="types"/>
+        <keyword attribute="BuiltIn" context="#stay" String="builtins"/>
+        <HlCHex attribute="DecVal" context="#stay"/>
+        <Int attribute="DecVal" context="#stay"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="/" char1="/"/>
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="*" beginRegion="c"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="#pop" char="*" char1="/" endRegion="c"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="DataType" defStyleNum="dsDataType"/>
+      <itemData name="BuiltIn" defStyleNum="dsBuiltIn"/>
+      <itemData name="DecVal" defStyleNum="dsDecVal"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments><comment name="singleLine" start="//"/><comment name="multiLine" start="/*" end="*/"/></comments>
+    <keywords casesensitive="1"/>
+  </general>
+</language>

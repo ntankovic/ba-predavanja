@@ -20,10 +20,11 @@
 - Consensus-specs constants were not read from the spec repository (pages returned 404); values come from ethereum.org and EIPs.
 - ethereum.org's *Block proposal* page still states a 32 ETH maximum effective balance; EIP-7251 (Pectra, 2025-05-07) raised it to 2048 ETH. Slides use EIP-7251.
 - Blob target/maximum (6/9 since Pectra, EIP-7691) changes with upgrades; re-check before teaching.
-- Slashing timeline (1/4096, ~day 18, day 36) taken from ethereum.org; inactivity-leak rate in the simulation is a labelled simplification.
+- Slashing timeline (1/4096, ~day 18, day 36) taken from ethereum.org; inactivity-leak rate in the simulation is a simplification labelled on the slide (real duration ≈ 13 days at 60 % online, ≈ 21 days at 50 %).
 - Terms marked provisional in `references/terminology.md` need approval.
 - English files untouched until Croatian review.
 
 ## Changelog
 
 - 2026-12-09 (v1.0): prvi cjeloviti hrvatski nacrt (poglavlje, 39 slajdova, timing.json, 22 dijagrama, tri simulacije).
+- 2026-12-16 (v1.1): odgovorna sigurnost ograničena na isti skup validatora i iste uloge, uz vidljivu iznimku za dugu particiju; dijagram curenja prikazuje stvarno trajanje (oko dva tjedna uz 60 % aktivnih), a simulacija je označena kao ubrzana; finalizacija na slajdu s pitanjem traži dva uzastopna kruga glasanja.

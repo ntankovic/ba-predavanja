@@ -50,7 +50,7 @@ Odgovor dokaza uloga u tri dijela:
 
 1. pravo glasa daje **zaključani ether** (ulog), a ne računalna snaga;
 2. u svakom utoru od 12 s jedan validator **predlaže** blok, a odbori validatora o njemu **glasaju**;
-3. odluka je **finalizirana** kad je podrže glasovi barem 2/3 uloga; poništiti je može samo onaj tko izgubi barem 1/3 uloga.
+3. odluka je **finalizirana** kad je u dva uzastopna kruga podrže glasovi barem 2/3 uloga; dok je skup validatora isti, poništenje stoji barem 1/3 uloga.
 
 ::: {.notes}
 Vrijeme: 3–4 min (1 min).
@@ -243,7 +243,7 @@ Vrijeme: 42–46 min (4 min).
 ::: {.notes}
 Vrijeme: 46–52 min (6 min).
 
-80 % na mreži, pet epoha: finalizacija svake epohe. Zatim 60 %: blokovi se stvaraju, ali nema opravdanja; nakon četiri epohe počinje curenje dok aktivni ne dosegnu 2/3. Pojednostavljeno: ulog izvan mreže smanjuje se 10 % po epohi, a stvarna kazna raste s vremenom. Pitajte koje se svojstvo iz 02 privremeno gubi (napredovanje finalnosti), a koje se čuva (sigurnost).
+80 % na mreži, pet epoha: finalizacija svake epohe. Zatim 60 %: blokovi se stvaraju, ali nema opravdanja; nakon četiri epohe počinje curenje dok aktivni ne dosegnu 2/3. Simulacija je ubrzana (piše i na slajdu): ulog izvan mreže smanjuje se 10 % po epohi, a stvarna kazna raste s vremenom; uz 60 % aktivnih povratak finalnosti na Ethereumu trajao bi oko dva tjedna. Pitajte koje se svojstvo iz 02 privremeno gubi (napredovanje finalnosti), a koje se čuva (sigurnost).
 :::
 
 ## Vježba: finalnost
@@ -251,7 +251,7 @@ Vrijeme: 46–52 min (6 min).
 1. Koliko traje epoha? [32 × 12 s = 384 s = 6,4 min]{.fragment}
 2. Na mreži je 70 % uloga. Opravdavaju li se točke? [da: 70 % ≥ 66,7 %]{.fragment}
 3. Mreža se podijeli na dva jednaka dijela. Što se finalizira? [ništa; nakon četiri epohe počinje curenje neaktivnosti]{.fragment}
-4. Koliko najmanje uloga gubi napadač koji želi dvije nespojive finalizirane točke? [barem 1/3 ukupnog uloga]{.fragment}
+4. Skup validatora je isti. Koliko najmanje uloga gubi napadač koji želi dvije nespojive finalizirane točke? [barem 1/3 ukupnog uloga]{.fragment}
 
 ::: {.notes}
 Vrijeme: 52–55 min (3 min).
@@ -275,7 +275,7 @@ Vrijeme: 55–58 min (3 min).
 
 ## Odgovorna sigurnost
 
-Ako se ikad finaliziraju dvije nespojive kontrolne točke:
+Ako se **uz isti skup validatora i iste uloge** finaliziraju dvije nespojive kontrolne točke:
 
 1. svaku je podržalo barem 2/3 uloga;
 2. ta se dva skupa preklapaju u barem 1/3 uloga;
@@ -287,7 +287,7 @@ Sigurnost nije samo „vrijedi dok je nepoštenih manje od 1/3”, nego i „ako
 ::: {.notes}
 Vrijeme: 58–61 min (3 min).
 
-ethereum.org: napadač bi „commit to losing at least one-third of the total supply of staked ETH” ([Proof-of-stake, „Finality”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)). Usporedite s napadom 51 % iz 04: ondje napadač nakon neuspjeha zadržava uređaje, ovdje gubi ulog i nakon uspjeha.
+ethereum.org: napadač bi „commit to losing at least one-third of the total supply of staked ETH” ([Proof-of-stake, „Finality”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/)). Usporedite s napadom 51 % iz 04: ondje napadač nakon neuspjeha zadržava uređaje, ovdje gubi ulog i nakon uspjeha. Uvjet „isti skup i isti ulozi” je bitan: iznimka je dugo curenje neaktivnosti, nekoliko slajdova dalje.
 :::
 
 ## Simulacija: dvije finalizacije {.lab-slide}
@@ -319,12 +319,14 @@ Vrijeme: 66–69 min (3 min).
 
 Ako lanac ne finalizira **više od četiri epohe**, ulog validatora koji ne glasaju postupno se smanjuje dok aktivni ne dosegnu 2/3.
 
-![](assets/leak.hr.svg){width=1000 fig-alt="Epohe 5, 8, 11 i 14: aktivni ulog ostaje, neaktivni se smanjuje; udio aktivnih raste s 60 na 67, 73 i 80 posto"}
+![](assets/leak.hr.svg){width=1000 fig-alt="Dani 0, 5, 10 i 14: aktivni ulog ostaje, neaktivni se smanjuje; udio aktivnih raste sa 60 na 61, 64 i 67 posto"}
+
+Cijena: ako se mreža podijeli popola na oko tri tjedna, **obje strane** mogu finalizirati svoju granu bez ijednog dvostrukog glasa.
 
 ::: {.notes}
 Vrijeme: 69–72 min (3 min).
 
-[ethereum.org, Gasper, „Inactivity Leak”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/). Brojevi u dijagramu su ilustrativni. U particiji svaka strana „ocuri” drugu i može finalizirati svoju granu; finalizaciju tijekom duge particije treba tumačiti oprezno. Povežite s FLP i djelomično sinkronim modelom iz 02: protokol ne može u svim uvjetima jamčiti i sigurnost i napredovanje; curenje je izbor koji vraća napredovanje.
+[ethereum.org, Gasper, „Inactivity Leak”](https://ethereum.org/developers/docs/consensus-mechanisms/pos/gasper/). Dijagram je približan izračun: neaktivni ulog B~0~·exp(−t²/2^25^), t u epohama (INACTIVITY_SCORE_BIAS 4, INACTIVITY_PENALTY_QUOTIENT_BELLATRIX 2^24^, [consensus-specs](https://github.com/ethereum/consensus-specs)). Uz 60 % aktivnih prag se doseže nakon oko 13–14 dana, uz 50 % nakon oko 21 dan. U dugoj particiji svaka strana „ocuri” drugu i finalizira svoju granu. Nitko nije glasao dvaput, pa odgovorna sigurnost ovdje ne vrijedi: skupovi validatora i ulozi na dvjema granama više nisu isti ([Buterin i Griffith, Casper FFG](https://arxiv.org/abs/1710.09437)). Povežite s FLP i djelomično sinkronim modelom iz 02: protokol ne može u svim uvjetima jamčiti i sigurnost i napredovanje; curenje je izbor koji vraća napredovanje.
 :::
 
 ## Nagrade i male kazne

@@ -1,0 +1,296 @@
+[
+  {
+    "slide": 1,
+    "title": "Decentralizirana pohrana i IPFS",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1,
+    "end": 3,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3,
+    "end": 4,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4,
+    "end": 6,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Koliko stoji slika u pohrani ugovora",
+    "start": 6,
+    "end": 9,
+    "minutes": 3
+  },
+  {
+    "slide": 7,
+    "title": "Prvi pokušaj: URL u registru",
+    "start": 9,
+    "end": 11,
+    "minutes": 2
+  },
+  {
+    "slide": 8,
+    "title": "Adresa lokacije i adresa sadržaja",
+    "start": 11,
+    "end": 14,
+    "minutes": 3
+  },
+  {
+    "slide": 9,
+    "title": "Što je IPFS",
+    "start": 14,
+    "end": 16,
+    "minutes": 2
+  },
+  {
+    "slide": 10,
+    "title": "Građa CID-a",
+    "start": 16,
+    "end": 20,
+    "minutes": 4
+  },
+  {
+    "slide": 11,
+    "title": "CID iz naredbenog retka",
+    "start": 20,
+    "end": 22,
+    "minutes": 2
+  },
+  {
+    "slide": 12,
+    "title": "Simulacija: od sadržaja do CID-a",
+    "start": 22,
+    "end": 26,
+    "minutes": 4
+  },
+  {
+    "slide": 13,
+    "title": "Što CID dokazuje",
+    "start": 26,
+    "end": 29,
+    "minutes": 3
+  },
+  {
+    "slide": 14,
+    "title": "Od Merkleova stabla do Merkle DAG-a",
+    "start": 29,
+    "end": 32,
+    "minutes": 3
+  },
+  {
+    "slide": 15,
+    "title": "Plakat kao Merkle DAG",
+    "start": 32,
+    "end": 35,
+    "minutes": 3
+  },
+  {
+    "slide": 16,
+    "title": "CID plakata nije sažetak datoteke",
+    "start": 35,
+    "end": 38,
+    "minutes": 3
+  },
+  {
+    "slide": 17,
+    "title": "Promjena jednog bajta",
+    "start": 38,
+    "end": 41,
+    "minutes": 3
+  },
+  {
+    "slide": 18,
+    "title": "Simulacija: komadi i korijen",
+    "start": 41,
+    "end": 45,
+    "minutes": 4
+  },
+  {
+    "slide": 19,
+    "title": "Vježba: predvidite CID",
+    "start": 45,
+    "end": 49,
+    "minutes": 4
+  },
+  {
+    "slide": 20,
+    "title": "Što radi IPFS čvor",
+    "start": 49,
+    "end": 52,
+    "minutes": 3
+  },
+  {
+    "slide": 21,
+    "title": "Kako čvor dohvaća plakat",
+    "start": 52,
+    "end": 56,
+    "minutes": 4
+  },
+  {
+    "slide": 22,
+    "title": "Pokus s tri lokalna čvora",
+    "start": 56,
+    "end": 59,
+    "minutes": 3
+  },
+  {
+    "slide": 23,
+    "title": "Pin i čišćenje pohrane",
+    "start": 59,
+    "end": 62,
+    "minutes": 3
+  },
+  {
+    "slide": 24,
+    "title": "Kada nitko ne čuva plakat",
+    "start": 62,
+    "end": 64,
+    "minutes": 2
+  },
+  {
+    "slide": 25,
+    "title": "Dostupnost nije trajnost",
+    "start": 64,
+    "end": 67,
+    "minutes": 3
+  },
+  {
+    "slide": 26,
+    "title": "Simulacija: tko još ima plakat",
+    "start": 67,
+    "end": 71,
+    "minutes": 4
+  },
+  {
+    "slide": 27,
+    "title": "Plan dostupnosti",
+    "start": 71,
+    "end": 74,
+    "minutes": 3
+  },
+  {
+    "slide": 28,
+    "title": "Povjerenje u pristupnik",
+    "start": 74,
+    "end": 77,
+    "minutes": 3
+  },
+  {
+    "slide": 29,
+    "title": "Sadržaj na IPFS-u je javan",
+    "start": 77,
+    "end": 79,
+    "minutes": 2
+  },
+  {
+    "slide": 30,
+    "title": "Metapodaci rada",
+    "start": 79,
+    "end": 81,
+    "minutes": 2
+  },
+  {
+    "slide": 31,
+    "title": "CID u ugovoru",
+    "start": 81,
+    "end": 84,
+    "minutes": 3
+  },
+  {
+    "slide": 32,
+    "title": "Od registra do slike",
+    "start": 84,
+    "end": 86,
+    "minutes": 2
+  },
+  {
+    "slide": 33,
+    "title": "Sučelje provjerava CID",
+    "start": 86,
+    "end": 89,
+    "minutes": 3
+  },
+  {
+    "slide": 34,
+    "title": "Što korisnik vidi",
+    "start": 89,
+    "end": 92,
+    "minutes": 3
+  },
+  {
+    "slide": 35,
+    "title": "NFT kao primjer metapodataka",
+    "start": 92,
+    "end": 95,
+    "minutes": 3
+  },
+  {
+    "slide": 36,
+    "title": "Vježba: pronađite pogreške",
+    "start": 95,
+    "end": 99,
+    "minutes": 4
+  },
+  {
+    "slide": 37,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 99,
+    "end": 100,
+    "minutes": 1
+  },
+  {
+    "slide": 38,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 100,
+    "end": 102,
+    "minutes": 2
+  },
+  {
+    "slide": 39,
+    "title": "Sažetak",
+    "start": 102,
+    "end": 104,
+    "minutes": 2
+  },
+  {
+    "slide": 40,
+    "title": "Izazov dizajna: katalog izložbe",
+    "start": 104,
+    "end": 107,
+    "minutes": 3
+  },
+  {
+    "slide": 41,
+    "title": "Otvoreno pitanje za predavanje 11",
+    "start": 107,
+    "end": 109,
+    "minutes": 2
+  },
+  {
+    "slide": 42,
+    "title": "Dodatna literatura",
+    "start": 109,
+    "end": 110,
+    "minutes": 1
+  }
+]

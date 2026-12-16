@@ -43,7 +43,7 @@ Zamislite tri organizacije koje upravljaju zajedničkim digitalnim budžetom (Sl
 | Vježbe | Luka Sever, mag. comp. |
 
 - **Google Chat, grupa „FIPU BA”:** primarni kanal za pitanja o kolegiju i dogovor projekta. Pišite **asinkrono** i ne očekujte trenutačan odgovor.
-- **Moodle (e-učenje):** [e-ucenje.unipu.hr](https://e-ucenje.unipu.hr)
+- **Moodle (e-učenje):** [moodle.srce.hr](https://moodle.srce.hr)
 - **Javni web kolegija:** [ntankovic.unipu.hr/ba](https://ntankovic.unipu.hr/ba)
 
 Za projekt pošaljite kratak opis problema i predloženog opsega. Za tehničko pitanje navedite očekivani i stvarni rezultat te mali primjer koji ponavlja problem.

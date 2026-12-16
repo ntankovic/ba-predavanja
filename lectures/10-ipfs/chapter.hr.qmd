@@ -1,51 +1,528 @@
 ---
 title: "Decentralizirana pohrana i IPFS"
 lang: hr
+syntax-definitions:
+  - assets/solidity.xml
 ---
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Nacrt za nastavnikov pregled.** Predavanje traje 110 minuta s raspravom, a uključuje tri simulacije, dvije vježbe i izazov dizajna. Kod se nalazi u mapi `code/` ovog predavanja: ugovor `Registar` s osam testova, sučelje u mapi `code/app/` te slika i metapodaci u mapi `code/ipfs/`. Svi CID-ovi i ispisi naredaba dobiveni su programom kubo 0.43.2 na tri lokalna čvora u privatnoj mreži, bez objave na javnom IPFS-u. Engleski prijevod slijedi nakon pregleda hrvatske verzije.
 
-## Ishodi učenja
+## Vodič kroz predavanje
 
-- Objasniti adresiranje sadržajem
-- Razlikovati identitet sadržaja i dostupnost
-- Povezati metapodatke/datoteku s ugovorom
+Na kraju predavanja 09 korisnik je u pregledniku mogao registrirati rad i vidjeti popis radova. U registru je, međutim, samo sažetak datoteke. Danas odgovaramo na pitanje gdje su sama slika plakata i njezin opis. Najprije računamo koliko bi stajalo spremanje slike u ugovor. Zatim uspoređujemo web-adresu, koja kaže gdje se datoteka nalazi, s adresom koja nastaje iz sadržaja datoteke. Takvu adresu koristi IPFS. Na istom plakatu pokazujemo kako nastaje CID, kako se velika datoteka dijeli na blokove i kako je drugi čvor dohvaća. Pokus s tri čvora pokazuje i granicu tog pristupa: adresa sadržaja ostaje ispravna i onda kada sadržaj više nitko ne čuva. Na kraju CID povezujemo s ugovorom i u sučelju provjeravamo dobivenu sliku.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Gdje smo stali
 
-## Problem i predznanje
+![Što registar ima, a što mu nedostaje](assets/recap-09.hr.pdf){width=90% fig-alt="Predavanje 09: sučelje u pregledniku čita registar, novčanik potpisuje transakcije, ugovor čuva sažetak datoteke, zapis ima 32 bajta. Otvoreno za danas: gdje je sama slika plakata, gdje je opis rada, kako ih dohvatiti i provjeriti prema zapisu u registru"}
 
-Gdje čuvamo datoteke i velike podatke aplikacije?
+Sučelje računa sažetak datoteke u pregledniku, a datoteka ne napušta korisnikovo računalo. Posjetitelj registra zato vidi naziv, vlasnika i sažetak, ali plakat ne može otvoriti.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (1–3 min):** Pitajte što posjetitelj može učiniti sa sažetkom ako nema datoteku. Ništa: sažetak je jednosmjeran (03), pa se iz njega ne može dobiti slika. Sažetak služi za provjeru datoteke koju već imamo.
 
-## Pojmovi i pretpostavke
+## Pitanje predavanja
 
-Why blockchain is poor storage; content addressing; CIDs; DAGs/Merkle DAGs; IPFS nodes; pinning; availability vs permanence; IPFS + Ethereum; metadata and NFTs as a practical example
+Gdje čuvamo datoteke i velike podatke aplikacije? Odgovor gradimo u tri koraka. Izračunat ćemo cijenu spremanja slike u ugovor. Slici ćemo dati adresu koja nastaje iz njezina sadržaja. Naposljetku ćemo odrediti tko sliku čuva i kako korisnik provjerava da je primio pravu.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (3–4 min):** Napišite pitanje na ploču. Na kraju studenti trebaju za plakat reći tri stvari: gdje je zapis, gdje su bajtovi i tko jamči da će sutra biti dostupni.
 
-## Primjer i tijek stanja
+## Ishodi i predznanje
 
-Dodati sliku i metapodatke rada na IPFS, a referencu u registar; provjeriti dostupnost.
+Nakon predavanja moći ćete:
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+1. **obrazložiti** zašto datoteke ne spremamo u pohranu ugovora (razumijevanje);
+2. **objasniti** građu CID-a i Merkle DAG-a na primjeru plakata (razumijevanje);
+3. **razlikovati** identitet sadržaja od njegove dostupnosti (analiza);
+4. **povezati** rad u registru s metapodacima na IPFS-u (primjena);
+5. **procijeniti** plan dostupnosti i povjerenje u pristupnik (vrednovanje).
 
-## Ispad i poboljšani dizajn
+Predznanje: predavanje 03 (sažeci i Merkleovo stablo), 05 (gas i pohrana) i 07–09 (ugovor `Registar` i njegovo sučelje).
 
+**Nastavni rad (4–6 min):** Najavite 110 minuta, tri simulacije, dvije vježbe i izazov dizajna. Naglasite da se sve naredbe izvršavaju na lokalnim čvorovima.
 
+## Koliko stoji slika u pohrani ugovora
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Najizravnija je zamisao spremiti sliku u varijablu ugovora. Cijenu smo izmjerili na lokalnoj Hardhat mreži (Hardhat 3.25, solc 0.8.39): prvih nekoliko KiB plakata upisali smo u varijablu tipa `bytes`.
 
-## Rasprava i provjera razumijevanja
+![Izmjereni gas za upis prvih bajtova plakata](assets/chain-cost.hr.pdf){width=85% fig-alt="Gas za upis podataka u pohranu ugovora: 1 KiB 770 891, 4 KiB 2 950 571, 16 KiB 11 669 255, 23 KiB 16 755 183. Najviše po transakciji 16 777 216"}
 
+Gas raste gotovo linearno: svaka nova riječ od 32 bajta stoji oko 22 700 gasa, od čega je najveći dio prvi upis u prazno mjesto pohrane (05). Upis 23 KiB jedva stane u jednu transakciju, a pokušaj s 24 KiB završio je nestankom gasa. Ethereum, naime, ograničava transakciju na 16 777 216 gasa bez obzira na ograničenje bloka ([EIP-7825](https://eips.ethereum.org/EIPS/eip-7825)).
 
+Plakat ima 909 250 bajtova, odnosno 28 415 riječi. Procjena za cijelu sliku je stoga oko 645 milijuna gasa, raspoređenih u najmanje 39 transakcija. Za usporedbu, registracija rada s istim plakatom potrošila je 161 538 gasa. Uz to bi svaki puni čvor morao držati sliku u stanju sve dok je ugovor ne obriše, a podaci poslanih transakcija dio su povijesti blokova.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Postoje jeftiniji načini objave podataka, npr. podaci poziva, zapisi događaja ili privremeni blobovi iz predavanja 06. Svaki od njih ima ograničenja veličine ili trajanja, a ugovor zapise događaja i blobove ne može naknadno čitati. Za sliku koju prikazuje samo sučelje konsenzus o svakom bajtu nije ni potreban: dovoljan je konsenzus o kratkom sažetku.
 
-## Sažetak i literatura
+**Nastavni rad (6–9 min):** Neka studenti procijene broj transakcija prije nego što pokažete rezultat: 888 KiB podijeljeno s 23 KiB. Pitajte tko plaća gas, a tko trajno čuvanje. Naknadu plaća pošiljatelj jednom, a prostor troše svi čvorovi. Napomenite da se iznosi mogu promijeniti nadogradnjom mreže.
 
+## Prvi pokušaj: URL u registru
 
+Slika zato ostaje izvan ugovora. Najjednostavnije je u registar uz sažetak upisati i web-adresu, npr. `https://muzej.example/plakat.png`. Takva adresa imenuje poslužitelj i putanju, a ne sadržaj. Zato se može dogoditi sljedeće:
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+- muzej zamijeni datoteku na istoj adresi: sažetak se ne podudara, a izvorne slike više nema;
+- muzej preuredi web-mjesto: adresa u registru ne vodi nikamo;
+- muzej ugasi poslužitelj: slika nije dostupna, čak ni ako je galerija B ima na svojem računalu.
 
+Sažetak iz registra otkriva zamjenu, ali ne pomaže pronaći pravu sliku.
+
+**Nastavni rad (9–11 min):** Zadržite se na posljednjem slučaju. Galerija B može imati ispravnu datoteku, ali adresa upućuje samo na poslužitelj muzeja. Trebamo adresu pod kojom sliku može ponuditi svatko tko je ima.
+
+## Adresa lokacije i adresa sadržaja
+
+Rješenje je podatak tražiti po oznaci izračunatoj iz njegova sadržaja. Takav se pristup zove **adresiranje sadržajem** (*content addressing*). U IPFS-u se ta oznaka zove **CID** (*content identifier*).
+
+![Dvije vrste adrese](assets/location-vs-content.hr.pdf){width=90% fig-alt="Adresa lokacije, URL: kaže gdje se datoteka nalazi, ista adresa a sadržaj se može zamijeniti, odgovara samo taj poslužitelj. Adresa sadržaja, CID: kaže koji je to sadržaj, drugi sadržaj ima drugi CID, može ga poslužiti svaki čvor koji ima iste bajtove"}
+
+Iz te zamjene slijede dva svojstva. Sadržaj može poslužiti bilo koji čvor koji ima iste bajtove, jer adresa ne imenuje nijedan poslužitelj. Primatelj pritom ne mora vjerovati pošiljatelju: sam izračuna sažetak dobivenih bajtova i usporedi ga s traženim CID-om.
+
+**Nastavni rad (11–14 min):** Usporedba iz knjižnice: lokacija je „treća polica, peta knjiga”, a adresa sadržaja nalik je na oznaku izdanja. Usporedba ima granicu: oznaku izdanja netko dodjeljuje, a CID se računa iz bajtova, pa ga svatko može provjeriti.
+
+## Što je IPFS
+
+**IPFS** (*InterPlanetary File System*) je skup otvorenih protokola kojima čvorovi imenuju podatke CID-om, pronalaze ih i razmjenjuju. Dokumentacija ga opisuje kao „a modular suite of protocols and standards for organizing and transferring content-addressed data” ([IPFS Docs, What is IPFS](https://docs.ipfs.tech/concepts/what-is-ipfs/)).
+
+Dva su česta nesporazuma. IPFS nije usluga pohrane: podatke čuvaju samo čvorovi koji su to odlučili. IPFS nije ni *blockchain*: nema zajedničkog stanja o kojem bi se čvorovi morali dogovoriti, nema konsenzusa ni naknada. Konsenzus ovdje nije potreban jer sam CID određuje koji je sadržaj ispravan.
+
+Riječ **blok** u ovom predavanju znači niz bajtova s vlastitim CID-om. Nije isto što i blok u *blockchainu*: IPFS blokovi ne čine zajednički slijed i nemaju redni broj.
+
+**Nastavni rad (14–16 min):** Pitajte zašto dva IPFS čvora ne trebaju konsenzus, a dva čvora Ethereuma trebaju. Ethereum odlučuje o redoslijedu promjena zajedničkog stanja. IPFS čvor samo odgovara na pitanje ima li određene bajtove, a odgovor je provjerljiv.
+
+## Građa CID-a
+
+CID nije samo sažetak. Uz njega sadrži podatke potrebne za ispravnu provjeru i čitanje bloka.
+
+![Dijelovi CID-a datoteke ikona.png](assets/cid-anatomy.hr.pdf){width=90% fig-alt="CID bafkreibnmvatkulpcxqgi53tgjwsgmtw7zzouc52zw53r2mgdszatlxgxe. Dijelovi: b zapis base32; 01 verzija CIDv1; 55 kodek raw; 12 funkcija sha2-256; 20 duljina 32 bajta; 2d654135…09aee6b9 sažetak sha256(ikona.png)"}
+
+Prvo slovo `b` kaže da je ostatak zapisan abecedom base32. Slijede bajtovi: verzija CID-a (`01`), **kodek** (*codec*), oznaka funkcije sažetka (`12` za SHA-256), duljina sažetka (`20` heksadekadski, odnosno 32 bajta) i sam sažetak ([Multiformats, CID](https://github.com/multiformats/cid)). Kodek kaže kako čitati blok: `raw` (`55`) su sami bajtovi datoteke, a `dag-pb` (`70`) je čvor s poveznicama na druge blokove.
+
+Zbog toga svi CID-ovi u ovom predavanju počinju na jedan od dva načina: `bafkrei…` za kodek `raw` i `bafybei…` za kodek `dag-pb`. Početak ne govori ništa o sadržaju, nego samo o verziji, kodeku i funkciji sažetka. Starije oznake koje počinju s `Qm` su CID verzije 0.
+
+**Nastavni rad (16–20 min):** Pitajte zašto je funkcija sažetka zapisana u CID-u. Ako se jednog dana pokaže da SHA-256 nije dovoljno otporan na kolizije, novi CID-ovi mogu koristiti drugu funkciju, a primatelj iz samog CID-a zna koju treba primijeniti.
+
+## CID iz naredbenog retka
+
+Program **kubo** je izvedba IPFS čvora. Naredba `ipfs add` izračuna CID, spremi blokove na vlastiti čvor i zaštiti ih od brisanja:
+
+```{.terminal code-line-numbers="false"}
+$ ipfs add --cid-version=1 ikona.png
+added bafkreibnmvatkulpcxqgi53tgjwsgmtw7zzouc52zw53r2mgdszatlxgxe ikona.png
+
+$ shasum -a 256 ikona.png
+2d654135516f15e0647773326d233276fe72ea0bbacdbbb8e9861cb209aee6b9  ikona.png
+```
+
+Datoteka od 54 363 bajta stane u jedan blok, pa je sažetak u CID-u jednak sažetku SHA-256 cijele datoteke. Ime datoteke ne ulazi u izračun: kopija pod drugim imenom ima isti CID. Opcija `--cid-version=1` potrebna je jer kubo 0.43 bez nje ispisuje stariji oblik.
+
+Naredba ne šalje kopiju drugim čvorovima. Čvor spojen na javnu mrežu objavio bi da ima taj CID, a drugi bi sadržaj dobili tek kada ga zatraže. Izraz „postaviti datoteku na IPFS” zato može zavarati: datoteka je i dalje samo na jednom čvoru.
+
+**Nastavni rad (20–22 min):** Pokrenite naredbu uživo na lokalnom čvoru bez veze s javnom mrežom. Zatim preimenujte datoteku i ponovite.
+
+## Simulacija: od sadržaja do CID-a
+
+Simulacija iz upisanog teksta računa SHA-256 i CID. Rezultat je jednak onomu koji daje `ipfs add --cid-version=1` za datoteku s istim bajtovima; provjereno je za sedam tekstova, uključujući prazan.
+
+**Nastavni rad (22–26 min):** Zapamtite CID, zamijenite „ž” u „z”, a zatim vratite izvorni tekst. Početak `bafkrei` ostaje isti jer su verzija, kodek i funkcija isti, a ostatak se mijenja. Pitajte može li student na drugom računalu dobiti isti CID. Može, ako su svi bajtovi isti: razmak na kraju ili drukčije kodiranje slova daju drugi CID.
+
+## Što CID dokazuje
+
+Pretpostavimo da je muzej objavio CID plakata. Posjetitelj iz toga smije zaključiti samo jedno: ako se sažetak primljenih bajtova podudara, primio je upravo sadržaj na koji se CID odnosi. I taj zaključak počiva na pretpostavci iz predavanja 03 da nitko ne može pronaći drugi sadržaj s istim sažetkom.
+
+| Tvrdnja | Dokazuje li je CID? | Što je potrebno |
+|---|---|---|
+| primljeni bajtovi odgovaraju CID-u | da | izračunati sažetak i usporediti |
+| plakat se može dohvatiti | ne | čvor koji čuva blokove i odgovara |
+| muzej je autor plakata | ne | potpis i dokaz izvan sustava |
+| opis plakata je istinit | ne | provjera izvora podataka |
+
+Digitalni potpis dokazao bi da je netko s ključem muzeja potvrdio taj CID. Ni potpis ne dokazuje tko je izradio plakat. Istinitost opisa je problem *oracle* iz predavanja 08: sustav ne vidi vanjski svijet.
+
+**Nastavni rad (26–29 min):** Pokrijte srednji stupac i neka studenti odgovore za svaki redak. Tablica se ponovno koristi pri primjeru NFT-a i u završnom ponavljanju.
+
+## Od Merkleova stabla do Merkle DAG-a
+
+Plakat je prevelik za jedan blok, pa ga čvor dijeli na komade i povezuje ih sažecima. Ista je zamisao u predavanju 03 povezivala transakcije u bloku. Struktura u IPFS-u je općenitija i zove se **Merkle DAG** (*directed acyclic graph*): usmjereni graf bez ciklusa u kojem svaki čvor ima CID izračunat iz vlastitih podataka i CID-ova svoje djece.
+
+| | Merkleovo stablo (03) | Merkle DAG (IPFS) |
+|---|---|---|
+| list | sažetak transakcije | blok s podacima |
+| poveznica | sažetak djeteta | CID djeteta |
+| broj djece | dva | može ih biti više |
+| broj roditelja | jedan | može ih biti više |
+
+Zadržano je najvažnije svojstvo: korijen obvezuje sve ispod sebe. Promjena bilo kojeg lista mijenja CID svih njegovih predaka do korijena. Razlika je u tome što čvor smije imati više roditelja, pa dvije datoteke mogu upućivati na isti blok. Ciklus ne može nastati jer se CID roditelja može izračunati tek kada su poznati CID-ovi djece ([IPFS Docs, Merkle DAGs](https://docs.ipfs.tech/concepts/merkle-dag/)).
+
+**Nastavni rad (29–32 min):** Upozorite da „čvor” ovdje znači čvor grafa, a ne računalo u mreži. Pitajte zašto roditelj ne može upućivati na samoga sebe.
+
+## Plakat kao Merkle DAG
+
+Naredba `ipfs add` u zadanim postavkama dijeli datoteku na **komade** (*chunks*) od 256 KiB, odnosno 262 144 bajta. Plakat tako daje četiri bloka s podacima i jedan korijen:
+
+![Plakat podijeljen na četiri komada](assets/merkle-dag.hr.pdf){width=90% fig-alt="Korijen plakata, 208 bajtova, bafybeidxzz…mx6lnoxi, sadrži popis: CID i veličinu svakog komada. Komadi 1, 2 i 3 imaju po 262 144 bajta, a komad 4 ima 122 818 bajtova"}
+
+Korijen ima 208 bajtova i sadrži popis CID-ova i veličina komada. CID datoteke je CID korijena:
+
+`bafybeidxzzpimttqc24wbhcu4c6dfkwiq6z7ull26usfmhkjc7mx6lnoxi`
+
+Tko ima taj CID, može provjeriti korijen, a zatim prema popisu u njemu svaki komad zasebno.
+
+**Nastavni rad (32–35 min):** Zbrojite veličine komada na ploči: 3 × 262 144 + 122 818 = 909 250. Pitajte što se dobiva dijeljenjem. Komadi se mogu dohvaćati od različitih čvorova, a pogrešan se komad otkriva čim stigne, prije preuzimanja cijele datoteke.
+
+## CID plakata nije sažetak datoteke
+
+Kod male ikone sažetak u CID-u bio je jednak sažetku datoteke. Kod plakata to ne vrijedi:
+
+```{.terminal code-line-numbers="false"}
+$ shasum -a 256 plakat.png
+b430f278debc5faedeb26d0fc9d3acef66d008f96b5af14fdb81adf438410e92  plakat.png
+
+$ ipfs block get bafybeidxzz…mx6lnoxi | shasum -a 256
+77ce5e864e7016b9609c54e0bc32aac887b3fa2d7af524561d4917d97f2daeba  -
+```
+
+Druga naredba čita blok korijena. CID sadrži njegov sažetak, `77ce…`, a ne sažetak cijele slike. CID stoga ovisi i o načinu podjele. Kada istu sliku dodamo s komadima od 1 MiB, cijela stane u jedan blok, a CID postaje
+
+`bafkreifugdzhrxv4l6xn5mtnb7e5hlhpm3iar6llllyu7w4bvx2dqqiosi`
+
+Isti CID znači isti sadržaj (uz otpornost na kolizije), ali različit CID ne mora značiti različitu datoteku.
+
+Registar čuva keccak256 cijele datoteke, koji ne ovisi o podjeli na komade:
+
+`0x0d16ffa5f4b058162761a9e06a83423af13ebc0c7f947d76a4e57af9e5be0bf3`
+
+Zato trebamo oba podatka. Sažetak u registru služi za provjeru datoteke, a CID za njezin dohvat.
+
+**Nastavni rad (35–38 min):** Pitajte zašto u registar ne bismo upisali samo CID slike. Mogli bismo, ali bismo tada morali propisati i način podjele na komade, inače bi se ista datoteka mogla registrirati više puta pod različitim CID-ovima.
+
+## Promjena jednog bajta
+
+Muzej promijeni jedan bajt plakata, onaj na položaju 300 000, i doda novu inačicu na isti čvor. Položaj pripada drugom komadu, jer drugi komad počinje bajtom 262 144.
+
+![Dvije inačice plakata dijele tri komada](assets/change-dag.hr.pdf){width=90% fig-alt="Stari korijen bafybeidxzz…mx6lnoxi pokazuje na komad 1, stari komad 2, komad 3 i komad 4. Novi korijen bafybeib6jx…pwmr6tm pokazuje na isti komad 1, novi komad 2 te iste komade 3 i 4"}
+
+Nastala su dva nova bloka: komad 2 i korijen. Komade 1, 3 i 4 dijele obje inačice. Stari CID i dalje označava staru inačicu, pa „izmjena datoteke” u IPFS-u zapravo znači nastanak nove datoteke s novim CID-om.
+
+**Nastavni rad (38–41 min):** Povežite s predavanjem 03: promjena transakcije mijenja list i sve do korijena. Pitajte što ako na početak datoteke umetnemo jedan bajt. Granice komada određene su položajem, pa se sve pomaknu i svi su komadi novi.
+
+## Simulacija: komadi i korijen
+
+Simulacija dijeli upisani tekst na komade od 16 bajtova i računa CID svakog komada i korijena. Zeleni blokovi već su na čvoru, a narančasti su novi. Vrijednosti su jednake rezultatu naredbe `ipfs add --cid-version=1 --chunker=size-16`.
+
+**Nastavni rad (41–45 min):** Prvo promijenite „studentskih” u „Studentskih”: novi su komad 2 i korijen, a nakon dodavanja čvor ima sedam blokova umjesto pet. Zatim vratite tekst i umetnite uskličnik na početak: novi su svi komadi. Na kraju vratite tekst i dopišite riječ na kraj: prva tri komada ostaju ista. Ako se pojavi znak zamjene, granica komada presjekla je slovo od dva bajta. Podaci time nisu oštećeni, samo se komad ne može sam za sebe prikazati kao tekst.
+
+## Vježba: predvidite CID
+
+Za svaki slučaj odredite ostaje li CID plakata isti:
+
+1. galerija B doda istu datoteku na svoj čvor, s istim postavkama;
+2. datoteka se preimenuje;
+3. promijeni se jedan bajt u trećem komadu;
+4. ista se datoteka podijeli na komade od 1 MiB;
+5. promijeni se opis u datoteci `metapodaci.json`.
+
+Rješenje: CID ostaje isti u slučajevima 1, 2 i 5. U slučaju 3 novi su treći komad i korijen. U slučaju 4 slika je ista, ali je podjela drukčija, pa je i CID drugi. U slučaju 5 mijenja se samo CID metapodataka, jer metapodaci upućuju na sliku, a ne obrnuto.
+
+**Nastavni rad (45–49 min):** Tri minute u parovima, zatim obrazloženja. Uz slučaj 5 istaknite smjer: promjena se širi prema korijenu, nikad prema djeci. Registar i dalje upućuje na stari CID metapodataka dok vlasnik ne pošalje novu transakciju.
+
+## Što radi IPFS čvor
+
+Dosad su svi blokovi bili na jednom čvoru. Da bi ih dobio posjetitelj, čvor obavlja četiri zadaće:
+
+![Zadaće IPFS čvora](assets/ipfs-node.hr.pdf){width=85% fig-alt="IPFS čvor, npr. program kubo. Pohrana blokova: čuva blokove pod njihovim CID-ovima. Usmjeravanje sadržaja: pronalazi čvorove koji imaju traženi CID. Razmjena blokova: šalje i prima blokove protokolom Bitswap. Pristupnik: poslužuje sadržaj preko HTTP-a"}
+
+Usmjeravanje sadržaja (*content routing*) odgovara na pitanje tko ima neki CID, a razmjena blokova prenosi same bajtove. Razdvajanje tih dviju zadaća važno je za razumijevanje dostupnosti: čvor može biti naveden kao pružatelj, a da sadržaj više nema. Pristupnik (*gateway*) omogućuje običnom pregledniku da dođe do sadržaja bez vlastitog IPFS čvora.
+
+**Nastavni rad (49–52 min):** Naglasite da je kubo samo jedna izvedba; postoje i druge, npr. Helia u JavaScriptu. Pitajte koje zadaće treba čvor koji samo čuva sigurnosnu kopiju, a pristupnik mu ne treba.
+
+## Kako čvor dohvaća plakat
+
+Čvor posjetitelja zna samo CID. Pružatelje pronalazi u **raspodijeljenoj tablici** (*distributed hash table*, DHT): tablici koju zajednički drže čvorovi mreže i koja uz CID bilježi koji su čvorovi objavili da ga imaju. Prije toga čvor može pitati i već povezane čvorove.
+
+![Dohvat plakata](assets/retrieval.hr.pdf){width=85% fig-alt="1 čvor posjetitelja pita DHT tko ima bafybeidxzz…, odgovor: čvor muzeja. 2 traži korijen od čvora muzeja i prima 208 bajtova. 3 provjerava da sažetak korijena odgovara CID-u. 4 traži komade 1 do 4 i prima ih. 5 provjerava da svaki komad odgovara CID-u iz korijena"}
+
+Provjera u koraku 3 oslanja se na CID koji posjetitelj već ima, a provjera u koraku 5 na popis iz upravo provjerenog korijena. Pošiljatelju nije potrebno vjerovati. Zlonamjeran čvor može uskratiti blok ili poslati pogrešne bajtove, ali ih primatelj neće prihvatiti.
+
+**Nastavni rad (52–56 min):** Pitajte što se događa ako čvor muzeja pošalje pogrešan komad 3. Njegov sažetak ne odgovara CID-u iz korijena, pa ga posjetitelj odbaci i traži od drugog čvora. Istaknite da DHT čuva samo zapise o pružateljima, a ne sadržaj.
+
+## Pokus s tri lokalna čvora
+
+Na jednom računalu pokrenuli smo tri čvora: muzej, posjetitelja i pružatelja. Povezani su u privatnu mrežu sa zajedničkim ključem i bez adresa javnih čvorova, pa ništa nije objavljeno. Muzej je dodao plakat. Na čvoru posjetitelja, koji plakat još nema, pokrenuto je:
+
+```{.terminal code-line-numbers="false"}
+$ ipfs routing findprovs bafybeidxzz…mx6lnoxi
+12D3KooWG4YnHKAmwgjZ2rMXJQzAJSjkRYvQBbx5J8ta2nybWyTq
+
+$ ipfs cat bafybeidxzz…mx6lnoxi > slika.png
+$ shasum -a 256 slika.png
+b430f278debc5faedeb26d0fc9d3acef66d008f96b5af14fdb81adf438410e92  slika.png
+```
+
+Prvi je odgovor oznaka čvora muzeja. Sažetak dobivene datoteke jednak je sažetku izvorne. Posjetitelj nakon dohvata ima svih pet blokova, pa ih može poslati i drugima.
+
+**Nastavni rad (56–59 min):** Pitajte zašto još jednom računamo sažetak ako je kubo već provjerio svaki blok. Za ispravnost nije potrebno; ovdje samo pokazuje da je rezultat jednak izvornoj datoteci.
+
+## Pin i čišćenje pohrane
+
+Prostor na čvoru je ograničen. **Čišćenje pohrane** (*garbage collection*) briše blokove koje čvor ne mora zadržati. **Pin** je oznaka kojom čvor odlučuje zadržati neki CID i sve blokove ispod njega. Naredba `ipfs add` sama postavlja pin, a dohvat tuđeg sadržaja ne ([IPFS Docs, Persistence](https://docs.ipfs.tech/concepts/persistence/)).
+
+![Čišćenje briše samo blokove bez pina](assets/pin-gc.hr.pdf){width=90% fig-alt="Prije čišćenja: pin na plakat.png štiti korijen, komade 1, 3 i 4 i komad 2. Izmijenjena inačica nema pin: njezin novi korijen i novi komad 2. Nakon čišćenja obrisani su novi korijen i novi komad 2, a svi blokovi plakata ostali su"}
+
+Muzej odustaje od izmijenjene inačice plakata: ukloni njezin pin (`ipfs pin rm`) i pokrene čišćenje (`ipfs repo gc`). Obrisana su dva bloka koja pripadaju samo toj inačici. Zajednički komadi ostaju jer ih štiti pin plakata. Nakon čišćenja plakat se i bez mreže čita s istim sažetkom, a za izmijenjenu inačicu čvor javlja „block was not found locally”.
+
+Kubo automatski čisti pohranu samo ako je pokrenut s opcijom `--enable-gc`. Pin je odluka jednog čvora o vlastitom disku, a ne obećanje mreže.
+
+**Nastavni rad (59–62 min):** Pitajte što se događa s kopijom koju je posjetitelj dobio otvaranjem plakata. Nema pin, pa nestaje pri prvom čišćenju.
+
+## Kada nitko ne čuva plakat
+
+U sljedećem koraku pokusa pin su uklonila sva tri čvora i svaki je pokrenuo čišćenje. Posjetitelj zatim pokušava dohvatiti plakat:
+
+```{.terminal code-line-numbers="false"}
+$ ipfs --timeout 8s cat bafybeidxzz…mx6lnoxi
+Error: context deadline exceeded
+
+$ ipfs routing findprovs bafybeidxzz…mx6lnoxi
+12D3KooWG4YnHKAmwgjZ2rMXJQzAJSjkRYvQBbx5J8ta2nybWyTq
+12D3KooWMyFtj5VNhyxiLdJXkGyua9hvHStojAY3vDVKbF89f46T
+```
+
+CID je i dalje ispravan, ali ga nijedan čvor ne može poslužiti. Čvor javlja samo istek vremena, jer ne može znati hoće li se netko poslije javiti. DHT još navodi dva čvora koja sadržaj više nemaju: zapis kaže tko je objavio da ima sadržaj, a ne tko ga ima sada. Popis pružatelja zato nije dokaz dostupnosti.
+
+Muzej je zatim ponovno dodao datoteku i plakat je bio dostupan pod istim CID-om. Da izvorna datoteka nije sačuvana, u registru bi ostao sažetak slike koju više nitko nema.
+
+**Nastavni rad (62–64 min):** Pitajte kako bi se isti slučaj vidio u pregledniku. Pristupnik dugo traži sadržaj, a sučelje mora samo odlučiti koliko će čekati. Naše sučelje čeka najviše deset sekundi.
+
+## Dostupnost nije trajnost
+
+**Dostupnost** (*availability*) znači da se sadržaj može dohvatiti sada. **Trajnost** (*permanence*) znači da će se moći dohvatiti i ubuduće. IPFS sam ne jamči ni jedno ni drugo: „it doesn't guarantee that any content is persistently available” ([IPFS Docs, Persistence](https://docs.ipfs.tech/concepts/persistence/)).
+
+![Dostupnost ovisi o čvorovima koji čuvaju blokove](assets/availability.hr.pdf){width=85% fig-alt="Čvor muzeja uključen s pinom: da. Čvor muzeja isključen s pinom: ne, dok se ponovno ne uključi. Muzej isključen, pružatelj ima pin: da, od pružatelja. Samo posjetitelj bez pina: da, do čišćenja pohrane. Nijedan čvor: ne, CID je i dalje ispravan"}
+
+**Nastavni rad (64–67 min):** Prođite retke i za svaki pitajte koji je događaj promijenio odgovor. Povežite s modelima ispada iz kolegija Raspodijeljeni sustavi: čvor koji se vrati s blokovima je ispad s oporavkom, a sadržaj obrisan bez ijedne kopije trajan je gubitak.
+
+## Simulacija: tko još ima plakat
+
+Simulacija prikazuje čvor muzeja, pružatelja i posjetitelja. Svaki se može isključiti, dobiti ili izgubiti pin, a čišćenje briše blokove bez pina na uključenim čvorovima. Posebna poruka pokazuje može li novi čvor u tom trenutku dohvatiti plakat. Model ne prikazuje DHT ni kašnjenje mreže.
+
+**Nastavni rad (67–71 min):** Neka studenti pronađu niz događaja nakon kojeg plakat nije dostupan. Jedan je ukloniti pin muzeja i pokrenuti čišćenje. Drugi je isključiti muzej prije nego što je itko dohvatio plakat. Zatim neka spriječe gubitak pinom na čvoru pružatelja. Pokažite da se pin ne može postaviti kada nijedan uključen čvor nema blokove.
+
+## Plan dostupnosti
+
+Budući da IPFS ne jamči trajnost, organizacije A, B i C moraju same dogovoriti kako će čuvati sadržaj registra. Dogovor mora odrediti što se čuva, tko čuva, kako se otkriva gubitak i što se tada poduzima.
+
+| Pitanje | Mogući dogovor |
+|---|---|
+| Što čuvamo? | metapodatke i sliku svakog rada iz registra |
+| Tko čuva? | čvorovi A, B i C, svaki s vlastitim pinom |
+| Što ako su svi nedostupni? | pružatelj usluge pinninga drži pin uz naknadu |
+| Kako otkrivamo gubitak? | svaki dan probni dohvat s čvora koji nema kopiju |
+| Što poduzimamo? | novi čvor dohvaća sadržaj i postavlja pin dok postoji barem jedna kopija |
+
+**Pružatelj usluge pinninga** (*pinning service*) pokreće vlastite čvorove i uz naknadu drži pin za korisnika. Dokumentacija upozorava da se sadržaj može posve izgubiti ako jedini platitelj prestane plaćati. Tri pina kod istog pružatelja nisu tri neovisne kopije. Postoje i mreže koje čuvanje dodatno ugovaraju i provjeravaju, npr. Filecoin, ali se i ondje čuvanje dogovara i plaća. Ekonomiju takvih mreža ovdje ne obrađujemo.
+
+**Nastavni rad (71–74 min):** Pitajte zašto probni dohvat mora doći s čvora koji nema kopiju. Inače čvor čita vlastiti disk i ne provjerava mrežu. Pitajte i tko snosi trošak nakon završetka izložbe.
+
+## Povjerenje u pristupnik
+
+Pristupnik je HTTP poslužitelj ispred IPFS čvora. Preglednik posjetitelja zato ne treba vlastiti čvor, ali se otvara pitanje tko provjerava odgovor.
+
+![Dva načina dohvata preko pristupnika](assets/gateway-trust.hr.pdf){width=90% fig-alt="Pristupnik šalje gotovu datoteku, GET /ipfs/CID: provjerava samo pristupnik, preglednik prima PNG bez CID-ova, krivotvorena slika izgleda kao ispravan odgovor. Pristupnik šalje blok, GET /ipfs/CID?format=raw: klijent računa sažetak bloka i uspoređuje ga s CID-om, krivotvoren blok ima drugi CID i klijent ga odbacuje"}
+
+Kada pristupnik pošalje gotovu datoteku, preglednik nema podatke kojima bi je provjerio prema CID-u. Kada pošalje izvorni blok (`?format=raw`), klijent sam računa sažetak. Specifikacija takav pristupnik opisuje kao način da klijent provjeri cjelovitost „without delegating any trust to the gateway itself” ([Trustless Gateway Specification](https://specs.ipfs.tech/http-gateways/trustless-gateway/)).
+
+Provjerljiv dohvat ne rješava sve. Pristupnik i dalje može odbiti zahtjev, prestati raditi ili bilježiti tko što traži. Rješenje za dostupnost je mogućnost odabira drugog pristupnika, što CID i omogućuje.
+
+**Nastavni rad (74–77 min):** Usporedite s RPC čvorom iz predavanja 09. I ondje je odgovor na čitanje došao od posrednika. Ovdje imamo jednostavniju provjeru jer je sažetak dio adrese.
+
+## Sadržaj na IPFS-u je javan
+
+CID plakata zapisat ćemo u javni ugovor, pa ga svatko može pročitati i zatražiti sadržaj. Promet među IPFS čvorovima je šifriran, ali sam sadržaj nije: „anyone can download and view that data if they have the CID”. Javni su i upiti DHT-u, pa promatrač može zaključivati koji čvor traži koji CID ([IPFS Docs, Privacy and encryption](https://docs.ipfs.tech/concepts/privacy-and-encryption/)).
+
+Brisanje s vlastitog čvora ne briše kopije koje su drugi već preuzeli. Osobni podaci i neobjavljeni radovi stoga ne idu na javni IPFS. Sadržaj se može šifrirati prije dodavanja, ali tada treba upravljati ključevima, a šifrirana kopija ostaje i ako ključ poslije procuri.
+
+**Nastavni rad (77–79 min):** Istaknite suprotnost. Pri planu dostupnosti brine nas da sadržaj nestane, a ovdje da ne možemo postići da nestane. O oba pitanja treba odlučiti prije dodavanja.
+
+## Metapodaci rada
+
+Uz sliku trebamo i opis. Zapisujemo ga u datoteku `metapodaci.json` (266 bajtova), koja upućuje na sliku:
+
+```json
+{
+  "name": "Plakat izložbe",
+  "description": "Plakat za izložbu studentskih radova, Pula 2026.",
+  "image": "ipfs://bafybeidxzz…mx6lnoxi",
+  "sazetak": "0x0d16ffa5…e5be0bf3"
+}
+```
+
+Dvije dugačke vrijednosti ovdje su skraćene, a datoteka ih sadrži u cijelosti. Njezin CID je
+
+`bafkreibr754dtqfji6uh7ei5q4eiyswkwctafn7ty5rsluapooiyxx5wqi`
+
+Redoslijed izrade je važan: najprije dodajemo sliku, jer njezin CID treba metapodacima, a zatim metapodatke, jer njihov CID treba ugovoru.
+
+Slika je navedena kao `ipfs://CID`. Adresa jednog pristupnika vezala bi metapodatke uz njegov poslužitelj i vratila nas na problem URL-a. Polja `name`, `description` i `image` odgovaraju shemi metapodataka iz standarda ERC-721. Polje `sazetak` naš je dodatak i ponavlja vrijednost iz registra, a mjerodavan je registar.
+
+**Nastavni rad (79–81 min):** Pitajte što se mijenja ako ispravimo pogrešku u opisu. Novi JSON ima novi CID, slika ostaje ista, a vlasnik mora poslati transakciju s novim CID-om.
+
+## CID u ugovoru
+
+Registru dodajemo jedno preslikavanje, jedan događaj i jednu funkciju:
+
+```solidity
+// CID metapodataka (JSON na IPFS-u)
+mapping(uint256 => string) public metapodaci;
+
+event MetapodaciPostavljeni(uint256 indexed id, string cid);
+
+function postaviMetapodatke(uint256 id, string calldata cid)
+    external samoVlasnik(id)
+{
+    metapodaci[id] = cid;
+    emit MetapodaciPostavljeni(id, cid);
+}
+```
+
+Preslikavanje je izvan strukture `Rad`, pa funkcija `radovi(id)` vraća iste podatke kao u predavanju 09. CID smije postaviti samo vlasnik rada, što provjerava modifikator `samoVlasnik` iz predavanja 07. Povezivanje plakata potrošilo je 95 098 gasa, neovisno o veličini slike i metapodataka.
+
+Ugovor ne provjerava je li CID ispravan ni postoji li sadržaj, jer EVM ne vidi IPFS. Vlasnik može poslije postaviti novi CID. To je korisno za ispravak opisa, ali posjetitelj koji želi znati je li se opis mijenjao mora pročitati događaje `MetapodaciPostavljeni`. Sažetak slike se pritom ne mijenja, pa vlasnik ne može neopaženo podmetnuti drugu sliku.
+
+**Nastavni rad (81–84 min):** Pitajte bi li bilo bolje zabraniti promjenu CID-a nakon prvog upisa. Odgovor ovisi o namjeni registra: zabrana štiti povijest, ali onemogućuje ispravke i prelazak na novi format.
+
+## Od registra do slike
+
+Posjetitelj zna samo adresu ugovora. Iz ugovora čita CID metapodataka, iz metapodataka CID slike, a na kraju dobivenu sliku provjerava prema sažetku iz ugovora:
+
+![Put od registra do slike i natrag do provjere](assets/architecture.hr.pdf){width=90% fig-alt="Ugovor Registar, rad 1: sazetak 0x0d16ffa5…, metapodaci bafkreibr7…. Strelica na metapodaci.json: name Plakat izložbe, image ipfs://bafy…. Strelica na plakat.png: CID bafybeidx…, 909 250 bajtova. Povratna provjera: je li keccak256 slike jednak sazetku u registru"}
+
+Zajednički konsenzus potreban je samo za zapis u ugovoru: tko je vlasnik, koji je sažetak i koji CID trenutačno vrijedi. Metapodatke i sliku može poslužiti svatko, a svatko ih može i provjeriti.
+
+**Nastavni rad (84–86 min):** Neka jedan student na ploči prođe cijeli put. Pitajte koji korak otkriva zamjenu slike. Završna provjera otkriva i pogrešne metapodatke koje je postavio vlasnik i lažnu sliku koju je poslao pristupnik.
+
+## Sučelje provjerava CID
+
+Metapodaci stanu u jedan blok, pa ih sučelje može provjeriti samo. Funkcija iz datoteke `code/app/ipfs.js` od pristupnika traži izvorni blok, računa njegov CID i uspoređuje ga s traženim:
+
+```javascript
+export async function dohvatiProvjereno(tekst) {
+  const cid = CID.parse(tekst);
+  if (cid.code !== raw.code) throw new Error("očekivan CID bafkrei…");
+  const bajtovi = await dohvati(`${PRISTUPNIK}/ipfs/${cid}?format=raw`);
+  const izracunat = CID.create(1, raw.code, await sha256.digest(bajtovi));
+  if (!izracunat.equals(cid)) throw new Error("sadržaj ne odgovara CID-u");
+  return bajtovi;
+}
+```
+
+Slika ima više blokova. Provjera cijelog DAG-a zahtijevala bi složeniji klijent. Sučelje ima jednostavniju mogućnost, jer registar već sadrži sažetak cijele datoteke:
+
+```javascript
+const ok = keccak256(slika) === sazetak;
+```
+
+Ista se funkcija `dohvatiProvjereno` poziva i prije nego što vlasnik potpiše povezivanje metapodataka. Pogrešno prepisan ili nedostupan CID tada se otkrije bez transakcije i bez troška. Funkcija `dohvati` čeka najviše deset sekundi.
+
+**Nastavni rad (86–89 min):** Pitajte zašto prva provjera traži baš kodek `raw`. Za `dag-pb` bi jedan blok bio samo popis poveznica, a ne cijela datoteka. Ograničenje je navedeno u kodu: metapodaci moraju stati u jedan blok.
+
+## Što korisnik vidi
+
+Sučelje smo isprobali u pregledniku uz lokalnu Hardhat mrežu, lokalni IPFS čvor i testni novčanik. Rad 1 je plakat. Rad 2 registriran je sažetkom datoteke `ikona.png`, a vlasnik mu je pridružio metapodatke plakata:
+
+![Tablica registra nakon povezivanja metapodataka (stupac s vlasnikom je izostavljen)](assets/sucelje.png){width=85% fig-alt="Tablica registra u sučelju. Rad 1, Plakat izložbe, sažetak 0x0d16ffa5: slika plakata, odgovara registru. Rad 2, Ikona, sažetak 0x60513eb2: ista slika plakata, NE odgovara registru"}
+
+Za rad 2 slika postoji i CID je ispravan, ali nije registrirana datoteka. Provjerena su još tri slučaja. Kada je pristupnik izmijenio metapodatke, sučelje je javilo „sadržaj ne odgovara CID-u”. Kada je izmijenio sliku, rad 1 označen je s „NE odgovara registru”. Kada pristupnik nije odgovarao, prikazana je greška dohvata.
+
+**Nastavni rad (89–92 min):** Pitajte znači li „odgovara registru” da je plakat izvoran. Ne znači. Znači samo da je to datoteka čiji je sažetak vlasnik registrirao.
+
+## NFT kao primjer metapodataka
+
+Isti obrazac koristi **NFT** (*non-fungible token*), jedinstveni zapis u ugovoru po standardu ERC-721. Funkcija `ownerOf` vraća račun koji drži token, a neobavezna funkcija `tokenURI` adresu metapodataka ([ERC-721](https://eips.ethereum.org/EIPS/eip-721)).
+
+![Zamišljeni token za plakat](assets/nft.hr.pdf){width=90% fig-alt="Ugovor ERC-721: ownerOf(1) je 0xf39F…2266, tokenURI(1) je ipfs://bafk…. Strelica na metapodaci.json: name Plakat izložbe, image ipfs://bafy…. Strelica na plakat.png: CID bafybeidx…, 909 250 bajtova"}
+
+Dijagram je zamišljeni primjer, jer naš registar nije ERC-721 ugovor. Token dokazuje koji račun drži zapis. Ne dokazuje tko je izradio sliku, ne prenosi sam po sebi autorska prava i ne jamči da će slika biti dostupna. Standard ne zahtijeva IPFS i dopušta da se adresa metapodataka mijenja („The URI MAY be mutable”).
+
+**Nastavni rad (92–95 min):** Primjer služi prepoznavanju obrasca, bez razgovora o cijenama i trgovanju. Vratite se tablici „Što CID dokazuje” i za svaki redak pitajte mijenja li token odgovor. Pitajte što ostaje vlasniku ako nitko ne čuva sliku: zapis u ugovoru i CID bez dostupnog sadržaja.
+
+## Vježba: pronađite pogreške
+
+```javascript
+const P = "https://pristupnik.example/ipfs/";
+
+async function objavi(id, slika, opis) {
+  const cid = await dodajNaCvor(slika);       // ipfs add
+  const meta = { name: opis, image: P + cid };
+  const metaCid = await dodajNaCvor(JSON.stringify(meta));
+  await registar.postaviMetapodatke(id, metaCid);
+  await ukloniPin(cid);                       // oslobodi prostor
+}
+
+async function prikazi(id) {
+  const cid = await registar.metapodaci(id);
+  const meta = await (await fetch(P + cid)).json();
+  $("opis").innerHTML = meta.name;
+}
+```
+
+Rješenje:
+
+1. polje `image` sadrži adresu jednog pristupnika umjesto `ipfs://CID`, pa metapodaci prestaju vrijediti kada se on ugasi;
+2. uklonjen je pin slike, pa ona nestaje pri čišćenju ako je nitko drugi ne čuva;
+3. metapodaci se prikazuju bez provjere prema CID-u;
+4. naziv iz metapodataka je nepouzdan ulaz, a umeće se preko `innerHTML` (09);
+5. ne čeka se izvješće o transakciji, pa se neuspjeh ne vidi;
+6. sadržaj postoji samo na jednom čvoru, bez plana dostupnosti.
+
+**Nastavni rad (95–99 min):** Dvije i pol minute u skupinama, zatim usporedba s kodom u mapi `code/app/`. Za svaku pogrešku tražite i tko je pogođen: vlasnik, posjetitelj ili obojica.
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+„Plakat je zapisan na IPFS-u, pa je dostupan zauvijek. Njegov CID dokazuje da je muzej autor. Neobjavljena skica je privatna, jer njezin CID nitko ne može pogoditi.”
+
+**Nastavni rad (99–100 min):** Minuta u parovima. Za svaku tvrdnju tražite protuprimjer iz predavanja.
+
+## Tri tvrdnje, tri protuprimjera
+
+![Ispravljene tvrdnje](assets/counter.hr.pdf){width=90% fig-alt="Zapisano je na IPFS-u, pa je dostupno zauvijek: dostupno je dok ga barem jedan uključen čvor čuva. CID dokazuje da je muzej autor plakata: CID određuje bajtove, autora i istinitost ne dokazuje. Datoteka je privatna jer CID nitko ne pogađa: CID je javan čim ga objavimo ili zapišemo u registar"}
+
+Prvu tvrdnju opovrgava pokus s tri čvora. Drugu opovrgava to što svatko može dodati istu sliku i dobiti isti CID. Treća zanemaruje da čvor spojen na javnu mrežu u DHT-u objavljuje koje CID-ove ima. Tajnost CID-a nije zaštita pristupa.
+
+**Nastavni rad (100–102 min):** Neka studenti preformuliraju svaku tvrdnju tako da bude točna i navedu pretpostavku uz koju vrijedi.
+
+## Sažetak
+
+![Četiri zaključka](assets/recap.hr.pdf){width=90% fig-alt="Trošak: datoteke ostaju izvan ugovora, u ugovoru su sažetak i CID. Identitet: CID nastaje iz sadržaja, pa ga primatelj sam provjerava. Dostupnost: netko mora čuvati blokove: pin, više čvorova, nadzor. Povezivanje: ugovor upućuje na metapodatke, a metapodaci na sliku"}
+
+Bajtove plakata čuvaju IPFS čvorovi koji su na to pristali, a ugovor čuva ono po čemu se plakat pronalazi i provjerava. Zapis u ugovoru ne čini datoteku dostupnom, a dostupnost datoteke ne čini njezin opis istinitim.
+
+**Nastavni rad (102–104 min):** Neka studenti za plakat odgovore na tri pitanja s početka: gdje je zapis (ugovor), gdje su bajtovi (čvorovi s pinom) i tko jamči dostupnost (dogovor A, B i C, a ne IPFS).
+
+## Izazov dizajna: katalog izložbe
+
+Muzej želi uz registar objaviti katalog od 200 radova, koji se tijekom izložbe mijenja.
+
+1. Kako biste katalog zapisali kao Merkle DAG, tako da izmjena jednog rada ne mijenja ostale?
+2. Gdje posjetitelj nalazi najnoviju inačicu ako svaka izmjena daje novi CID?
+3. Koje se stare inačice moraju čuvati, tko ih čuva i koliko dugo?
+
+Mogući smjerovi: korijen kataloga može sadržavati CID-ove 200 datoteka metapodataka. Izmjena jednog rada tada daje nove metapodatke tog rada i novi korijen, a ostalih 199 datoteka ostaje isto. Najnoviju inačicu mora odrediti nešto promjenjivo, npr. zapis u ugovoru ili potpisani pokazivač; IPFS za to ima IPNS (*InterPlanetary Name System*). Stare inačice treba čuvati ako su dio dokaza o povijesti izložbe.
+
+**Nastavni rad (104–107 min):** Rasprava u skupinama, skica na papiru. Pitajte koja rješenja traže transakciju pri svakoj izmjeni i je li to opravdano.
+
+## Otvoreno pitanje za predavanje 11
+
+Posjetitelj želi pronaći sve plakate iz 2026. Sučelje danas mora pročitati svaki rad zasebno:
+
+![Broj zahtjeva raste s brojem radova](assets/next-question.hr.pdf){width=85% fig-alt="Sučelje šalje jedan upit za popis događaja Registriran, zatim po radu dva upita za stanje i CID metapodataka i dva dohvata za metapodatke i sliku. Za 1000 radova to je 4001 zahtjev za jedan prikaz"}
+
+Za 1000 radova to je 1 + 4 × 1000 = 4001 zahtjev, bez dodatnih zahtjeva koje šalje sama biblioteka ethers. Opis i godina ionako nisu u ugovoru, nego u metapodacima. Za pretragu trebamo indeks izvan ugovora. Predavanje 11 odgovara na pitanja tko ga vodi, smijemo li mu vjerovati i koji dio aplikacije doista treba zajednički konsenzus.
+
+**Nastavni rad (107–109 min):** Pitajte zašto pretragu ne bi obavio ugovor. Podaci nisu u njemu, a prolazak kroz sve zapise trošio bi gas u svakoj transakciji koja ga treba.
+
+## Dodatna literatura
+
+- [IPFS Docs](https://docs.ipfs.tech/concepts/): What is IPFS, Content identifiers, Merkle DAGs, Persistence, Privacy and encryption.
+- [Multiformats, CID specification](https://github.com/multiformats/cid).
+- [Trustless Gateway Specification](https://specs.ipfs.tech/http-gateways/trustless-gateway/).
+- [EIP-7825: Transaction Gas Limit Cap](https://eips.ethereum.org/EIPS/eip-7825).
+- [ERC-721: Non-Fungible Token Standard](https://eips.ethereum.org/EIPS/eip-721).
+- Kod predavanja: mapa `code/` (ugovor, testovi, sučelje i datoteke za IPFS).
+
+**Nastavni rad (109–110 min):** Za predavanje 11 studenti pokreću kod, registriraju vlastitu datoteku na lokalnoj mreži, dodaju je na lokalni IPFS čvor i povezuju metapodatke. Osobne i tuđe zaštićene datoteke ne dodaju se na čvor spojen na javnu mrežu.

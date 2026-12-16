@@ -1,0 +1,282 @@
+[
+  {
+    "slide": 1,
+    "title": "Arhitekture blockchain aplikacija",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1.0,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1.0,
+    "end": 3.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3.0,
+    "end": 4.0,
+    "minutes": 1.0
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4.0,
+    "end": 6.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 6,
+    "title": "Što korisnici još traže od registra",
+    "start": 6.0,
+    "end": 9.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 7,
+    "title": "Četiri pitanja za svaki dio aplikacije",
+    "start": 9.0,
+    "end": 12.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 8,
+    "title": "Primjer: vlasništvo i pretraga",
+    "start": 12.0,
+    "end": 15.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 9,
+    "title": "Četiri mjesta za podatak",
+    "start": 15.0,
+    "end": 18.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 10,
+    "title": "Zašto ne pretraživati u ugovoru",
+    "start": 18.0,
+    "end": 21.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 11,
+    "title": "Simulacija: raspored dijelova aplikacije",
+    "start": 21.0,
+    "end": 26.0,
+    "minutes": 5.0
+  },
+  {
+    "slide": 12,
+    "title": "Vježba: gdje pripada?",
+    "start": 26.0,
+    "end": 30.0,
+    "minutes": 4.0
+  },
+  {
+    "slide": 13,
+    "title": "Od događaja do pretraživog indeksa",
+    "start": 30.0,
+    "end": 33.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 14,
+    "title": "Indekser obrađuje jedan blok",
+    "start": 33.0,
+    "end": 36.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 15,
+    "title": "Reorganizacija u indeksu",
+    "start": 36.0,
+    "end": 38.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 16,
+    "title": "Uklanjanje zamijenjenih blokova",
+    "start": 38.0,
+    "end": 41.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 17,
+    "title": "Upit indekseru",
+    "start": 41.0,
+    "end": 43.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 18,
+    "title": "Što klijent može provjeriti",
+    "start": 43.0,
+    "end": 46.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 19,
+    "title": "Provjera odgovora u ugovoru",
+    "start": 46.0,
+    "end": 49.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 20,
+    "title": "Simulacija: indekser kasni, laže ili čita zamijenjeni blok",
+    "start": 49.0,
+    "end": 54.0,
+    "minutes": 5.0
+  },
+  {
+    "slide": 21,
+    "title": "Oznaka spora ovisi o vanjskoj tvrdnji",
+    "start": 54.0,
+    "end": 57.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 22,
+    "title": "Oracle kao odluka o arhitekturi",
+    "start": 57.0,
+    "end": 59.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 23,
+    "title": "Pozadinska usluga",
+    "start": 59.0,
+    "end": 62.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 24,
+    "title": "Račun nije institucija",
+    "start": 62.0,
+    "end": 65.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 25,
+    "title": "Tko povezuje račun s institucijom",
+    "start": 65.0,
+    "end": 67.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 26,
+    "title": "Tokeni: količina ili pojedinačni zapis",
+    "start": 67.0,
+    "end": 70.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 27,
+    "title": "Treba li našem registru NFT?",
+    "start": 70.0,
+    "end": 72.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 28,
+    "title": "Scenarij 1: opskrbni lanac",
+    "start": 72.0,
+    "end": 75.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 29,
+    "title": "Scenarij 2: DAO",
+    "start": 75.0,
+    "end": 78.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 30,
+    "title": "Simulacija: glasovanje tokenima",
+    "start": 78.0,
+    "end": 83.0,
+    "minutes": 5.0
+  },
+  {
+    "slide": 31,
+    "title": "Scenarij 3: DeFi",
+    "start": 83.0,
+    "end": 86.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 32,
+    "title": "Tri scenarija istim pitanjima",
+    "start": 86.0,
+    "end": 89.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 33,
+    "title": "Cjelovita arhitektura registra",
+    "start": 89.0,
+    "end": 93.0,
+    "minutes": 4.0
+  },
+  {
+    "slide": 34,
+    "title": "Ovisnosti i preostalo povjerenje",
+    "start": 93.0,
+    "end": 96.0,
+    "minutes": 3.0
+  },
+  {
+    "slide": 35,
+    "title": "Vježba: pronađi skriveno povjerenje",
+    "start": 96.0,
+    "end": 101.0,
+    "minutes": 5.0
+  },
+  {
+    "slide": 36,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 101.0,
+    "end": 102.0,
+    "minutes": 1.0
+  },
+  {
+    "slide": 37,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 102.0,
+    "end": 104.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 38,
+    "title": "Sažetak",
+    "start": 104.0,
+    "end": 106.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 39,
+    "title": "Otvoreno pitanje za predavanje 12",
+    "start": 106.0,
+    "end": 108.0,
+    "minutes": 2.0
+  },
+  {
+    "slide": 40,
+    "title": "Dodatna literatura",
+    "start": 108.0,
+    "end": 110.0,
+    "minutes": 2.0
+  }
+]

@@ -20,7 +20,7 @@ Vizualna gramatika kao u 01 i 02: kućice su samo čvorovi (organizacije, klijen
 | naive-list.hr | Naivno: sažetak uz svaki zapis |
 | hash-chain.hr | Pokazivač sažetkom |
 | tamper-steps.hr | Izmjena bloka korak po korak |
-| head-hash.hr | Jedan sažetak vrha čuva cijelu povijest |
+| head-hash.hr | Sažetak vrha otkriva izmjenu bilo kojeg ranijeg bloka |
 | tamper-evident.hr | Otkriva izmjenu, ne sprječava je |
 | many-tx.hr | Mnogo transakcija u jednom bloku |
 | merkle-tree.hr | Merkleovo stablo |

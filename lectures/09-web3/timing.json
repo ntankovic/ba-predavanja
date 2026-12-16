@@ -1,0 +1,268 @@
+[
+  {
+    "slide": 1,
+    "title": "Razvoj Web3 aplikacija",
+    "start": 0,
+    "end": 0.5,
+    "minutes": 0.5
+  },
+  {
+    "slide": 2,
+    "title": "Evidencija prisutnosti",
+    "start": 0.5,
+    "end": 1.0,
+    "minutes": 0.5
+  },
+  {
+    "slide": 3,
+    "title": "Gdje smo stali",
+    "start": 1.0,
+    "end": 3.0,
+    "minutes": 2
+  },
+  {
+    "slide": 4,
+    "title": "Pitanje predavanja",
+    "start": 3.0,
+    "end": 4.0,
+    "minutes": 1
+  },
+  {
+    "slide": 5,
+    "title": "Ishodi i predznanje",
+    "start": 4.0,
+    "end": 6.0,
+    "minutes": 2
+  },
+  {
+    "slide": 6,
+    "title": "Arhitektura decentralizirane aplikacije",
+    "start": 6.0,
+    "end": 10.0,
+    "minutes": 4
+  },
+  {
+    "slide": 7,
+    "title": "Novčanik",
+    "start": 10.0,
+    "end": 13.0,
+    "minutes": 3
+  },
+  {
+    "slide": 8,
+    "title": "Što se potpisuje",
+    "start": 13.0,
+    "end": 17.0,
+    "minutes": 4
+  },
+  {
+    "slide": 9,
+    "title": "Potpis veže lanac",
+    "start": 17.0,
+    "end": 19.0,
+    "minutes": 2
+  },
+  {
+    "slide": 10,
+    "title": "RPC čvor i JSON-RPC",
+    "start": 19.0,
+    "end": 22.0,
+    "minutes": 3
+  },
+  {
+    "slide": 11,
+    "title": "Čitanje: eth_call",
+    "start": 22.0,
+    "end": 25.0,
+    "minutes": 3
+  },
+  {
+    "slide": 12,
+    "title": "Selektor i kodiranje poziva",
+    "start": 25.0,
+    "end": 28.0,
+    "minutes": 3
+  },
+  {
+    "slide": 13,
+    "title": "Simulacija: kodiranje poziva",
+    "start": 28.0,
+    "end": 33.0,
+    "minutes": 5
+  },
+  {
+    "slide": 14,
+    "title": "ABI u sučelju",
+    "start": 33.0,
+    "end": 35.0,
+    "minutes": 2
+  },
+  {
+    "slide": 15,
+    "title": "Provider, Signer, Contract",
+    "start": 35.0,
+    "end": 38.0,
+    "minutes": 3
+  },
+  {
+    "slide": 16,
+    "title": "Povezivanje novčanika",
+    "start": 38.0,
+    "end": 41.0,
+    "minutes": 3
+  },
+  {
+    "slide": 17,
+    "title": "Provjera mreže",
+    "start": 41.0,
+    "end": 43.0,
+    "minutes": 2
+  },
+  {
+    "slide": 18,
+    "title": "Prikaz radova iz događaja",
+    "start": 43.0,
+    "end": 46.0,
+    "minutes": 3
+  },
+  {
+    "slide": 19,
+    "title": "Nepouzdani podaci u sučelju",
+    "start": 46.0,
+    "end": 48.0,
+    "minutes": 2
+  },
+  {
+    "slide": 20,
+    "title": "Slanje transakcije",
+    "start": 48.0,
+    "end": 51.0,
+    "minutes": 3
+  },
+  {
+    "slide": 21,
+    "title": "Od klika do bloka",
+    "start": 51.0,
+    "end": 55.0,
+    "minutes": 4
+  },
+  {
+    "slide": 22,
+    "title": "Vježba: čitanje ili transakcija?",
+    "start": 55.0,
+    "end": 59.0,
+    "minutes": 4
+  },
+  {
+    "slide": 23,
+    "title": "Životni ciklus transakcije",
+    "start": 59.0,
+    "end": 62.0,
+    "minutes": 3
+  },
+  {
+    "slide": 24,
+    "title": "Simulacija: stanja transakcije",
+    "start": 62.0,
+    "end": 67.0,
+    "minutes": 5
+  },
+  {
+    "slide": 25,
+    "title": "Greška prije potpisa",
+    "start": 67.0,
+    "end": 70.0,
+    "minutes": 3
+  },
+  {
+    "slide": 26,
+    "title": "Događaji i zapisi",
+    "start": 70.0,
+    "end": 73.0,
+    "minutes": 3
+  },
+  {
+    "slide": 27,
+    "title": "Simulacija: događaji i reorganizacija",
+    "start": 73.0,
+    "end": 77.0,
+    "minutes": 4
+  },
+  {
+    "slide": 28,
+    "title": "Povjerenje u RPC čvor",
+    "start": 77.0,
+    "end": 80.0,
+    "minutes": 3
+  },
+  {
+    "slide": 29,
+    "title": "Potpis poruke: prijava bez lozinke",
+    "start": 80.0,
+    "end": 82.0,
+    "minutes": 2
+  },
+  {
+    "slide": 30,
+    "title": "Lokalni razvoj",
+    "start": 82.0,
+    "end": 85.0,
+    "minutes": 3
+  },
+  {
+    "slide": 31,
+    "title": "Testna mreža i ključevi",
+    "start": 85.0,
+    "end": 87.0,
+    "minutes": 2
+  },
+  {
+    "slide": 32,
+    "title": "Vježba: pronađi pogreške",
+    "start": 87.0,
+    "end": 93.0,
+    "minutes": 6
+  },
+  {
+    "slide": 33,
+    "title": "Ponavljanje: što ne valja u ovim tvrdnjama?",
+    "start": 93.0,
+    "end": 94.0,
+    "minutes": 1
+  },
+  {
+    "slide": 34,
+    "title": "Tri tvrdnje, tri protuprimjera",
+    "start": 94.0,
+    "end": 96.0,
+    "minutes": 2
+  },
+  {
+    "slide": 35,
+    "title": "Sažetak",
+    "start": 96.0,
+    "end": 100.0,
+    "minutes": 4
+  },
+  {
+    "slide": 36,
+    "title": "Izazov dizajna: prijenos rada u sučelju",
+    "start": 100.0,
+    "end": 105.0,
+    "minutes": 5
+  },
+  {
+    "slide": 37,
+    "title": "Otvoreno pitanje za predavanje 10",
+    "start": 105.0,
+    "end": 108.0,
+    "minutes": 3
+  },
+  {
+    "slide": 38,
+    "title": "Dodatna literatura",
+    "start": 108.0,
+    "end": 110.0,
+    "minutes": 2
+  }
+]

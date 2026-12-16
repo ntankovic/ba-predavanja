@@ -2,12 +2,21 @@
 title: "Dizajn i sigurnost pametnih ugovora"
 subtitle: "Blockchain aplikacije · 08"
 lang: hr
+author: "izv. prof. dr. sc. Nikola Tanković"
+institute: "Fakultet informatike, Sveučilište Jurja Dobrile u Puli"
+title-slide-attributes:
+  data-notes: |
+    Vrijeme: 0–0.5 min (0.5 min). Predstavite pitanje: što se događa kada nepouzdan poziv utječe na zajedničko stanje?
+syntax-definitions:
+  - assets/solidity.xml
 format:
   revealjs:
     css: assets/lecture.css
     width: 1120
     height: 700
     center: false
+    transition: none
+    lightbox: true
 ---
 
 ## Evidencija prisutnosti {#attendance .attendance-slide}
@@ -19,78 +28,598 @@ format:
 :::
 
 ::: {.notes}
+Vrijeme: 0.5–1 min (0.5 min).
 Ostavite pola minute za evidenciju putem QR koda ili poveznice. Isti QR kod kao u predavanju 00 (https://bit.ly/bc-tu-sam).
 :::
 
-## Ishodi učenja
+## Gdje smo stali {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
-
-- Prepoznati granice povjerenja
-- Napisati test neuspjelog pristupa i promjene stanja
-- Obrazložiti sigurnosnu doradu ugovora
+![](assets/recap-07.hr.svg){width=1000 fig-alt="Predavanje 07: struct, mapping, modifikator, događaj; Remix: postavljanje i pozivi; kompajler ne zna poslovna pravila. Otvoreno za danas: prijenos na adresu 0, tko smije što (suautorstvo), C kopira sažetak s većom naknadom"}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 1–3 min (2 min).
+
+Pitajte što bi se dogodilo s radom nakon prenesi(1, adresa 0). Rad nema vlasnika i nitko ga ne može prenijeti; kod se ne mijenja, pa je to stanje trajno.
 :::
 
-## Problem i predznanje
+## Pitanje predavanja
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Što se događa kada nepouzdan poziv utječe na zajedničko stanje?**
 
-Što se događa kada nepouzdan poziv utječe na zajedničko stanje?
+1. ugovor ne bira **tko** ga poziva, **kojim redom** ni s kojim **argumentima**;
+2. kada šalje ETH ili poziva drugi ugovor, **predaje mu kontrolu**;
+3. zato pravila provodi sam, stanje ažurira prije vanjskog poziva i provjerava ih **testovima prije postavljanja**.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 3–4 min (1 min).
+
+Napišite pitanje na ploču; na kraju studenti odgovaraju na primjeru fonda i registra.
 :::
 
-## Pojmovi i pretpostavke
+## Ishodi i predznanje {.outcomes-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+Nakon predavanja moći ćete:
 
-Checks-effects-interactions; reentrancy; access control; integer/economic errors; oracle problem; front-running/MEV; upgradeability; testing; why immutable code changes software engineering
+1. **objasniti** model napadača i granice povjerenja ugovora [Razumijevanje]{.bloom .b2}
+2. **napisati** test promjene stanja i test zabranjene radnje [Primjena]{.bloom .b3}
+3. **analizirati** ponovni ulazak i ispraviti ga redoslijedom naredbi [Analiza]{.bloom .b4}
+4. **usporediti** obrane od preduhitrivanja, problema *oracle* i zaokruživanja [Analiza]{.bloom .b4}
+5. **obrazložiti** sigurnosnu doradu ugovora i granice testova [Vrednovanje]{.bloom .b5}
+
+::: {.prereq}
+[Predznanje]{.prereq-label} Predavanje 05: transakcija, poništavanje, izvješće. Predavanje 06: predlagatelj bira redoslijed. Predavanje 07: Solidity i registar radova. Čitanje JavaScripta s `async`/`await`.
+:::
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 4–6 min (2 min).
+
+Najavite 110 minuta, tri simulacije i dvije vježbe. Kod je Hardhat projekt u mapi code/ (15 testova, svi prolaze); pokreće se s npm install i npx hardhat test uz Node.js 22.13 ili noviji.
 :::
 
-## Primjer i tijek stanja
+## Zašto je ugovor drukčiji softver {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+![](assets/immutable.hr.svg){width=1000 fig-alt="Nepromjenjiv: kod na adresi se ne mijenja; ispravak je novi ugovor. Javan: izvorni i bajtni kod svatko čita i isprobava. Drži vrijednost: pogreška se pretvara u gubitak, ne u prijavu greške. Napadač poziva svaku funkciju, bilo kojim redom i argumentima"}
 
-Testirati dozvole registra; odvojeno pokazati namjerno ranjiv primjer ponovnog ulaska.
+[Provjera se seli **prije** postavljanja: testovi, pregled koda, alati za analizu.]{.fragment}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 6–9 min (3 min).
+
+Primjer: 2016. iz ugovora The DAO odneseno je oko 3,6 milijuna ETH (ethereum.org, Smart contract security), ponovnim ulaskom koji danas obrađujemo. Pitajte zašto zakrpa nije bila moguća: kod na adresi se ne mijenja.
 :::
 
-## Ispad i poboljšani dizajn
+## Model napadača {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+![](assets/attacker-model.hr.svg){width=1000 fig-alt="A (pošten korisnik), C (bilo koji račun) i Napadac (ugovor kao pozivatelj) pozivaju javne funkcije registra. Predlagatelj vidi transakcije na čekanju i bira redoslijed u bloku (06)"}
 
-
+Ugovor ne vidi namjeru, nego samo `msg.sender`, argumente i vlastito stanje.
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 9–12 min (3 min).
+
+Povežite s modelom kvara iz predavanja 02. Pitajte koje od tri uloge postoje u registru iz 07: svaki račun zove registriraj i prenesi; predlagatelj može promijeniti redoslijed dviju registracija. Ugovora-napadača još nema jer registar ne šalje ETH; pokazat ćemo ga na fondu.
 :::
 
-## Rasprava i provjera razumijevanja
+## Hardhat projekt {.illustrated-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+![](assets/project-tree.hr.svg){width=920 fig-alt="contracts/: Registar.sol, RegistarSObvezom.sol, fond/. test/: Registar.ts, Fond.ts, Preduhitrivanje.ts. ignition/modules/: Registar.ts, opis postavljanja. hardhat.config.ts: inačica prevoditelja 0.8.39, dodaci. package.json: hardhat 3.25, ethers 6, mocha, chai. Testovi se izvršavaju na lokalnom lancu u procesu; nijedan račun ne drži stvarna sredstva"}
 
-
+`npm install`{.cmd} `npx hardhat test`{.cmd} `npx hardhat test --coverage`{.cmd}
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 12–15 min (3 min).
+
+Novi projekt: npx hardhat --init (Hardhat 3 traži Node.js 22.13+). Pokažite hardhat.config.ts: dodatak hardhat-toolbox-mocha-ethers i inačica prevoditelja. Pitajte zašto je inačica zapisana: isti izvorni kod s drugim prevoditeljem može dati drugi bajtni kod (07).
 :::
 
-## Sažetak i literatura
+## Prvi test {.code-slide}
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+```typescript
+const { ethers } = await network.create();   // lokalni lanac
+const H = (ime: string) => ethers.keccak256(ethers.toUtf8Bytes(ime));
 
+async function postavi() {                   // svježi registar
+  const [A, B, C] = await ethers.getSigners();
+  const registar = await ethers.deployContract("Registar");
+  return { registar, A, B, C };
+}
 
+it("zapisuje rad i objavljuje događaj Registriran", async function () {
+  const { registar, A } = await postavi();
+  await expect(registar.registriraj(H("plakat.png"), "Plakat izložbe"))
+    .to.emit(registar, "Registriran")
+    .withArgs(1n, A.address, H("plakat.png"));
+  expect(await registar.vlasnikRada(1)).to.equal(A.address);
+});
+```
 
 ::: {.notes}
-Planning only: use README.md allocation; replace with teaching notes after authoring.
+Vrijeme: 15–18 min (3 min).
+
+1n je bigint: ethers vraća uint256 kao bigint. Pitajte čemu služe dvije provjere: događaj kaže da je ugovor javio promjenu, čitanje da je promjena zapisana. Simulacija kopije i reference (07): transakcija uspjela, pohrana nepromijenjena; to hvata tek druga provjera.
 :::
 
+## Test zabranjene radnje {.code-slide}
+
+```typescript
+it("dopušta prijenos samo vlasniku", async function () {
+  const { registar, B, C } = await postavi();
+  await registar.registriraj(H("plakat.png"), "Plakat izložbe");
+  await expect(registar.connect(B).prenesi(1, C.address))
+    .to.be.revertedWithCustomError(registar, "NisiVlasnik")
+    .withArgs(1n, B.address);
+});
+```
+
+- `connect(B)`: transakciju potpisuje B, pa je `msg.sender` adresa B
+- provjerava se **ime greške i podaci**, ne samo „poništeno”
+- ako netko ukloni modifikator `samoVlasnik`, test pada
+
+::: {.notes}
+Vrijeme: 18–21 min (3 min).
+
+Pitajte zašto nije dovoljno provjeriti da je transakcija poništena: mogla bi se poništiti iz pogrešnog razloga (npr. nepostojeći rad), test bi prolazio, a pravilo ne bi bilo provjereno.
+:::
+
+## Crveno, pa zeleno: adresa 0 {.code-slide}
+
+```typescript
+await expect(registar.prenesi(1, ethers.ZeroAddress))
+  .to.be.revertedWithCustomError(registar, "NevaljanaAdresa");
+```
+
+```{.terminal code-line-numbers="false"}
+$ npx hardhat test test/Registar.ts
+  1) odbija prijenos na adresu 0:
+     AssertionError: Expected transaction to be reverted with
+     custom error 'NevaljanaAdresa', but it didn't revert
+```
+
+```solidity
+require(noviVlasnik != address(0), NevaljanaAdresa());  // u prenesi
+```
+
+::: {.notes}
+Vrijeme: 21–25 min (4 min).
+
+Ispis je stvaran: kod iz code/ s privremeno uklonjenom provjerom. Pokažite uživo pad, zatim dodajte redak i ponovno pokrenite: test prolazi. Pitajte zašto test pišemo prije ispravka: test koji nikad nismo vidjeli kako pada možda ništa ne provjerava.
+:::
+
+## Pokrivenost testovima {.code-slide}
+
+```{.terminal code-line-numbers="false"}
+$ npx hardhat test --coverage
+  File Path                 Line %   Statement %   Uncovered Lines
+  contracts/Registar.sol     92.31        88.89    71-72
+```
+
+- retci 71–72: upis novog vlasnika i događaj `Prenesen`
+- testirali smo samo **odbijanja**, nikad uspješan prijenos
+- nakon testa „vlasnik prenosi rad”: 100 %
+
+[Pokrivenost pokazuje **što nije** testirano, ne da je testirano **ispravno**.]{.fragment}
+
+::: {.notes}
+Vrijeme: 25–28 min (3 min).
+
+Izvještaj nije namješten: rupu je pokazalo prvo stvarno pokretanje na kodu predavanja. Pitajte kako bi test postigao 100 % i ništa ne provjerio: pozvati sve funkcije bez ijednog expect.
+:::
+
+## Tko smije što {.illustrated-slide}
+
+![](assets/access-matrix.hr.svg){width=1000 fig-alt="registriraj: bilo tko da, vlasnik rada da, administrator da. prenesi: bilo tko ne, vlasnik rada da, administrator ne. oznaciSporan: bilo tko ne, vlasnik rada ne, administrator da. vlasnikRada (čitanje): svi da. Provjeru provodi ugovor (modifikator), a ne sučelje aplikacije"}
+
+::: {.notes}
+Vrijeme: 28–31 min (3 min).
+
+Novo: administrator (račun koji je postavio ugovor) označava sporne radove. Tablica je specifikacija; svaki redak je test. Sučelje može sakriti gumb, ali transakciju svatko može poslati izravno prema ABI-ju. Pitajte smije li administrator prenijeti tuđi rad: ne; svaka ovlast je točka povjerenja.
+:::
+
+## Uloga administratora {.code-slide}
+
+```solidity
+address public immutable administrator;
+
+constructor() {
+    administrator = msg.sender;          // račun koji postavlja ugovor
+}
+
+modifier samoAdministrator() {
+    require(msg.sender == administrator, SamoAdministrator(msg.sender));
+    _;
+}
+
+function oznaciSporan(uint256 id, bool sporan) external samoAdministrator {
+    require(id != 0 && id <= brojRadova, NepostojeciRad(id));
+    radovi[id].sporan = sporan;
+    emit OznakaSpora(id, sporan);
+}
+```
+
+[Nikad `tx.origin` za provjeru ovlasti: zlonamjerni ugovor koji administrator pozove zadržava njegov `tx.origin`.]{.fragment}
+
+::: {.notes}
+Vrijeme: 31–34 min (3 min).
+
+immutable: zapisuje se jednom u konstruktoru. Solidity docs: „Never use tx.origin for authorization”. Biblioteke: OpenZeppelin Ownable (onlyOwner) i AccessControl (uloge, onlyRole). Pitajte što ako administrator izgubi ključ: oznaciSporan je zauvijek neupotrebljiva. A ako ga ukradu? U praksi račun s više potpisnika.
+:::
+
+## Vježba: napiši test {.exercise-compact}
+
+Napišite test za redak `oznaciSporan` u tablici dozvola:
+
+1. **B** registrira `katalog.pdf` i pokuša ga označiti kao sporan;
+2. očekujte grešku `SamoAdministrator(B)`;
+3. **A** označi isti rad i očekujte događaj `OznakaSpora(1, true)`;
+4. pročitajte `radovi(1).sporan`.
+
+[Pomoć: `postavi`, `connect`, `revertedWithCustomError`, `emit`, `withArgs`.]{.fragment}
+
+::: {.notes}
+Vrijeme: 34–38 min (4 min).
+
+Četiri minute u parovima. Rješenje je test „samo administrator označava spor” u code/test/Registar.ts. Pitajte zašto je A administrator: deployContract bez računa šalje transakciju stvaranja s prvog testnog računa. Suautorstvo iz 07 ne svodi se na jedan modifikator: traži stanje suglasnosti i rok.
+:::
+
+## Vanjski poziv predaje kontrolu {.illustrated-slide}
+
+![](assets/control-handover.hr.svg){width=1000 fig-alt="Fond, povuci(): šalje ETH pozivom call{value: iznos} primatelju, ugovoru s receive(). Primatelj šalje ponovni poziv prije kraja povuci(). Svaki vanjski poziv i svaka uplata ETH ugovoru predaju mu kontrolu izvršavanja"}
+
+> „Any interaction from a contract (A) with another contract (B) and any transfer of Ether hands over control to that contract (B).” — Solidity, Security Considerations
+
+::: {.notes}
+Vrijeme: 38–41 min (3 min).
+
+Registar ne šalje ETH; fond koji isplaćuje autore šalje. Povežite s 05: poziv drugog ugovora je ugniježđeno izvršavanje u istoj transakciji. Pitajte kakvo je stanje pozivatelja dok se izvršava primatelj: točno ono u trenutku poziva, s napravljenim i nenapravljenim promjenama.
+:::
+
+## Ranjivi fond {.code-slide}
+
+```solidity
+// NAMJERNO RANJIV PRIMJER za nastavu (ponovni ulazak).
+contract FondRanjiv {
+    mapping(address => uint256) public saldo;
+
+    function polozi() external payable {
+        saldo[msg.sender] += msg.value;
+    }
+
+    function povuci() external {
+        uint256 iznos = saldo[msg.sender];
+        require(iznos > 0, "nema sredstava");
+        (bool uspjelo, ) = msg.sender.call{value: iznos}("");
+        require(uspjelo, "slanje nije uspjelo");
+        saldo[msg.sender] = 0;
+    }
+}
+```
+
+::: {.notes}
+Vrijeme: 41–44 min (3 min).
+
+payable: poziv smije nositi ETH, msg.value je iznos. call{value: iznos}("") šalje ETH i vraća je li primatelj uspio. Neka studenti nađu problem prije sljedećeg slajda: što ako je msg.sender ugovor čiji receive ponovno zove povuci? Ugovor je odvojen od registra i ne postavlja se izvan lokalnog lanca.
+:::
+
+## Ponovni ulazak korak po korak {.illustrated-slide}
+
+::: {.definition number="8.1"}
+**Ponovni ulazak**: ponovni poziv funkcije prije nego što je njezino prethodno izvršavanje završilo; opasan kada vanjski poziv dođe prije ažuriranja stanja.
+:::
+
+![](assets/reentrancy-seq.hr.svg){width=880 fig-alt="Napadac poziva povuci(). FondRanjiv: require(saldo > 0) uz saldo 1 ETH, šalje 1 ETH. receive() ponovno poziva povuci(). Saldo je još 1 ETH, provjera prolazi, šalje još 1 ETH. saldo = 0 izvršava se tek kad se svi ugniježđeni pozivi vrate"}
+
+::: {.notes}
+Vrijeme: 44–47 min (3 min).
+
+Napadač u receive(): ulazaka++; ako fond ima još barem msg.value, zove fond.povuci(). Pitajte zašto se transakcija na kraju ne poništava: svaki ugniježđeni poziv uspješno završava, a saldo = 0 izvršava se redom pri povratku.
+:::
+
+## Simulacija: ponovni ulazak {.lab-slide}
+
+<div class="cl" data-w="reentry"></div>
+<script src="assets/sec-lab.js"></script>
+
+::: {.notes}
+Vrijeme: 47–53 min (6 min).
+
+A i B položili su po 5 ETH, napadač 1 ETH. Prvo FondRanjiv korak po korak do drugog ulaska, zatim Do kraja: 11 ulazaka, 11 ETH kod napadača. Zatim FondIspravljen: drugi ulazak pada na require(iznos > 0); neuspjeh se vraća kao uspjelo = false pa se poništava cijela transakcija. Ishodi su isti kao u testu code/test/Fond.ts.
+:::
+
+## Provjere, učinci, interakcije {.code-slide}
+
+![](assets/cei.hr.svg){width=900 fig-alt="1 provjere: require, tko, koliko, smije li. 2 učinci: promijeni vlastito stanje. 3 interakcije: tek onda vanjski poziv ili uplata. Ponovni ulazak tada nalazi već ažurirano stanje: saldo = 0, require ne prolazi"}
+
+```solidity
+function povuci() external {
+    uint256 iznos = saldo[msg.sender];
+    require(iznos > 0, "nema sredstava");           // 1 provjere
+    saldo[msg.sender] = 0;                          // 2 učinci
+    (bool uspjelo, ) = msg.sender.call{value: iznos}("");  // 3
+    require(uspjelo, "slanje nije uspjelo");
+}
+```
+
+::: {.notes}
+Vrijeme: 53–56 min (3 min).
+
+Solidity docs: interakcija s drugim ugovorima „should be the very last step in any function”. Ako slanje ne uspije, require(uspjelo) poništava i saldo = 0, pa pošten korisnik ništa ne gubi. Pitajte zašto zamjena dvaju redaka nije stilska: kada drugi kod dobije kontrolu, stanje je već dosljedno.
+:::
+
+## Test napada i ispravka {.code-slide}
+
+```typescript
+it("ranjivi fond: napadač s 1 ETH odnosi svih 11 ETH", async function () {
+  const { fond, napadac, C } = await postavi("FondRanjiv");
+  await napadac.connect(C).napadni({ value: eth("1") });
+  expect(await ethers.provider.getBalance(fond)).to.equal(0n);
+  expect(await napadac.ulazaka()).to.equal(11n);
+});
+
+it("ispravljeni fond: isti napad poništava se u cijelosti",
+   async function () {
+  const { fond, napadac, C } = await postavi("FondIspravljen");
+  await expect(napadac.connect(C).napadni({ value: eth("1") }))
+    .to.be.revertedWith("slanje nije uspjelo");
+});
+```
+
+[Treći test: pošten korisnik i dalje povlači svoj saldo.]{.fragment}
+
+::: {.notes}
+Vrijeme: 56–59 min (3 min).
+
+Pitajte zašto zadržati test ranjivog ugovora: dokazuje da napad stvarno radi. Bez njega ne znamo prolazi li test ispravka zato što je ispravak dobar ili zato što napad nikad nije uspijevao. Ispravak koji blokira i poštene korisnike nije ispravak.
+:::
+
+## Zaštita modifikatorom
+
+**OpenZeppelin `ReentrancyGuard`**: modifikator `nonReentrant` odbija ponovni ulazak dok funkcija traje.
+
+- funkcije s `nonReentrant` ne mogu pozivati jedna drugu
+- inačica 5.6.1 preporučuje `ReentrancyGuardTransient` (privremena pohrana, EIP-1153); `ReentrancyGuard` je označen kao zastario
+
+[Štiti **samo** funkcije na kojima stoji; redoslijed provjere-učinci-interakcije štiti stanje za svaki kod koji dobije kontrolu.]{.fragment}
+
+::: {.notes}
+Vrijeme: 59–61 min (2 min).
+
+Izvor: izvorni kod OpenZeppelin Contracts 5.6.1, utils/ReentrancyGuard.sol. Pitajte zašto se ne oslanjati samo na nonReentrant: napadač može ući u drugu funkciju bez modifikatora koja čita isti, još neažurirani saldo.
+:::
+
+## Prekoračenje i `unchecked` {.code-slide}
+
+```solidity
+uint8 x = 255;
+x += 1;                 // od 0.8.0: Panic(0x11), poništavanje
+unchecked { x += 1; }   // x postaje 0, bez provjere
+```
+
+- dijeljenje nulom: `Panic(0x12)`
+- `unchecked` samo uz prethodnu provjeru koja isključuje prekoračenje
+- svaki `unchecked` blok vrijedi pogledati pri pregledu koda
+
+::: {.notes}
+Vrijeme: 61–63 min (2 min).
+
+Solidity docs, Checked or Unchecked Arithmetic. Pitajte zašto saldo -= iznos u Budžetu (07) ne može biti negativan: require je prije, a i bez njega bi provjerena aritmetika poništila izvršavanje.
+:::
+
+## Cjelobrojno dijeljenje {.illustrated-slide}
+
+![](assets/rounding.hr.svg){width=1000 fig-alt="Dijeli pa množi: 5000 / 10000 * 3000 = 0 * 3000 = 0 wei. Množi pa dijeli: 5000 * 3000 / 10000 = 15 000 000 / 10000 = 1500 wei. Cjelobrojno dijeljenje odbacuje ostatak; udio 30 % zapisan je kao 3000 baznih bodova"}
+
+[Prvo množi, zatim dijeli; ostatak podjele dodijeli izričito.]{.fragment}
+
+::: {.notes}
+Vrijeme: 63–65 min (2 min).
+
+Solidity nema decimalne brojeve; udjeli u baznim bodovima (10 000 = 100 %). Pitajte gdje bi se ovo pojavilo u registru s tantijemama suvlasnika: pri podjeli svake uplate. Ugovor radi točno kako je napisan, a rezultat je pogrešan: ekonomska pogreška.
+:::
+
+## Simulacija: dijeljenje {.lab-slide}
+
+<div class="cl" data-w="split"></div>
+
+::: {.notes}
+Vrijeme: 65–68 min (3 min).
+
+Prvo 5000 wei i 3000 baznih bodova (0 prema 1500), zatim 100 wei na 3 primatelja (ostatak 1 wei). Pitajte kada je razlika zanemariva: kada su iznosi veliki u odnosu na djelitelj; s 18 decimala nekoliko wei je zanemarivo, ali se ponavlja u svakoj transakciji.
+:::
+
+## Problem *oracle* {.illustrated-slide}
+
+::: {.definition number="8.2"}
+***Oracle*** upisuje podatke iz vanjskog svijeta na lanac; ugovor mora vjerovati onome tko ih upisuje.
+:::
+
+![](assets/oracle.hr.svg){width=960 fig-alt="Svijet (cijena, vrijeme, autor), oracle (tko upisuje činjenicu), ugovor (vjeruje upisanom). Ugovor ne vidi svijet: povjerenje se seli na onoga tko upisuje podatke. Jedan oracle je jedna točka kvara; više neovisnih izvora smanjuje, ali ne uklanja povjerenje"}
+
+::: {.notes}
+Vrijeme: 68–72 min (4 min).
+
+ethereum.org, Oracles: „Ethereum-based smart contracts cannot, by default, access information stored outside the blockchain network.” Povežite s 07 (Što registar dokazuje): prvi zapis sažetka, ne autorstvo. Pitajte tko je u registru *oracle* za autorstvo: administrator koji označava sporne radove; on je točka povjerenja.
+:::
+
+## Preduhitrivanje {.illustrated-slide}
+
+![](assets/frontrun.hr.svg){width=1000 fig-alt="Na čekanju: tx1, A, registriraj(H), 1 gwei; tx2, C, registriraj(H), 3 gwei. Blok: 1. tx2, C, status 1, vlasnik C; 2. tx1, A, VecRegistriran, status 0. C je H vidio u transakciji A; veća naknada za prioritet daje raniji položaj u bloku"}
+
+[Ništa od ETH-a nije ukradeno; ukraden je **redoslijed**, a registar redoslijed pretvara u vlasništvo.]{.fragment}
+
+::: {.notes}
+Vrijeme: 72–75 min (3 min).
+
+Otvoreno pitanje iz 07. Test code/test/Preduhitrivanje.ts: bez automatskog rudarenja šalju se obje transakcije, zatim jedan blok; C dobiva raniji položaj i status 1, A status 0 s VecRegistriran.
+:::
+
+## Simulacija: preduhitrivanje {.lab-slide}
+
+<div class="cl" data-w="front"></div>
+
+::: {.notes}
+Vrijeme: 75–80 min (5 min).
+
+Bez zaštite, naknade 1 i 3 gwei: vlasnik C. Neka A ponudi 5 gwei: je li to obrana? Nije, C nudi 6. Uključite zaštitu: A je vlasnik i kad C nudi više, ako A-ovo otkrivanje uđe u blok prije nego što C stigne otkriti vlastitu obvezu. Model pretpostavlja da predlagatelj slaže samo po naknadi; stvarni graditelji blokova mogu i drukčije (MEV).
+:::
+
+## Commit-reveal {.code-slide}
+
+![](assets/commit-reveal.hr.svg){width=860 fig-alt="1 obvezi(O), O = keccak256(A, H, tajna); barem 1 blok; 2 otkrij(H, tajna), ugovor ponovno računa O s msg.sender. Što C može: ponovno poslati O: odbijeno, ObvezaPostoji; kopirati tajnu, ali nema vlastite obveze; obvezati se sada, ali kasni. H se otkriva tek kad je obveza već u ranijem bloku"}
+
+```solidity
+bytes32 obveza = keccak256(abi.encode(msg.sender, sazetak, tajna));
+// obvezi: tuđa obveza ne smije se prepisati
+require(blokObveze[obveza] == 0, ObvezaPostoji());
+// otkrij:
+require(blokObveze[obveza] != 0, NemaObveze());
+require(block.number > blokObveze[obveza], PreranoOtkrivanje());
+```
+
+::: {.notes}
+Vrijeme: 80–83 min (3 min).
+
+Cijeli ugovor: code/contracts/RegistarSObvezom.sol; testovi potvrđuju NemaObveze za C s kopiranom tajnom odbijanje otkrivanja u istom bloku i odbijanje ponovno poslane obveze. Pitajte zašto obvezi ne smije prepisati postojeću obvezu: C bi je ponovno poslao u istom bloku u kojem A otkriva, A bi dobio PreranoOtkrivanje, a C bi u sljedećem bloku otkrio prvi. Cijena: dvije transakcije i čekanje bloka. Pitajte zašto adresa u obvezi (inače C kopira otkrivanje) i zašto tajna (inače C provjerava poznate sažetke).
+:::
+
+## MEV
+
+**Maximal extractable value**: najveća vrijednost koju je moguće izvući iz proizvodnje bloka dodavanjem, izostavljanjem i preslagivanjem transakcija.
+
+- izvlače je većinom neovisni *searchers*; blokove slažu graditelji (*block builders*)
+- poznati obrasci: preduhitrivanje, „sendvič” oko tuđe zamjene tokena
+
+[Svaka funkcija čiji ishod ovisi o tome **tko je prvi** otvorena je MEV-u.]{.fragment}
+
+::: {.notes}
+Vrijeme: 83–85 min (2 min).
+
+ethereum.org, MEV. Povežite s 06: predlagatelj je izabran prema ulogu, ali redoslijed u bloku bira on ili graditelj od kojega je kupio blok. Pitajte koje funkcije registra ovise o redoslijedu: registriraj da, prenesi ne (samo vlasnik smije).
+:::
+
+## Nadogradnja preko posrednika {.illustrated-slide}
+
+![](assets/proxy.hr.svg){width=1000 fig-alt="Korisnik uvijek poziva istu adresu posrednika (proxy), koji drži pohranu, adresu logike i administratora. delegatecall prosljeđuje poziv logici, inačica 1 ili nova inačica 2. Nadogradnja mijenja kod, ali uvodi nekoga kome se mora vjerovati: administratora"}
+
+::: {.notes}
+Vrijeme: 85–88 min (3 min).
+
+ethereum.org, Upgrading smart contracts: migracija, odvajanje podataka, posrednik, strategija, diamond. delegatecall izvršava kod logike nad pohranom posrednika. „Users must trust developers not to modify smart contracts arbitrarily.” Pitajte bi li A, B i C prihvatili nadogradivi registar kojim upravlja muzej A. Upravljanje: predavanje 12.
+:::
+
+## Što testovi ne dokazuju {.illustrated-slide}
+
+![](assets/assurance.hr.svg){width=1000 fig-alt="Testovi pokazuju da ugovor radi u zadanim slučajevima. Pokrivenost otkriva retke koje nijedan test nije izvršio. Statička analiza (Slither, Mythril, Aderyn) traži poznate obrasce pogrešaka. Revizija i nagrade: neovisni pregled i nagrade za prijavu ranjivosti"}
+
+::: {.notes}
+Vrijeme: 88–91 min (3 min).
+
+ethereum.org, Smart contract security: revizija „not a silver bullet”; formalna verifikacija dokazuje samo zapisanu specifikaciju. Kontrolni popis prije postavljanja: svi testovi prolaze, 100 % redaka, pozitivni i negativni test za svaku funkciju koja mijenja stanje, nema vanjskog poziva prije promjene stanja, inačica prevoditelja zapisana, postavljanje skriptom. Pitajte koji je sloj našao našu rupu: pokrivenost.
+:::
+
+## Postavljanje skriptom {.code-slide}
+
+```typescript
+export default buildModule("RegistarModule", (m) => {
+  const registar = m.contract("Registar");
+  return { registar };
+});
+```
+
+```{.terminal code-line-numbers="false"}
+$ npx hardhat ignition deploy ignition/modules/Registar.ts
+[ RegistarModule ] successfully deployed 🚀
+RegistarModule#Registar - 0x5FbDB2315678afecb367f032d93F642f64180aa3
+```
+
+Isti modul: lokalni lanac danas, testna mreža u predavanju 09.
+
+::: {.notes}
+Vrijeme: 91–93 min (2 min).
+
+Hardhat Ignition opisuje postavljanje deklarativno i ponovljivo; modul je u repozitoriju. Ispis je stvaran. Pitajte zašto je adresa ista pri svakom pokretanju: ovisi o adresi pošiljatelja i njegovu nonceu, a na svježem lancu oni su uvijek isti.
+:::
+
+## Vježba: pregled koda {.code-slide .code-tall}
+
+```solidity
+contract NagradniFond {
+    address public vlasnik = msg.sender;
+    mapping(address => uint256) public bodovi;
+    uint256 public ukupnoBodova;
+    function dodijeli(address autor, uint256 b) external {
+        require(tx.origin == vlasnik);
+        bodovi[autor] += b;
+        ukupnoBodova += b;
+    }
+    function isplati() external {
+        uint256 iznos =
+            address(this).balance / ukupnoBodova * bodovi[msg.sender];
+        (bool ok, ) = msg.sender.call{value: iznos}("");
+        require(ok);
+        ukupnoBodova -= bodovi[msg.sender];
+        bodovi[msg.sender] = 0;
+    }
+}
+```
+
+::: {.notes}
+Vrijeme: 93–99 min (6 min).
+
+Četiri minute u skupinama od troje, dvije za usporedbu. Rješenje: (1) tx.origin; (2) vanjski poziv prije učinaka, ponovni ulazak; (3) dijeljenje prije množenja: 10 wei, 3 od 4 boda daje 6 umjesto 7; (4) bez bodova Panic(0x12); (5) nema događaja ni prilagođenih grešaka. Točke 3 i 4 provjerene su testovima (code/test/Vjezba.ts). Ugovor (s receive) se prevodi s 0.8.39 i 0.9.0 bez ijednog upozorenja.
+:::
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+> „Prošli su svi testovi, **dakle ugovor je ispravan**. Ugovor je **nepromjenjiv**, pa se ništa ne može promijeniti. Ugovor **sam provjerava cijenu** eura.”
+
+Za svaku podebljanu tvrdnju pronađite protuprimjer.
+
+::: {.notes}
+Vrijeme: 99–100 min (1 min).
+
+Minuta u parovima.
+:::
+
+## Tri tvrdnje, tri protuprimjera {.illustrated-slide}
+
+![](assets/counter.hr.svg){width=1000 fig-alt="„Prošli su svi testovi”: testovi ne dokazuju odsutnost pogrešaka. „Ugovor je nepromjenjiv”: posrednik može promijeniti logiku. „Lanac zna cijenu”: zna samo ono što je netko upisao"}
+
+::: {.notes}
+Vrijeme: 100–102 min (2 min).
+
+Slajdovi: Pokrivenost testovima, Nadogradnja preko posrednika, Problem *oracle*.
+:::
+
+## Sažetak {.illustrated-slide}
+
+![](assets/recap.hr.svg){width=1000 fig-alt="Napadač: poziva sve, bilo kojim redom; predlagatelj bira redoslijed. Obrasci: provjere, učinci, interakcije; kontrola pristupa u ugovoru. Granice: oracle, preduhitrivanje, zaokruživanje, nadogradnja. Provjera: testovi, pokrivenost, analiza, revizija prije postavljanja"}
+
+::: {.notes}
+Vrijeme: 102–105 min (3 min).
+
+Neka studenti odgovore na pitanje predavanja na primjeru fonda: nepouzdan poziv bio je receive() napadača; mijenjao je salda drugih korisnika; zaustavio ga je redoslijed provjere-učinci-interakcije.
+:::
+
+## Otvoreno pitanje za predavanje 09 {.illustrated-slide}
+
+![](assets/next-question.hr.svg){width=1000 fig-alt="Kako korisnik iz preglednika potpisuje transakciju prema registru? Novčanik, RPC čvor, ABI i događaji u stvarnom sučelju. Predavanje 09: Razvoj Web3 aplikacija"}
+
+::: {.notes}
+Vrijeme: 105–108 min (3 min).
+
+Najavite sučelje za registar i testnu mrežu. Pravilo: nikada stvarna sredstva, nikada dijeljenje fraze za oporavak.
+:::
+
+## Dodatna literatura {.references-slide}
+
+- [Solidity, Security Considerations](https://docs.soliditylang.org/en/latest/security-considerations.html): ponovni ulazak, provjere-učinci-interakcije, `tx.origin`.
+- [ethereum.org](https://ethereum.org/developers/docs/smart-contracts/security/): Smart contract security, Oracles, MEV, Upgrading smart contracts.
+- [Hardhat documentation](https://hardhat.org/docs): testiranje, pokrivenost, Ignition.
+- [OpenZeppelin Contracts 5.x](https://docs.openzeppelin.com/contracts/5.x/): Access Control, ReentrancyGuard.
+- Kod predavanja: Hardhat projekt u mapi `code/`.
+
+::: {.notes}
+Vrijeme: 108–110 min (2 min).
+
+Za 09: pokrenuti npx hardhat test kod kuće i dodati test da vlasnikRada(0) vraća NepostojeciRad.
+:::

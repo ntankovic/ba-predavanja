@@ -2,8 +2,8 @@
 
 Lokacije dostavio nastavnik 2026-10-08. Referentni projekti služe za usporedbu strukture i oblikovanja; njihove datoteke ne mijenjamo. Pravila drugih kolegija ne prenose se automatski.
 
-- Raspodijeljeni sustavi: `/Users/ntankovic/Dropbox/1_UNIPU/1_NASTAVA/FIPU-RS/rs-predavanja-v2`
-- Web aplikacije: `/Users/ntankovic/Dropbox/1_UNIPU/1_NASTAVA/FIPU-WA/wa-predavanja-v2`
+- Raspodijeljeni sustavi: `/Users/ntankovic/Projects/unipu/nastava/rs`
+- Web aplikacije: `/Users/ntankovic/Projects/unipu/nastava/wa`
 - U oba projekta uvodni slajdovi: `lectures/00-course-introduction/slides.hr.qmd`; prateći izvori, bilješke, ilustracije i timing u istom direktoriju.
 - Prethodni slajdovi ovog kolegija: `/Users/ntankovic/Dropbox/1_UNIPU/1_NASTAVA/FIPU-BLOCKCHAIN/BA-01.pdf` (56 stranica).
 

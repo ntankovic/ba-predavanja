@@ -763,16 +763,16 @@ Algoritam GST ne vidi i ne obrađuje; GST postoji samo u analizi. Razlika je u k
 **BFT** (*Byzantine fault tolerance*): protokoli za konsenzus koji podnose bizantske članove. PBFT (Castro i Liskov, 1999) radi s [n = 3f + 1]{.expr}.
 
 - **Vođa** (*leader*): prijedloge šalje samo jedan član. Ne bira se glasanjem; redoslijed je unaprijed poznat: A, B, C, D, A, …
-- **Zamjena:** ako vođa šuti ili šalje proturječne prijedloge, nijedan prijedlog ne skupi kvorum. Kad istekne rok, vođa postaje sljedeći član po redu.
+- **Zamjena:** ako vođa šuti, nijedan prijedlog ne skupi kvorum; ako šalje proturječne prijedloge, kvorum skupi **najviše jedan**. Ako do isteka roka nema odluke, vođa postaje sljedeći član po redu.
 
-![](assets/bft-phases.hr.svg){width=900 fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: nakon isteka roka vođa postaje sljedeći član po redu. Shema BFT protokola, npr. PBFT"}
+![](assets/bft-phases.hr.svg){width=800 fig-alt="Prijedlog: vođa predlaže tx1 v7; Priprema: 2f + 1 prihvaća prijedlog; Potvrda: 2f + 1 zna da su drugi prihvatili; Izvrši: tx1 v8 konačan. Vođa šuti ili laže: nakon isteka roka vođa postaje sljedeći član po redu. Shema BFT protokola, npr. PBFT"}
 
 ::: {.notes}
 Vrijeme: 88–90 min (2 min).
 
 Pitajte gdje se u ovim fazama koristi istek roka. Samo za zamjenu vođe.
 
-Faze normalnog rada su *pre-prepare*, *prepare* i *commit*; priprema i potvrda čekaju kvorum. Vođa (*primary*) pogleda (*view*) v je član v mod n; pogledi se numeriraju redom, pa je redoslijed vođa svima poznat i nitko ne glasa o tome tko je vođa. Ako vođa šuti ili šalje proturječne prijedloge, zahtjev se ne izvrši; kad članovima istekne rok, prelaze u pogled v + 1, a vođa postaje sljedeći član (*view change*) ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za napredovanje traži da kašnjenje ne raste neograničeno (§3). To je podjela iz prvog dijela predavanja. Detalje faza ne učimo napamet.
+Faze normalnog rada su *pre-prepare*, *prepare* i *commit*; priprema i potvrda čekaju kvorum. Vođa (*primary*) pogleda (*view*) v je član v mod n; pogledi se numeriraju redom, pa je redoslijed vođa svima poznat i nitko ne glasa o tome tko je vođa. Ako vođa šuti, zahtjev se ne izvrši. Ako šalje proturječne prijedloge, najviše jedan može skupiti kvorum (npr. A pošalje tx~1~ članovima C i D, a tx~2~ članu B: {A, C, D} je kvorum za tx~1~), a možda nijedan. Kad članovima istekne rok bez odluke, prelaze u pogled v + 1, a vođa postaje sljedeći član (*view change*) ([PBFT 1999, §4.2 i §4.4](https://pmg.csail.mit.edu/papers/osdi99.pdf)). Sigurnost algoritma ne ovisi o vremenskim pretpostavkama; za napredovanje traži da kašnjenje ne raste neograničeno (§3). To je podjela iz prvog dijela predavanja. Detalje faza ne učimo napamet.
 :::
 
 ## Potvrda: zna li to još netko? {.illustrated-slide}

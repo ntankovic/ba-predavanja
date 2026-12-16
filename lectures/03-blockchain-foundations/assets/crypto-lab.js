@@ -58,6 +58,8 @@
   var enc = new TextEncoder();
   function hexOf(b) { var s = ''; for (var i = 0; i < b.length; i++) s += (b[i] < 16 ? '0' : '') + b[i].toString(16); return s; }
   function H(str) { return hexOf(sha256(enc.encode(str))); }
+  // Merkle node: hash of the 64 concatenated digest bytes, not of their hex text.
+  function HPair(a, b) { return hexOf(sha256(Uint8Array.from((a + b).match(/../g), function (x) { return parseInt(x, 16); }))); }
   function colourOf(hex) { return 'hsl(' + (parseInt(hex.slice(0, 4), 16) % 360) + ',58%,46%)'; }
   function short(hex) { return hex.slice(0, 6) + '…' + hex.slice(-4); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -265,11 +267,11 @@
   }
 
   /* ---------- 3. Editable hash-linked blocks ---------- */
+  var ORIG = [[5, '50 iz Y na X'], [6, '20 iz X na Y'], [7, '30 iz F na X'], [8, '10 iz Y na F']], GEN = H('blok 4');
+  function blockHash(n, prev, data) { return H('blok ' + n + '\nprethodni: ' + prev + '\n' + data); }
   function wChain(root) {
-    var ORIG = [[5, '50 iz Y na X'], [6, '20 iz X na Y'], [7, '30 iz F na X'], [8, '10 iz Y na F']];
-    var GEN = H('blok 4');
     var blocks, remembered;
-    function hashOf(b) { return H('blok ' + b.n + '\nprethodni: ' + b.prev + '\n' + b.data); }
+    function hashOf(b) { return blockHash(b.n, b.prev, b.data); }
     function reset() {
       blocks = []; var prev = GEN;
       ORIG.forEach(function (o) { var b = { n: o[0], data: o[1], orig: o[1], prev: prev }; b.prev = prev; prev = hashOf(b); blocks.push(b); });
@@ -341,17 +343,18 @@
 
   /* ---------- 4. Merkle tree and membership proof ---------- */
   function wMerkle(root) {
-    var TX = ['20 iz X na Y', '10 iz Y na F', '5 iz X na F', '15 iz Y na X', '40 iz F na Y', '25 iz X na F', '30 iz F na X', '12 iz Y na X'];
-    var txs, levels, headerRoot, sel = 4;
+    // Block 9; the first four are tx3-tx6 from the slides.
+    var FIRST = 3, TX = ['20 iz X na Y', '10 iz Y na F', '5 iz X na F', '15 iz Y na X', '25 iz X na F', '40 iz F na Y', '10 iz F na X', '12 iz Y na X'];
+    var txs, levels, knownRoot, sel = 2;
     function build() {
-      levels = [txs.map(function (t, i) { return H('tx' + (i + 1) + ': ' + t); })];
+      levels = [txs.map(function (t, i) { return H('tx' + (i + FIRST) + ': ' + t); })];
       while (levels[levels.length - 1].length > 1) {
         var lv = levels[levels.length - 1], up = [];
-        for (var i = 0; i < lv.length; i += 2) up.push(H(lv[i] + lv[i + 1]));
+        for (var i = 0; i < lv.length; i += 2) up.push(HPair(lv[i], lv[i + 1]));
         levels.push(up);
       }
     }
-    function reset() { txs = TX.slice(); build(); headerRoot = levels[3][0]; }
+    function reset() { txs = TX.slice(); build(); knownRoot = levels[3][0]; }
     root.innerHTML = '<div class="cl-mk"><div><svg viewBox="0 0 1000 400"></svg>' +
       '<div class="row" style="margin-top:8px"><span class="muted">Kliknite transakciju.</span><span style="flex:1"></span>' +
       '<button class="atk" data-edit>Napadač: izmijeni odabranu</button><button data-reset>Vrati izvorno</button></div></div>' +
@@ -385,7 +388,7 @@
         var q = pos(0, i), on2 = i === sel, changed = txs[i] !== TX[i];
         s += '<g class="tx" data-i="' + i + '"><line x1="' + q[0] + '" y1="' + (q[1] + 20) + '" x2="' + q[0] + '" y2="' + (q[1] + 40) + '" stroke="#b9c8d3" stroke-width="2"/>' +
           '<rect x="' + (q[0] - 60) + '" y="' + (q[1] + 40) + '" width="120" height="54" rx="10" fill="' + (changed ? '#fbeaec' : on2 ? '#fff6ea' : '#fff') + '" stroke="' + (changed ? C.red : on2 ? C.amber : '#c6dbe8') + '" stroke-width="' + (on2 ? 2.5 : 1.5) + '"/>' +
-          '<text x="' + q[0] + '" y="' + (q[1] + 62) + '" text-anchor="middle" font-size="19" font-weight="700" fill="#8a5a1c" font-family="Source Sans 3,Arial">tx' + (i + 1) + '</text>' +
+          '<text x="' + q[0] + '" y="' + (q[1] + 62) + '" text-anchor="middle" font-size="19" font-weight="700" fill="#8a5a1c" font-family="Source Sans 3,Arial">tx' + (i + FIRST) + '</text>' +
           '<text x="' + q[0] + '" y="' + (q[1] + 84) + '" text-anchor="middle" font-size="16" fill="' + C.ink + '" font-family="Source Sans 3,Arial">' + esc(txs[i]) + '</text></g>';
       }
       svg.innerHTML = s;
@@ -395,13 +398,13 @@
       // Proof panel: the client recomputes the path from tx and the three sibling digests.
       var list = '', id = sel;
       for (l = 0; l < 3; l++) { list += '<div>' + dig(levels[l][id ^ 1]) + '</div>'; id >>= 1; }
-      var ok = levels[3][0] === headerRoot;
-      root.querySelector('[data-proof]').innerHTML = '<div class="cap">Dokaz za tx' + (sel + 1) + '</div>' +
+      var ok = levels[3][0] === knownRoot;
+      root.querySelector('[data-proof]').innerHTML = '<div class="cap">Dokaz za tx' + (sel + FIRST) + '</div>' +
         '<div style="margin:4px 0 2px">' + (ok ? '' : '') + '3 sažetka susjeda (<i class="sw" style="background:' + C.green + '"></i> zeleno):</div>' + list +
-        '<div style="margin-top:6px">korijen u zaglavlju: ' + dig(headerRoot) + '</div>' +
+        '<div style="margin-top:6px">poznati korijen: ' + dig(knownRoot) + '</div>' +
         '<div>izračunani korijen: ' + dig(levels[3][0]) + ' ' + (ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>') + '</div>';
       var v = root.querySelector('[data-v]');
-      if (ok) { v.className = 'verdict v-good'; v.textContent = 'Klijent iz tx' + (sel + 1) + ' i 3 sažetka izračuna narančasti put; korijen se podudara sa zaglavljem.'; }
+      if (ok) { v.className = 'verdict v-good'; v.textContent = 'Klijent iz tx' + (sel + FIRST) + ' i 3 sažetka izračuna narančasti put; dobiveni korijen jednak je poznatom.'; }
       else { v.className = 'verdict v-bad'; v.textContent = 'Izmijenjena transakcija daje drukčiji put i drukčiji korijen: dokaz ne prolazi.'; }
       size();
     }
@@ -509,8 +512,8 @@
     //  step 3: no membership list; the attacker creates 5 keys and sends each member 5 extra votes for the block that member
     //          already voted for, so different members see a "quorum" for different blocks.
     var B8a = { id: 'a', by: 'B', tx: 'tx1: 80 iz F na X', pay: 80 }, B8b = { id: 'b', by: 'C', tx: 'tx2: 60 iz F na Y', pay: 60 };
-    var h7 = H('blok 7'), Q = 3, FAKE = 5, M = ['A', 'B', 'C', 'D'];
-    [B8a, B8b].forEach(function (b) { b.hash = H('blok 8' + b.id + '\nprethodni: ' + h7 + '\n' + b.tx); });
+    var h7 = ORIG.slice(0, 3).reduce(function (prev, o) { return blockHash(o[0], prev, o[1]); }, GEN), Q = 3, FAKE = 5, M = ['A', 'B', 'C', 'D'];
+    [B8a, B8b].forEach(function (b) { b.hash = blockHash('8' + b.id, h7, b.tx); });
     var first, phase;
     function reset() { first = { A: 'a', B: 'a', C: 'b', D: 'b' }; phase = 0; }
     root.innerHTML = '<div class="cl-fork"><div class="props">' +
@@ -563,6 +566,10 @@
       } else {
         var A = got('a'), Bs = got('b');
         if (A && Bs) { el.className = 'verdict v-bad'; el.textContent = 'Napadač svakom članu pošalje ' + FAKE + ' lažnih glasova za blok za koji taj član glasa. ' + A + ' 8a, ' + Bs + ' 8b: bez popisa članova kvorum ne sprječava dvije odluke (predavanje 04).'; }
+        else if (h.a && h.b) {
+          var both = M.filter(function (m, i) { return dec[i] === 'both'; });
+          el.className = 'verdict v-bad'; el.textContent = both.join(', ') + ' vidi kvorum za obje grane, a ostali samo za 8' + (A ? 'a' : 'b') + ': bez popisa članova kvorum više ne određuje jednu odluku (predavanje 04).';
+        }
         else { el.className = 'verdict v-warn'; el.textContent = 'Svi glasaju za isti blok, pa lažni glasovi ne razdvajaju članove. Klikom razdvojite članove (npr. 2 : 2).'; }
       }
     }

@@ -1,51 +1,458 @@
 ---
 title: "Razvoj Web3 aplikacija"
 lang: hr
+syntax-definitions:
+  - assets/solidity.xml
 ---
 
-**PLAN — sadržaj još nije razrađen ni pregledan.**
+**Nacrt za nastavnikov pregled.** Predavanje traje 110 minuta s raspravom, a uključuje tri simulacije, dvije vježbe i izazov dizajna. Kod se nalazi u mapi `code/` ovog predavanja. Sadrži ugovor iz predavanja 08 sa šest testova i sučelje u mapi `code/app/` (Vite i ethers 6). Sučelje je provjereno u pregledniku nad lokalnim Hardhat čvorom. Engleski prijevod slijedi nakon pregleda hrvatske verzije.
 
-## Ishodi učenja
+## Vodič kroz predavanje
 
-- Povezati sučelje i novčanik
-- Razlikovati čitanje od slanja transakcije
-- Prikazati čekanje, odbijanje i potvrdu
+U predavanju 08 registar smo testirali i postavili skriptom. Korisnici, međutim, ne pišu testove: zaposlenik muzeja odabere datoteku, upiše naziv i pritisne gumb. Danas pratimo što se između tog klika i zapisa u bloku događa. Sučelje u pregledniku čita stanje preko RPC čvora. Za svaku promjenu traži potpis od novčanika, koji čuva ključ korisnika. Potpisanu transakciju čvor prosljeđuje mreži, a sučelje prati njezin ishod i događaje ugovora. Na putu prolazimo JSON-RPC, kodiranje poziva prema ABI-ju, biblioteku ethers, stanja transakcije, greške i granice povjerenja prema čvoru.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Gdje smo stali
 
-## Problem i predznanje
+![Od provjerenog ugovora do korisnika](assets/recap-08.hr.pdf){width=90% fig-alt="Predavanje 08: testovi, pokrivenost, kontrola pristupa; provjere, učinci, interakcije; postavljanje skriptom (Ignition). Otvoreno za danas: korisnici ne pišu testove; tko čuva ključ i potpisuje; kako sučelje zna što se dogodilo"}
 
-Kako korisnikov klik postaje potpisana transakcija?
+U testovima je `ethers.getSigners()` vraćao testne račune čije ključeve drži Hardhat. U stvarnoj aplikaciji ključ pripada korisniku i ne smije doći do aplikacije.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (1–3 min):** Pitajte tko je u testovima potpisivao transakcije. Hardhat, s ključevima testnih računa. Pitajte zatim smije li web-aplikacija na isti način držati ključeve korisnika. Ne smije: tko ima ključ, može potpisati bilo što u ime korisnika.
 
-## Pojmovi i pretpostavke
+## Pitanje predavanja
 
-dApp architecture; wallets; signing; RPC; JSON-RPC; ABI; ethers/web3 libraries; reading blockchain state; submitting transactions; events; connecting frontend ↔ wallet ↔ smart contract
+Kako korisnikov klik postaje potpisana transakcija? Sučelje pripremi poziv funkcije ugovora i kodira ga prema ABI-ju. Novčanik ga prikaže korisniku, a nakon pristanka potpiše transakciju ključem koji nikad ne napušta novčanik. RPC čvor potpisanu transakciju prosljeđuje mreži, a sučelje zatim prati izvješće i događaje dok rezultat ne postane konačan.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (3–4 min):** Napišite pitanje na ploču. Na kraju predavanja studenti odgovaraju na primjeru gumba „Registriraj”.
 
-## Primjer i tijek stanja
+## Ishodi i predznanje
 
-Frontend registra čita zapise; korisnik potpisuje dodavanje rada i prati ishod.
+Nakon predavanja moći ćete:
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+1. **objasniti** ulogu sučelja, novčanika, RPC čvora i ugovora u decentraliziranoj aplikaciji (razumijevanje);
+2. **razlikovati** čitanje stanja od slanja transakcije, na razini JSON-RPC metoda (razumijevanje);
+3. **povezati** sučelje s novčanikom i ugovorom bibliotekom ethers (primjena);
+4. **prikazati** čekanje, odbijanje, poništavanje i potvrdu transakcije u sučelju (primjena);
+5. **procijeniti** čemu sučelje vjeruje kada čita podatke preko RPC čvora (vrednovanje).
 
-## Ispad i poboljšani dizajn
+Predznanje: predavanje 03 (sažeci, digitalni potpis, ključevi), 05 (račun, nonce, transakcija, gas, izvješće, događaji), 06 (finalnost, reorganizacija), 07 (ABI) i 08 (registar, testovi, Ignition). Osnove JavaScripta u pregledniku.
 
+**Nastavni rad (4–6 min):** Najavite 110 minuta, tri simulacije, dvije vježbe i izazov dizajna. Kod sučelja je u mapi `code/app/`. Pokreće se na lokalnom lancu, bez stvarnih sredstava.
 
+## Arhitektura decentralizirane aplikacije
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+Decentralizirana aplikacija (*dApp*) ima četiri dijela. Sučelje je HTML i JavaScript u korisnikovu pregledniku. Novčanik je zaseban program (najčešće proširenje preglednika) koji čuva ključ i potpisuje. RPC čvor je čvor Ethereuma, vlastiti ili od pružatelja usluge, koji odgovara na upite i prosljeđuje transakcije. Lanac je stanje svih čvorova, a u njemu i naš registar na poznatoj adresi.
 
-## Rasprava i provjera razumijevanja
+![Arhitektura decentralizirane aplikacije](assets/architecture.hr.pdf){width=90% fig-alt="Sučelje (HTML i JS u pregledniku), novčanik (čuva ključ, potpisuje), RPC čvor (JSON-RPC), lanac (Registar na adresi). Čitanje: sučelje → RPC čvor (eth_call), bez potpisa i bez gasa. Pisanje: sučelje → novčanik (potpis korisnika) → RPC čvor → blok. Nema poslužitelja aplikacije koji drži ključeve korisnika"}
 
+Razlika prema klasičnoj web-aplikaciji je u tome gdje su pravila i ključevi. U klasičnoj aplikaciji poslužitelj provjerava pravila i piše u vlastitu bazu. Ovdje pravila provjerava ugovor (predavanja 07 i 08), a pisati može samo onaj tko potpiše transakciju. Sučelje je samo jedan od mogućih klijenata. Isti ugovor može pozvati i drugo sučelje, skripta ili drugi ugovor.
 
+**Nastavni rad (6–10 min):** Pitajte što se događa s registrom ako autori sučelja ugase svoju web-stranicu. Ugovor i podaci ostaju na lancu, pa svatko može napisati novo sučelje prema ABI-ju. Pitajte i obrnuto: što ako sučelje ima pogrešku? Može prikazati krivo, ali ne može zaobići pravila ugovora.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+## Novčanik
 
-## Sažetak i literatura
+Novčanik je alat kojim korisnik koristi svoj račun pomoću svojih ključeva. Prema ethereum.org: „A wallet is a tool that lets you interact with your account, using your keys”, a pružatelji novčanika „don't have custody of your funds” ([ethereum.org, Wallets](https://ethereum.org/wallets/)).
 
+![Što radi novčanik](assets/wallet.hr.pdf){width=90% fig-alt="Čuva ključ: privatni ključ ne napušta novčanik. Prikazuje račun: adresa izvedena iz javnog ključa (03). Potpisuje transakcije i poruke uz pristanak korisnika. Ne drži sredstva: saldo je stanje računa na lancu (05)"}
 
+Ključ se obično izvodi iz fraze za oporavak (*recovery phrase*), niza riječi koje korisnik zapiše pri stvaranju novčanika. Tko zna frazu, ima sve ključeve. Pravilo kolegija zato vrijedi i ovdje: fraza za oporavak nikome se ne pokazuje, ni nastavniku ni aplikaciji, a za razvoj se koristi zaseban novčanik bez stvarnih sredstava.
 
-<!-- Develop from the brief; verify claims and sources before review. -->
+**Nastavni rad (10–13 min):** Pitajte gdje je ETH ako korisnik izbriše proširenje novčanika. Na lancu, kao saldo računa. Frazom za oporavak isti ključ može se vratiti u drugom novčaniku. Pitajte i što se dogodi ako netko dozna frazu: dobiva isti ključ, a ključ je račun.
 
+## Što se potpisuje
+
+Potpisana transakcija je niz bajtova koji sadrži sva polja transakcije i potpis. Na lokalnom lancu potpisali smo poziv `registriraj` ključem testnog računa `B`, a polja smo pročitali bibliotekom ethers (`Transaction.from`):
+
+![Polja stvarne potpisane transakcije](assets/signed-tx.hr.pdf){width=90% fig-alt="Potpisana transakcija (492 heksadekadska znaka): type 2 (EIP-1559), chainId 31337, nonce 0, to 0x5FbD…0aa3 (Registar), value 0, gasLimit 143 293, maxFeePerGas 2 344 284 812 wei, maxPriorityFeePerGas 1 gwei, data 0xafe7ea8b… (registriraj). Nije polje: from se izračunava iz potpisa (0x7099…79C8, B); hash je sažetak potpisane transakcije (0x5bb0…45d1)"}
+
+Polja odgovaraju predavanju 05: nonce, primatelj, iznos, ograničenje i cijena gasa te podaci poziva. Pošiljatelja nema među poljima. Čvor ga izračuna iz potpisa, pa nitko ne može poslati transakciju „u ime” računa bez njegova ključa. Hash transakcije je sažetak potpisane transakcije. Čvor je za `eth_sendRawTransaction` vratio isti hash koji je ethers izračunao lokalno.
+
+**Nastavni rad (13–17 min):** Pitajte što bi se dogodilo kad bi netko u prijenosu promijenio samo `to`. Potpis više ne bi odgovarao, a pošiljatelj izračunat iz potpisa bio bi neki drugi račun bez sredstava i bez noncea 0. Pitajte i zašto je nonce u potpisu: ista potpisana transakcija ne može se izvršiti dvaput (05).
+
+## Potpis veže lanac
+
+Polje `chainId` dio je potpisanih podataka. Lokalni Hardhat lanac ima identifikator 31337, glavna mreža Ethereuma 1, a testna mreža Sepolia 11155111. EIP-155 uveo je identifikator lanca u potpis kao „Simple replay attack protection” ([EIP-155](https://eips.ethereum.org/EIPS/eip-155)). Transakcija potpisana za jedan lanac ne vrijedi na drugom, iako su adrese i ključevi na svim lancima isti.
+
+**Nastavni rad (17–19 min):** Pitajte zašto je ovo važno za studente: isti račun postoji na lokalnom lancu, testnoj mreži i glavnoj mreži. Zbog `chainId`a transakcija s testne mreže ne može se ponoviti na glavnoj. Ostale zaštite su da ključevi za razvoj nikad ne drže stvarna sredstva i da novčanik prikazuje mrežu prije potpisa.
+
+## RPC čvor i JSON-RPC
+
+Sučelje i novčanik razgovaraju s čvorom protokolom JSON-RPC: „JSON-RPC is a stateless, light-weight remote procedure call (RPC) protocol” ([ethereum.org, JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)). Svaki zahtjev je JSON objekt s imenom metode i parametrima, poslan HTTP-om ili WebSocketom. Na lokalnom čvoru:
+
+```{.terminal code-line-numbers="false"}
+$ curl -s -X POST -H 'content-type: application/json' \
+  --data '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}' \
+  http://127.0.0.1:8545
+{"jsonrpc":"2.0","id":1,"result":"0x7a69"}
+```
+
+Odgovor `0x7a69` je 31337 u heksadekadskom zapisu. Brojevi i bajtovi u JSON-RPC-u uvijek se prenose kao heksadekadski nizovi.
+
+**Nastavni rad (19–22 min):** Pokrenite naredbu uživo. Pitajte koje metode iz predavanja 05 već poznajemo pod drugim imenom: stanje računa (`eth_getBalance`), izvješće (`eth_getTransactionReceipt`) i blok (`eth_getBlockByNumber`).
+
+## Čitanje: `eth_call`
+
+Čitanje stanja ugovora je `eth_call`, koji „Executes a new message call immediately without creating a transaction on the blockchain” ([ethereum.org, JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)). Čvor izvrši funkciju nad svojom kopijom stanja i vrati rezultat. Nema potpisa, nema gasa koji se plaća i nema promjene stanja. Poziv `vlasnikRada(1)` na lokalnom čvoru:
+
+Zahtjev u datoteci `poziv.json` (polje `data` skraćeno: selektor `0xe8fd9bd0` i broj 1 u 32 bajta):
+
+```json
+{"jsonrpc": "2.0", "id": 1, "method": "eth_call",
+ "params": [{"to": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+             "data": "0xe8fd9bd0 0000…0001"}, "latest"]}
+```
+
+```{.terminal code-line-numbers="false"}
+$ curl -s -X POST -H 'content-type: application/json' \
+  --data @poziv.json http://127.0.0.1:8545
+{"jsonrpc":"2.0","id":1,
+ "result":"0x0000…0000f39fd6e51aad88f6f4ce6ab8827279cfffb92266"}
+```
+
+Rezultat je adresa računa `A` dopunjena nulama do 32 bajta. Za nepostojeći rad 9 čvor vraća grešku s podacima `0xe23720b0…09`: kodiranu grešku `NepostojeciRad(9)`. Prilagođene greške iz predavanja 07 putuju do sučelja kao bajtovi.
+
+**Nastavni rad (22–25 min):** Istaknite da je `eth_call` ista funkcija `view` kao gumb za čitanje u Remixu (07). Pitajte je li `"latest"` jedina mogućnost. Nije: postoje i oznake `"safe"` i `"finalized"`, koje traže stanje u bloku koji je siguran odnosno konačan (06).
+
+## Selektor i kodiranje poziva
+
+Polje `data` u pozivu nije tekst. Kodirano je prema ABI-ju (*Application Binary Interface*), koji smo u predavanju 07 upoznali kao opis sučelja ugovora. Prva četiri bajta su **selektor funkcije**: „the first … four bytes of the Keccak-256 hash of the signature of the function” ([Solidity, Contract ABI Specification](https://docs.soliditylang.org/en/latest/abi-spec.html)). Potpis funkcije u selektoru je ime s tipovima parametara, bez razmaka i bez povratnog tipa, npr. `vlasnikRada(uint256)`. Iza selektora slijede argumenti, svaki u riječi od 32 bajta. Dinamički tipovi kao `string` u glavi poziva imaju pomak, a duljinu i bajtove na kraju.
+
+![Kodiranje poziva registriraj](assets/abi-encoding.hr.pdf){width=90% fig-alt="selektor 0xafe7ea8b = prva 4 bajta keccak256(registriraj(bytes32,string)); sazetak de4d37a1…5147bf40 (bytes32, 32 bajta); pomak …0040 (string je dinamičan, podaci počinju na bajtu 64); duljina …000f (15 bajtova UTF-8, ž = 2 bajta); podaci 506c616b…7a6c6fc5be6265 dopunjeno nulama. registriraj(H(plakat.png), Plakat izložbe): 4 + 4 × 32 bajta"}
+
+Selektori u registru (izračunati bibliotekom ethers): `registriraj` 0xafe7ea8b, `prenesi` 0xbe92eda7, `vlasnikRada` 0xe8fd9bd0, `radovi` 0x86115b4e. Greške se kodiraju jednako: `VecRegistriran` ima selektor 0x01b85a32.
+
+**Nastavni rad (25–28 min):** Pri pripremi ovog predavanja selektor je najprije napisan napamet i pogrešno. Čvor je odgovorio: „function selector was not recognized and there's no fallback function”. Pitajte što to govori o ABI-ju: ugovor ne prepoznaje funkcije po imenu, nego po četiri bajta.
+
+## Simulacija: kodiranje poziva
+
+Simulacija kodira tri funkcije registra. Odaberite funkciju i mijenjajte argumente: svaka riječ od 32 bajta označena je značenjem, a ukupna duljina podataka poziva izračunata je. Rezultati za zadane vrijednosti jednaki su onima koje vraća ethers (`Interface.encodeFunctionData`).
+
+**Nastavni rad (28–33 min):** Prvo `vlasnikRada` s id 1, pa 255 (riječ `…ff`). Zatim `prenesi` s adresom `B` i s adresom kojoj nedostaje jedan znak: ABI ne može kodirati poziv. Na kraju `registriraj`: produljite naziv preko 32 bajta i pokažite da se dodaje nova riječ. Pitajte zašto „ž” zauzima dva bajta: UTF-8.
+
+## ABI u sučelju
+
+Sučelje ne mora sadržavati cijeli ABI ugovora, nego samo ono što koristi. Ethers prihvaća ABI u čitljivom obliku: „A Human-Readable Fragment is a string which resembles a Solidity signature” ([ethers v6, ABI](https://docs.ethers.org/v6/api/abi/)). Datoteka `code/app/registar.js`:
+
+```javascript
+// Adresa iz ispisa naredbe ignition deploy na svježem lokalnom lancu.
+export const ADRESA = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+export const CHAIN_ID = 31337n; // lokalni Hardhat lanac
+
+// ABI u čitljivom obliku: samo ono što sučelje koristi.
+export const ABI = [
+  "function registriraj(bytes32 sazetak, string naziv) returns (uint256 id)",
+  "function radovi(uint256 id) view returns (address vlasnik, " +
+    "bytes32 sazetak, string naziv, uint256 vrijeme, bool sporan)",
+  "event Registriran(uint256 indexed id, address indexed vlasnik, " +
+    "bytes32 sazetak)",
+  "error VecRegistriran(bytes32 sazetak, uint256 id)",
+];
+```
+
+**Nastavni rad (33–35 min):** Pitajte što se događa ako se ABI u sučelju ne podudara s ugovorom, npr. zbog pogrešno napisanog tipa. Selektor je drugačiji i čvor javlja nepoznat selektor, kao u primjeru s prethodnog slajda. ABI nije provjeren ni potpisan: sučelje vjeruje da adresa i ABI odgovaraju.
+
+## Provider, Signer, Contract
+
+Biblioteka ethers ima tri osnovna pojma. **Provider** je veza s čvorom i služi za čitanje. `BrowserProvider` je „intended to wrap an injected provider which adheres to the EIP-1193 standard”, odnosno omata novčanik u pregledniku, a `JsonRpcProvider` se spaja izravno na adresu čvora. **Signer** predstavlja račun koji potpisuje („A Signer represents an account on the Ethereum Blockchain”). **Contract** spaja adresu i ABI, pa su funkcije ugovora metode JavaScripta ([ethers v6, Providers i Contract](https://docs.ethers.org/v6/api/providers/)).
+
+![Uloge u biblioteci ethers](assets/ethers-roles.hr.pdf){width=90% fig-alt="Provider: veza s RPC čvorom, čita stanje, blokove, zapise, izvješća. Signer: račun iz novčanika, potpisuje i šalje transakcije. Contract: adresa + ABI, funkcije kao metode JavaScripta. new Contract(ADRESA, ABI, provider) samo čita; s potpisnikom može i slati transakcije"}
+
+**Nastavni rad (35–38 min):** Povežite s testovima iz predavanja 08: `ethers.getSigners()` vraća potpisnike, a `deployContract` vraća objekt Contract. Isti API sada radi s novčanikom u pregledniku.
+
+## Povezivanje novčanika
+
+Novčanik u pregledniku izlaže objekt `window.ethereum` prema standardu EIP-1193. Objekt ima metodu `request({ method, params })` i događaje `accountsChanged` i `chainChanged` ([EIP-1193](https://eips.ethereum.org/EIPS/eip-1193)). Kada korisnik ima više novčanika, EIP-6963 omogućuje sučelju da ih pronađe događajima `eip6963:announceProvider` i `eip6963:requestProvider` umjesto sukoba oko jednog objekta `window.ethereum` ([EIP-6963](https://eips.ethereum.org/EIPS/eip-6963)). Naše sučelje koristi jednostavniji `window.ethereum`.
+
+```javascript
+async function poveziNovcanik() {
+  if (!window.ethereum) return status("U pregledniku nema novčanika.");
+  const provider = new BrowserProvider(window.ethereum);
+  // novčanik pita korisnika smije li aplikacija vidjeti račun
+  await provider.send("eth_requestAccounts", []);
+  const { chainId } = await provider.getNetwork();
+  if (chainId !== CHAIN_ID) {
+    return status(`Pogrešna mreža ${chainId}; odaberite lanac 31337.`);
+  }
+  const potpisnik = await provider.getSigner();
+  registar = new Contract(ADRESA, ABI, potpisnik);
+  $("racun").textContent = await potpisnik.getAddress();
+  status("Povezano s lokalnim lancem 31337.");
+  await prikaziRadove();
+  // osvježi tablicu na svaki novi događaj
+  registar.on("Registriran", prikaziRadove);
+}
+```
+
+Metoda `eth_requestAccounts` otvara prozor novčanika u kojem korisnik bira račun i dopušta aplikaciji da ga vidi. Tek nakon toga sučelje zna adresu. Ključ i dalje ostaje u novčaniku.
+
+**Nastavni rad (38–41 min):** Pitajte što aplikacija dobiva povezivanjem. Samo adresu i mogućnost da traži potpise. Svaki potpis korisnik i dalje potvrđuje u novčaniku.
+
+## Provjera mreže
+
+Ista adresa ugovora na drugom lancu ili ne postoji ili pripada drugom ugovoru. Sučelje zato prije rada provjerava `chainId` i odbija nastaviti na pogrešnoj mreži. U testu u pregledniku s testnim novčanikom koji javlja Sepoliju sučelje je javilo „Pogrešna mreža 11155111; odaberite lanac 31337” i nije poslalo nijedan poziv ugovoru.
+
+Novčanik može ponuditi promjenu mreže metodom `wallet_switchEthereumChain` iz EIP-3326. Taj EIP ima status *Stagnant*, ali ga novčanici široko podržavaju ([EIP-3326](https://eips.ethereum.org/EIPS/eip-3326)). Dokumentacija MetaMaska za lokalni Hardhat navodi identifikator 1337 ([MetaMask, Run a development network](https://docs.metamask.io/wallet/how-to/run-devnet/)), a Hardhat 3.25 na `eth_chainId` vraća `0x7a69`, odnosno 31337. Pri dodavanju mreže u novčanik vrijedi vrijednost koju vrati čvor.
+
+**Nastavni rad (41–43 min):** Pitajte zašto se mreža provjerava i nakon povezivanja. Korisnik može promijeniti mrežu u novčaniku dok je stranica otvorena. Novčanik tada šalje događaj `chainChanged`, a ethers prijavljuje promjenu mreže.
+
+## Prikaz radova iz događaja
+
+Sučelje ne zna koliko radova postoji dok ne pita lanac. Popis gradimo iz događaja `Registriran` (`queryFilter`, odnosno JSON-RPC `eth_getLogs`), a trenutačno stanje svakog rada čitamo iz pohrane (`radovi(id)`):
+
+```javascript
+async function prikaziRadove() {
+  const filtar = registar.filters.Registriran();
+  const dogadaji = await registar.queryFilter(filtar);
+  const redovi = []; // tablica se mijenja tek kad su svi redovi gotovi
+  for (const d of dogadaji) {
+    // trenutačni vlasnik iz pohrane, ne onaj iz događaja
+    const rad = await registar.radovi(d.args.id);
+    const red = document.createElement("tr");
+    const kratki = rad.sazetak.slice(0, 10);
+    const polja = [d.args.id, rad.naziv, rad.vlasnik, kratki];
+    for (const v of polja) {
+      red.insertCell().textContent = String(v); // naziv je nepouzdan ulaz
+    }
+    redovi.push(red);
+  }
+  // jedna zamjena: istodobni pozivi ne udvostručuju redove
+  $("radovi").replaceChildren(...redovi);
+}
+```
+
+Događaj kaže tko je registrirao rad, a pohrana tko ga sada drži. Nakon `prenesi` ta se dva podatka razlikuju. Za svaki rad ovo je jedan dodatni `eth_call`, što je za nekoliko radova prihvatljivo. Za tisuće radova potreban je indeks (predavanje 11).
+
+**Nastavni rad (43–46 min):** Pitajte zašto popis ne čitamo petljom od 1 do `brojRadova`. Može se i tako, ali događaji nose i blok u kojem je rad zapisan, a mogu se filtrirati po indeksiranom vlasniku. Pitajte i kako bi sučelje prikazalo radove registrirane dok je stranica bila zatvorena: `queryFilter` čita sve od bloka 0.
+
+## Nepouzdani podaci u sučelju
+
+Naziv rada upisao je bilo tko i zapisan je na lancu. Za sučelje to je nepouzdan ulaz, jednako kao tekst iz web-obrasca. Kad bi se naziv umetnuo kao HTML (`innerHTML`), naziv poput `<img src=x onerror=…>` izvršio bi JavaScript u pregledniku svakog posjetitelja. Sučelje zato koristi `textContent`. U testu je naziv `Plakat izložbe <b>x</b>` prikazan doslovno, kao tekst.
+
+**Nastavni rad (46–48 min):** Pitajte zašto ugovor ne zabranjuje znakove `<` i `>` u nazivu. Mogao bi, ali to bi koštalo gas, a i dalje ne bi štitilo od drugih sučelja ni drugih napada. Sigurnost prikaza odgovornost je sučelja. Zapis na lancu ne čini podatak pouzdanim.
+
+## Slanje transakcije
+
+Gumb „Registriraj” izračuna sažetak keccak256 sadržaja odabrane datoteke, pošalje transakciju i prati njezin ishod:
+
+```javascript
+async function registriraj() {
+  const datoteka = $("datoteka").files[0];
+  if (!registar || !datoteka) {
+    return status("Povežite novčanik i odaberite datoteku.");
+  }
+  const sazetak = keccak256(new Uint8Array(await datoteka.arrayBuffer()));
+  try {
+    status("Čeka se potpis u novčaniku…");
+    const tx = await registar.registriraj(sazetak, $("naziv").value);
+    status(`Poslano: ${tx.hash}. Čeka se uključenje u blok…`);
+    const izv = await tx.wait(); // izvješće o izvršavanju
+    status(`Uključeno u blok ${izv.blockNumber}, status ${izv.status}.`);
+  } catch (e) {
+    status(opisGreske(e));
+  }
+}
+```
+
+Poziv `registar.registriraj(…)` vraća se tek kada je korisnik potpisao i čvor prihvatio transakciju. Tada je poznat samo hash. `tx.wait()` čeka izvješće o izvršavanju iz predavanja 05.
+
+**Nastavni rad (48–51 min):** Pitajte zašto sažetak računamo u pregledniku. Datoteka ne napušta korisnikovo računalo, a na lanac ide samo 32 bajta. Isti sadržaj uvijek daje isti sažetak (03). Gdje bi se čuvala sama datoteka, tema je predavanja 10.
+
+## Od klika do bloka
+
+Sučelje smo u pregledniku spojili na lokalni čvor preko testnog novčanika koji bilježi svaki JSON-RPC poziv. Jedna uspješna registracija prošla je ovim koracima:
+
+![Od klika do bloka](assets/rpc-sequence.hr.pdf){width=90% fig-alt="1 eth_estimateGas: čvor izvrši poziv na probu, 0x27355 gasa. 2 potpis u novčaniku: korisnik vidi adresu, gas i podatke i potvrđuje. 3 eth_sendRawTransaction: čvor vrati hash; transakcija čeka na uključenje. 4 eth_getTransactionReceipt: ponavlja se dok transakcija nije u bloku. 5 izvješće: blok 2, status 1, jedan zapis Registriran"}
+
+Novčanik koji sam čuva ključ potpisuje lokalno i šalje `eth_sendRawTransaction`, koja „Creates new message call transaction or a contract creation for signed transactions” ([ethereum.org, JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)). Lokalni Hardhat čvor prihvaća i `eth_sendTransaction` jer sam drži ključeve testnih računa, pa testni novčanik u našoj provjeri koristi tu metodu. Javni čvor ne drži ključeve korisnika.
+
+Za cijeli test (povezivanje, dvije registracije, jedan duplikat i jedan odbijeni potpis) sučelje je poslalo 48 zahtjeva. Najviše je bilo `eth_chainId` (15), jer ethers pri svakom koraku provjerava je li se mreža promijenila.
+
+**Nastavni rad (51–55 min):** Pitajte koji od pet koraka troši gas. Nijedan od upita: gas se plaća samo za transakciju uključenu u blok. Procjena u koraku 1 izvršava poziv na probu, ali se ne plaća.
+
+## Vježba: čitanje ili transakcija?
+
+Za svaku metodu iz zapisnika našeg sučelja odredite: mijenja li stanje lanca, treba li potpis i plaća li se gas.
+
+`eth_chainId`, `eth_call` (radovi(1)), `eth_estimateGas`, `eth_getLogs`, `eth_sendRawTransaction`, `eth_getTransactionReceipt`, `eth_newFilter`
+
+Rješenje: samo `eth_sendRawTransaction` nosi potpisanu transakciju koja mijenja stanje i plaća gas. Ostale metode su upiti čvoru. `eth_newFilter` stvara filtar na čvoru, a ne na lancu: to je stanje čvora, ne lanca.
+
+**Nastavni rad (55–59 min):** Četiri minute u parovima. Pitajte zašto i upiti nisu „besplatni” za pružatelja RPC usluge: troše njegovo računalo. Zato javni pružatelji ograničavaju broj zahtjeva.
+
+## Životni ciklus transakcije
+
+Sučelje mora razlikovati nekoliko stanja, a svako se prikazuje korisniku:
+
+![Stanja transakcije u sučelju](assets/lifecycle.hr.pdf){width=90% fig-alt="priprema (procjena gasa) → čeka potpis (novčanik) → poslano (hash poznat) → u bloku (status 1) → konačno (finalnost, 06). Grane: revert u procjeni, ništa nije poslano; odbijen potpis, kod 4001; status 0, npr. preduhitren (08). Sučelje prikazuje svako stanje; hash nije uspjeh, a status 1 još nije finalnost"}
+
+Tri ishoda nisu uspjeh. Prvi je revert u procjeni: ugovor bi odbio poziv, pa se ništa ne šalje. Drugi je odbijen potpis: EIP-1193 propisuje kod 4001 „User Rejected Request”, a ethers ga javlja kao `ACTION_REJECTED`. Treći je status 0: transakcija je u bloku i plaćena, ali je poništena. Status 0 može nastati i nakon uspješne procjene, jer se stanje između procjene i uključenja promijenilo, npr. kod preduhitrivanja iz predavanja 08.
+
+**Nastavni rad (59–62 min):** Pitajte koje stanje korisnik najčešće krivo razumije. „Poslano”: hash postoji, ali transakcija još nije u bloku i može ispasti iz skupa transakcija na čekanju ili završiti statusom 0.
+
+## Simulacija: stanja transakcije
+
+Simulacija prolazi korake od klika do finalnosti. Lijevo su JSON-RPC pozivi i odgovori, a desno stanje i poruka koju sučelje prikazuje. Uključite jednu od tri smetnje: datoteka je već registrirana, korisnik odbija potpis ili organizacija C preduhitruje registraciju.
+
+Ishodi su provjereni na lokalnom Hardhat čvoru. Kad je u istom bloku C bio prvi, ethers je za transakciju A javio `CALL_EXCEPTION` („transaction execution reverted”) s izvješćem statusa 0, bez dekodiranog razloga: izvješće ne sadrži podatke greške.
+
+**Nastavni rad (62–67 min):** Redom: bez smetnji do kraja; zatim „već registrirana” (prekid u koraku 1); „odbija” (prekid u koraku 3); „C preduhitruje” (status 0 u koraku 5). Pitajte zašto u zadnjem slučaju sučelje ne zna razlog. Izvješće ne sadrži podatke greške, pa sučelje mora ponovno pročitati registar.
+
+## Greška prije potpisa
+
+Ako bi ugovor odbio poziv, to se vidi već pri procjeni gasa: čvor izvrši poziv na probu i vrati podatke greške. Ethers ih u našem slučaju nije sam dekodirao (poruka „execution reverted (unknown custom error)”) jer je greška nastala u procjeni unutar potpisnika, a ne u objektu Contract. Sučelje ih zato dekodira prema ABI-ju ugovora:
+
+```javascript
+function opisGreske(e) {
+  if (e.code === "ACTION_REJECTED") {
+    return "Potpis je odbijen u novčaniku; ništa nije poslano.";
+  }
+  if (e.receipt?.status === 0) {
+    return "Transakcija je u bloku, ali je poništena (status 0).";
+  }
+  // podaci greške iz čvora dekodiraju se prema ABI-ju ugovora
+  const greska = e.data ? registar.interface.parseError(e.data) : null;
+  if (greska?.name === "VecRegistriran") {
+    return `Ta je datoteka već registrirana kao rad ${greska.args.id}.`;
+  }
+  return `Greška: ${e.shortMessage ?? e.message}`;
+}
+```
+
+Korisnik dobiva poruku na hrvatskom s brojem postojećeg rada, a novčanik se uopće ne otvara. Prilagođena greška iz predavanja 07 sada je dio korisničkog sučelja.
+
+**Nastavni rad (67–70 min):** Napomena: oblik u kojem novčanik prosljeđuje podatke greške razlikuje se među novčanicima. U testu ih je naš testni novčanik predao kao `e.data`. Pitajte zašto je provjera u sučelju korisna iako ugovor ionako odbija poziv: korisnik ne plaća gas za transakciju koja bi ionako pala.
+
+## Događaji i zapisi
+
+Događaj iz predavanja 07 u izvješću je zapis (*log*). Prvo polje tema (`topics[0]`) je sažetak keccak256 potpisa događaja. Indeksirani parametri su dodatne teme, najviše tri, a ostali parametri su u polju `data` ([Solidity, Contract ABI Specification, Events](https://docs.soliditylang.org/en/latest/abi-spec.html)).
+
+![Zapis događaja Registriran](assets/topics.hr.pdf){width=90% fig-alt="Zapis događaja Registriran u izvješću: address 0x5FbD…0aa3 (koji je ugovor objavio događaj); topics[0] 0x331afa82…589bff = keccak256(Registriran(uint256,address,bytes32)); topics[1] …0001 (indexed id); topics[2] …f39f…2266 (indexed vlasnik); data 0x61c5400c… (sazetak, nije indexed). Čvor filtrira po temama: svi Registriran za vlasnika A bez čitanja svih transakcija"}
+
+Zato je u ugovoru `vlasnik` označen s `indexed`: čvor može vratiti samo zapise jednog vlasnika. Sučelje se na nove zapise pretplaćuje metodom `registar.on("Registriran", …)`. Ethers to na HTTP čvoru izvodi filtrom (`eth_newFilter`) i periodičnim `eth_getFilterChanges`.
+
+**Nastavni rad (70–73 min):** Pitajte koji podatak nedostaje u zapisu da bi se prikazao naziv. Naziv nije u događaju, pa ga sučelje čita iz pohrane. Pitajte bi li bilo bolje dodati ga u događaj: bilo bi jeftinije za čitanje, ali skuplje za svaku registraciju.
+
+## Simulacija: događaji i reorganizacija
+
+Simulacija prikazuje lanac blokova i tablicu radova koju sučelje gradi iz zapisa. Dodajte blokove s registracijama, a zatim zamijenite zadnji blok drugim blokom bez zapisa. Takva reorganizacija prije finalnosti moguća je i u Ethereumu (predavanje 06). Čvor tada isti zapis ponovno šalje s oznakom `removed`: „true when the log was removed, due to a chain reorganization” ([ethereum.org, JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/)).
+
+Ako sučelje tu oznaku zanemari, prikazuje rad kojeg više nema na lancu. Stanje „uključeno, nije konačno” u tablici pokazuje razliku između zapisa u bloku i konačnog zapisa. U modelu je zapis konačan kad je iza njega dva bloka.
+
+**Nastavni rad (73–77 min):** Tri bloka s registracijama, zatim reorganizacija s uključenom i isključenom obradom oznake `removed`. Pitajte što sučelje treba pokazati za vrijedan zapis, npr. prijenos vlasništva skupog rada: tek konačno stanje, uz oznaku `"finalized"` pri čitanju. Model finalnosti (dva bloka) samo je ilustracija, a Ethereum finalizira nakon oko dvije epohe.
+
+## Povjerenje u RPC čvor
+
+Potpis štiti transakciju: čvor je ne može promijeniti ni lažno poslati u ime korisnika. Čitanje nije zaštićeno na isti način. Sučelje prikazuje ono što je čvor vratio.
+
+![Čemu vjeruje sučelje](assets/rpc-trust.hr.pdf){width=90% fig-alt="Sučelje prikazuje što čvor vrati; RPC čvor je pružatelj usluge; lanac je stvarno stanje. Čvor može vratiti zastarjelo ili netočno stanje, može odbiti ili odgoditi transakciju i vidi IP adresu i račune korisnika. Potpis štiti od lažne transakcije, ali ne od lažnog odgovora na čitanje"}
+
+Mogućnosti su vlastiti čvor, uspoređivanje odgovora više neovisnih pružatelja i laki klijenti koji provjeravaju zaglavlja blokova. Svaka od njih ima cijenu. Za nastavu koristimo lokalni čvor kojemu možemo vjerovati jer je naš. Povjerenje u indekser, koji je također posrednik pri čitanju, tema je predavanja 11.
+
+**Nastavni rad (77–80 min):** Povežite s pitanjem iz predavanja 07 („vjerujete li odgovoru poziva za čitanje?”). Pitajte što bi zlonamjeran čvor mogao postići u registru: prikazati da je datoteka slobodna dok nije. Ugovor bi pri slanju ipak odbio duplikat, ali korisnik bi bio zbunjen ili bi platio gas za status 0.
+
+## Potpis poruke: prijava bez lozinke
+
+Novčanik ne potpisuje samo transakcije. Potpis poruke ne ide na lanac i ne troši gas, a dokazuje da je potpisnik vlasnik računa. Ethers ga izvodi metodom `signMessage`, koja „Signs an EIP-191 prefixed personal message”. Na tome se temelji prijava u web-aplikaciju bez lozinke: EIP-4361 (*Sign-In with Ethereum*) opisuje kako se računi Ethereuma prijavljuju vanjskim uslugama „by signing a standard message format” ([EIP-4361](https://eips.ethereum.org/EIPS/eip-4361)).
+
+**Nastavni rad (80–82 min):** Pitajte čemu bi to služilo u registru. Muzej bi se mogao prijaviti u administracijsko sučelje istim računom kojim registrira radove. Upozorite: korisnik mora pročitati što potpisuje, jer zlonamjerna stranica može tražiti potpis poruke koja izgleda bezopasno.
+
+## Lokalni razvoj
+
+Cijela aplikacija pokreće se lokalno, u tri terminala:
+
+```{.terminal code-line-numbers="false"}
+$ npx hardhat node
+$ npx hardhat ignition deploy ignition/modules/Registar.ts --network localhost
+$ npm run app
+```
+
+`hardhat node` pokreće lokalni čvor na adresi `http://127.0.0.1:8545` i ispisuje 20 testnih računa s privatnim ključevima. Te ključeve zna svatko tko koristi Hardhat. Čvor zato ispisuje upozorenje: „WARNING: Funds sent on live network to accounts with publicly known private keys WILL BE LOST.” U novčanik se dodaje mreža (adresa čvora, identifikator 31337) i uvozi jedan testni račun. Za to se koristi zaseban profil preglednika ili zaseban novčanik, nikada novčanik sa stvarnim sredstvima.
+
+**Nastavni rad (82–85 min):** Pokažite sve tri naredbe uživo. Pitajte zašto je adresa ugovora u `registar.js` zapisana kao konstanta: na svježem lokalnom lancu prvi ugovor prvog računa uvijek ima istu adresu (08). Nakon ponovnog pokretanja čvora lanac je prazan, pa ugovor treba ponovno postaviti.
+
+## Testna mreža i ključevi
+
+Za dijeljenje s drugima ugovor se postavlja na testnu mrežu, npr. Sepoliju, s testnim ETH-om iz javnih dijeljenja (*faucet*). Ključ za postavljanje ne ide u izvorni kod ni u repozitorij. Hardhat 3 ima šifrirano spremište ključeva (`npx hardhat keystore set …`), a konfiguracija ga čita kao `configVariable("SEPOLIA_PRIVATE_KEY")`. Kada se u `hardhat.config.ts` doda mreža `sepolia`, isti Ignition modul pokreće se s `--network sepolia`.
+
+**Nastavni rad (85–87 min):** Ovo pokazujte samo ako je testna mreža odobrena za nastavu (COURSE.md). Pitajte što bi se dogodilo da ključ završi u javnom repozitoriju. Automatski alati pretražuju javne repozitorije i u nekoliko minuta prazne takve račune, i na testnoj i na glavnoj mreži.
+
+## Vježba: pronađi pogreške
+
+U skupinama od troje pronađite što više pogrešaka u ovom sučelju za registraciju:
+
+```javascript
+const provider = new JsonRpcProvider("http://127.0.0.1:8545");
+const kljuc = "0xac0974bec39a17e3…f2ff80"; // (skraćeno)
+const novcanik = new Wallet(kljuc, provider);
+const registar = new Contract(ADRESA, ABI, novcanik);
+
+async function registriraj(sazetak, naziv) {
+  const tx = await registar.registriraj(sazetak, naziv);
+  status("Rad je registriran: " + tx.hash);
+  dodajRedak(naziv, await novcanik.getAddress());
+}
+
+function dodajRedak(naziv, vlasnik) {
+  $("radovi").innerHTML += `<tr><td>${naziv}</td><td>${vlasnik}</td></tr>`;
+}
+```
+
+Rješenje:
+
+1. privatni ključ je u kodu sučelja: svatko ga može pročitati u pregledniku, a svi korisnici potpisuju istim računom (ovdje je to javno poznat testni ključ Hardhatova računa 0);
+2. „registriran” se javlja čim postoji hash, prije uključenja i bez provjere statusa;
+3. tablica se gradi iz lokalnog stanja, a ne iz lanca: nema tuđih radova, a prikazuje se i rad čija je transakcija poništena;
+4. `innerHTML` s nazivom omogućuje umetanje skripte;
+5. nema obrade grešaka (odbijen potpis, `VecRegistriran`) ni provjere mreže.
+
+**Nastavni rad (87–93 min):** Četiri minute u skupinama, dvije za usporedbu sa sučeljem u `code/app/main.js`, koje rješava svih pet točaka.
+
+## Ponavljanje: što ne valja u ovim tvrdnjama?
+
+„Novčanik čuva moj ETH. Kad dobijem hash transakcije, rad je zapisan. Ono što sučelje pročita s lanca je provjereno.”
+
+**Nastavni rad (93–94 min):** Minuta u parovima: za svaku tvrdnju pronađite protuprimjer.
+
+## Tri tvrdnje, tri protuprimjera
+
+![Tri tvrdnje i protuprimjeri](assets/counter.hr.pdf){width=90% fig-alt="Novčanik drži moj ETH: novčanik drži ključ; saldo je na lancu. Imam hash, rad je zapisan: hash znači poslano, ne uključeno. Čitanje je provjereno: čitanju vjerujemo onoliko koliko RPC čvoru"}
+
+Novčanik se može izbrisati i vratiti frazom za oporavak, a saldo ostaje na lancu. Transakcija s hashom može završiti statusom 0 ili ispasti pri reorganizaciji. Čitanje vraća ono što je odgovorio čvor.
+
+**Nastavni rad (94–96 min):** Povežite svaki protuprimjer sa slajdom: Novčanik, Životni ciklus transakcije, Povjerenje u RPC čvor.
+
+## Sažetak
+
+![Sažetak predavanja](assets/recap.hr.pdf){width=90% fig-alt="Arhitektura: sučelje, novčanik, RPC čvor, ugovor; bez poslužitelja s ključevima. Čitanje: eth_call, ABI kodira poziv, čvor izvršava, bez potpisa. Pisanje: potpis u novčaniku, eth_sendRawTransaction, izvješće. Prikaz: stanja transakcije, greške, događaji, povjerenje u čvor"}
+
+Odgovor na pitanje predavanja: klik pokreće funkciju sučelja koja poziv funkcije ugovora kodira prema ABI-ju. Novčanik transakciju prikaže korisniku i nakon pristanka je potpiše ključem koji ne napušta novčanik. Potpis obuhvaća nonce i identifikator lanca. RPC čvor potpisanu transakciju prosljeđuje mreži, a sučelje prati izvješće i događaje i korisniku pokazuje svako stanje, od čekanja potpisa do finalnosti.
+
+**Nastavni rad (96–100 min):** Neka studenti odgovore na pitanje predavanja na primjeru gumba „Registriraj”: koje JSON-RPC metode, koji potpis i koja stanja prikaza.
+
+## Izazov dizajna: prijenos rada u sučelju
+
+Dodajte u sučelje prijenos rada (`prenesi`). Razmislite u skupinama:
+
+1. Kako sučelje zna smije li trenutačni račun prenijeti rad, i treba li gumb uopće prikazati drugima?
+2. Što prikazati dok prijenos čeka uključenje, a što ako u međuvremenu korisnik u novčaniku promijeni račun (`accountsChanged`)?
+3. Što se može provjeriti prije potpisa, a što tek iz izvješća?
+
+**Nastavni rad (100–105 min):** Rasprava u skupinama, skice na papiru. Naglasite da skrivanje gumba nije kontrola pristupa: to i dalje provodi ugovor (`samoVlasnik`, 07–08). Procjena gasa unaprijed otkriva `NisiVlasnik` i `NevaljanaAdresa`.
+
+## Otvoreno pitanje za predavanje 10
+
+Registar čuva samo sažetak datoteke. Sliku plakata i opis rada sučelje trenutačno ne može prikazati jer ih nema nigdje osim na računalu korisnika koji je rad registrirao. Gdje čuvati datoteke i veće podatke aplikacije tako da ih svatko može dohvatiti i provjeriti prema sažetku iz registra?
+
+![Otvoreno pitanje](assets/next-question.hr.pdf){width=90% fig-alt="Gdje čuvamo sliku plakata i opis rada? U registru je samo sažetak; datoteke su prevelike i preskupe za lanac. Predavanje 10: Decentralizirana pohrana i IPFS"}
+
+**Nastavni rad (105–108 min):** Pitajte zašto sliku ne bismo zapisali u pohranu ugovora. Pohrana je najskuplji dio EVM-a (05), a svaki bi je čvor morao čuvati zauvijek. Najavite adresiranje sadržajem i IPFS.
+
+## Dodatna literatura
+
+- [ethereum.org: JSON-RPC API](https://ethereum.org/developers/docs/apis/json-rpc/), [Wallets](https://ethereum.org/wallets/).
+- [ethers v6 documentation](https://docs.ethers.org/v6/): Providers, Signers, Contract, ABI.
+- [Solidity, Contract ABI Specification](https://docs.soliditylang.org/en/latest/abi-spec.html).
+- EIP-1193 (Ethereum Provider JavaScript API), EIP-155, EIP-6963, EIP-4361 na [eips.ethereum.org](https://eips.ethereum.org/).
+- Kod ovog predavanja: mapa `code/` (ugovor, testovi, Ignition, sučelje u `code/app/`).
+
+**Nastavni rad (108–110 min):** Za predavanje 10 neka studenti pokrenu sučelje lokalno i registriraju vlastitu datoteku. Neka zapišu njezin sažetak: trebat će im kao poveznica s datotekom u IPFS-u.

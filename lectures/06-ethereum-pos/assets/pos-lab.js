@@ -114,7 +114,7 @@
       '<span style="flex:1"></span><button data-a="one">Sljedeća epoha</button><button class="go" data-a="five">5 epoha</button><button data-a="reset">Vrati</button></div>' +
       '<svg viewBox="0 0 1000 130" data-svg></svg>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px"><div class="card"><div class="cap">Udio uloga koji glasa</div><div class="bar"><b data-on style="background:' + C.green + '"></b><i style="left:66.67%"></i><span data-ont></span></div>' +
-      '<div class="muted" style="font-size:16px">crvena crta: 2/3 ukupnog uloga</div></div>' +
+      '<div class="muted" style="font-size:16px">crvena crta: 2/3 ukupnog uloga</div><div style="font-size:16px;font-weight:600;color:' + C.red + '">Ubrzano: curenje je ovdje 10 % po epohi. Na Ethereumu bi uz 60 % aktivnih trajalo oko dva tjedna.</div></div>' +
       '<div class="card"><div class="kv"><span>ulog na mreži</span><b data-son></b></div><div class="kv"><span>ulog izvan mreže</span><b data-soff></b></div><div class="kv"><span>epoha bez finalizacije</span><b data-nf></b></div></div></div>' +
       '<div class="verdict v-idle" style="margin-top:8px" data-out></div>';
     var E, on, off, since;

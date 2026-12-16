@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <title>Pretraga registra radova</title>
+</head>
+<body>
+  <h1>Pretraga registra radova</h1>
+  <form id="pretraga">
+    <label>Dio naziva <input id="trazi"></label>
+    <button>Traži</button>
+  </form>
+  <p id="status">Rezultate vraća indekser; svaki se redak provjerava u ugovoru.</p>
+  <table>
+    <thead><tr><th>id</th><th>naziv</th><th>vlasnik</th><th>provjera</th></tr></thead>
+    <tbody id="radovi"></tbody>
+  </table>
+  <script type="module" src="./pretraga.js"></script>
+</body>
+</html>
